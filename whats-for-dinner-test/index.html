@@ -26,25 +26,26 @@ body.land #app{padding:max(env(safe-area-inset-top),10px) max(env(safe-area-inse
 #hbtns{display:flex;gap:8px;flex:0 0 auto}
 .ib{width:40px;height:40px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 8px rgba(120,70,30,.16);font-size:19px;line-height:40px;padding:0;text-align:center;display:inline-flex;align-items:center;justify-content:center}
 .ib:active{transform:scale(.92)}
-#tabs{order:3;width:100%;display:flex;gap:6px}
-.tab{flex:1 1 0;min-width:0;border:none;border-radius:999px;background:#fff;padding:9px 2px;font-size:13.5px;font-weight:700;box-shadow:0 2px 6px rgba(120,70,30,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabs{order:3;width:100%;display:flex;gap:5px}
+.tab{flex:1 1 0;min-width:0;position:relative;border:none;border-radius:999px;background:#fff;padding:9px 1px;font-size:clamp(11.5px,3.45vw,13.5px);letter-spacing:-.2px;font-weight:700;box-shadow:0 2px 6px rgba(120,70,30,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab.on{background:#E8553D;color:#fff}
-.tab .lk{font-size:10px;margin-inline-start:2px;filter:grayscale(.2)}
+.tab .lk{position:absolute;top:-3px;inset-inline-end:-1px;font-size:10px;line-height:1;filter:grayscale(.2)}
+#tabs{padding-top:3px}
 body.land #title{flex:0 1 auto;font-size:18px;max-width:30%}
 body.land #tabs{order:0;width:auto;flex:1 1 0}
-body.land .tab{padding:8px 4px;font-size:13px}
+body.land .tab{padding:8px 2px;font-size:13px}
 #main{flex:1 1 0;min-height:0;position:relative;margin-top:10px}
 .panel{position:absolute;left:0;top:0;right:0;bottom:0;display:none;flex-direction:column}
 .panel.on{display:flex}
 /* tomorrow */
-#strips{flex:0 0 auto}
+.strips{flex:0 0 auto}
 .strip{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;margin-bottom:8px;font-size:14px;box-shadow:0 1px 4px rgba(120,70,30,.1);white-space:nowrap;overflow:hidden}
 .strip b{overflow:hidden;text-overflow:ellipsis}
 .strip.lock{background:#EEF5E6;color:#4C6B35}
 .strip .sp{flex:1}
 .mini{border:none;border-radius:999px;background:#fff;padding:6px 12px;font-weight:700;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.12);flex:0 0 auto}
-#tbody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px}
-body.land #tbody{flex-direction:row}
+.tbody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px}
+body.land .tbody{flex-direction:row}
 #deckWrap{flex:1 1 0;min-height:0;min-width:0;position:relative}
 #deck{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;gap:10px;will-change:transform}
 body.land #deck{flex-direction:row}
@@ -72,20 +73,24 @@ body.land .pic{width:clamp(70px,15vw,140px)}
 body.land .yt{white-space:normal;line-height:1.15;padding:5px 10px;font-size:12px;gap:4px}
 .rr{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;border:none;background:#FFF4E3;font-size:17px;padding:0;line-height:32px}
 .rr:active{transform:rotate(-90deg)}
-#acts{flex:0 0 auto;display:flex;gap:8px}
-body.land #acts{flex-direction:column;width:150px;justify-content:center}
+
+.acts{flex:0 0 auto;display:flex;gap:8px}
+body.land .acts{flex-direction:column;width:150px;justify-content:center}
 .btn{border:none;border-radius:16px;padding:12px 8px;font-weight:800;font-size:15px;background:#fff;box-shadow:0 2px 8px rgba(120,70,30,.15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn:active{transform:scale(.96)}
 .btn.pri{background:#E8553D;color:#fff}
 .btn.ok{background:#6B8E4E;color:#fff}
 .btn.sf{background:#F4B73E;color:#3B2A20}
-#acts .btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;font-size:13px}
-#acts .ai{font-size:19px;line-height:1}
-#acts .al{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-body.land #acts .btn{flex-direction:row;gap:6px;padding:12px 8px;font-size:15px}
-#acts .btn.sq{flex:0 0 52px}
-body.land #acts .btn{flex:0 0 auto}
-body.land #acts .btn.sq{flex:0 0 auto}
+
+.acts .btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;font-size:13px}
+
+.acts .ai{font-size:19px;line-height:1}
+
+.acts .al{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+body.land .acts .btn{flex-direction:row;gap:6px;padding:12px 8px;font-size:15px}
+.acts .btn.sq{flex:0 0 52px}
+body.land .acts .btn{flex:0 0 auto}
+body.land .acts .btn.sq{flex:0 0 auto}
 .empty{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 4px 16px rgba(120,70,30,.13)}
 .empty .big{font-size:54px}
 .empty p{margin:0;font-size:16px;font-weight:700;max-width:280px}
@@ -105,6 +110,30 @@ body.land #acts .btn.sq{flex:0 0 auto}
 .row .s{font-size:12.5px;color:#6B8E4E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .rr2{width:36px;height:36px;border-radius:50%;border:none;background:#FFF4E3;font-size:18px;padding:0;flex:0 0 auto}
 .none{text-align:center;color:#8A7565;padding:30px 10px;font-size:15px}
+/* month */
+.mlist{flex:1 1 0;min-height:0;min-width:0}
+.mrow{background:#fff;border-radius:16px;margin-bottom:6px;box-shadow:0 2px 8px rgba(120,70,30,.1);border:2px solid transparent;cursor:pointer}
+.mrow.sel{border-color:#E8553D;background:#FFF5F1}
+.mtop{display:flex;align-items:center;gap:8px;padding:4px 8px}
+.mday{flex:0 0 46px;text-align:center;line-height:1.05;color:#8A7565;font-weight:700;font-size:11px}
+.mday b{display:block;font-size:19px;color:#3B2A20;font-weight:900}
+.mrow.sel .mday b{color:#E8553D}
+.mrow .th{width:44px;flex:0 0 auto}
+.mrow .th svg{width:100%;height:auto;display:block}
+.mtx{flex:1 1 0;min-width:0}
+.mtx .n{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtx .s{font-size:12.5px;color:#6B8E4E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtag{font-size:11px;color:#4C6B35;font-weight:700}
+.mchev{flex:0 0 auto;color:#C9B6A3;font-size:14px;transition:transform .2s}
+.mrow.open .mchev{transform:rotate(180deg)}
+.mx{padding:2px 10px 10px;display:flex;flex-direction:column;gap:8px;border-top:1px dashed #EAD9C3;margin:0 8px}
+.mxi{display:flex;flex-direction:column;gap:3px;padding-top:6px}
+.mxi .t{font-size:14px;font-weight:800}
+.mxi .t small{font-weight:700;color:#8A7565;font-size:12px}
+.mxi .ds{-webkit-line-clamp:4}
+.strip .hint{color:#8A7565;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.strip.off{background:#FFF1CC;color:#7A5A00}
+.strip .x{border:none;background:transparent;font-size:16px;padding:2px 4px;flex:0 0 auto;color:#8A7565}
 /* ramadan */
 #ramGrid{display:block}
 body.land #ramGrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:100%}
@@ -117,6 +146,14 @@ body.land .rcard .pic{width:clamp(56px,9vw,90px)}
 body.land .rcard .ds{-webkit-line-clamp:1}
 .rcard .yt{padding:4px 10px;font-size:12px}
 body.land #pRam .scroll{overflow:hidden}
+.rcard{border:2px solid transparent;cursor:pointer}
+.rcard.sel{border-color:#E8553D;background:#FFF5F1}
+.rcard .rr{z-index:2}
+.mrow .rr2{width:34px;height:34px;border-radius:50%;border:none;background:#FFF4E3;font-size:17px;padding:0;flex:0 0 auto}
+.mrow.sel .rr2{background:#FDE4DE}
+.emcap{margin-top:8px;min-height:34px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px dashed #EAD9C3;border-radius:14px;padding:5px 10px;font-size:15px;font-weight:800;color:#3B2A20;text-align:center}
+.emcap .ce{font-size:22px;line-height:1}
+.emcap.hint{font-weight:600;color:#8A7565;font-size:13.5px}
 /* overlays */
 .ov{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(40,25,15,.45);display:none;z-index:50}
 .ov.on{display:flex}
@@ -175,7 +212,7 @@ html[dir=rtl] #abBox{text-align:right}
  #abNote{font-size:11.5px;margin:6px 2px 8px;line-height:1.35}
  #abClose{padding:10px;font-size:15px}
 }
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:#3B2A20;color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:80;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:#3B2A20;color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:80;white-space:normal;max-width:calc(100vw - 32px);width:max-content;text-align:center}
 #toast.on{opacity:1}
 </style>
 </head>
@@ -192,14 +229,33 @@ html[dir=rtl] #abBox{text-align:right}
  </div>
  <div id="main">
   <div class="panel" id="pTom">
-   <div id="strips"></div>
-   <div id="tbody">
+   <div class="strips" id="strips"></div>
+   <div class="tbody" id="tbody">
     <div id="deckWrap"><div id="deck"></div><div id="check">&#10003;</div></div>
-    <div id="acts"></div>
+    <div class="acts" id="acts"></div>
    </div>
   </div>
-  <div class="panel" id="pRam"></div>
-  <div class="panel" id="pWeek"></div>
+  <div class="panel" id="pRam">
+   <div class="strips" id="rStrips"></div>
+   <div class="tbody">
+    <div class="mlist scroll" id="rList"></div>
+    <div class="acts" id="rActs"></div>
+   </div>
+  </div>
+  <div class="panel" id="pWeek">
+   <div class="strips" id="wStrips"></div>
+   <div class="tbody">
+    <div class="mlist scroll" id="wList"></div>
+    <div class="acts" id="wActs"></div>
+   </div>
+  </div>
+  <div class="panel" id="pMonth">
+   <div class="strips" id="mStrips"></div>
+   <div class="tbody">
+    <div class="mlist scroll" id="mList"></div>
+    <div class="acts" id="mActs"></div>
+   </div>
+  </div>
   <div class="panel" id="pHist"></div>
  </div>
 </div>
@@ -411,7 +467,7 @@ var DISHES = [], BYID = {};
 /* ================= strings ================= */
 var T = {
   en: {
-    app: "What's for Tomorrow?", tabs: ['Tomorrow', 'Ramadan', 'Week', 'History'],
+    app: "What's for Tomorrow?", tabs: ['Tomorrow', 'Ramadan', 'Week', 'Month', 'History'],
     main: 'Main dish', side: 'Side', another: 'Another', accept: 'Accept', filters: 'Filters', addDish: 'My dishes',
     today: 'Today:', lockedFor: 'Locked for', undo: 'Undo', yt: 'Watch on YouTube',
     t: ['', '< 30 min', '< 1 hour', '1 hour+'], b: ['', 'Budget', 'Mid-range', 'Pricey'],
@@ -419,11 +475,10 @@ var T = {
     fTitle: 'Filters', fCu: 'Cuisines', fPro: 'Protein (main dish)', fTime: 'Cooking time', fBud: 'Budget', any: 'Any',
     kids: 'Kids like it', reset: 'Reset filters', done: 'Done',
     emptyMsg: 'No dishes match. Try loosening the filters.',
-    ram: ['Iftar main', 'Soup', 'Dessert', 'Suhoor'], lockAll: 'Lock all', ramLocked: 'Ramadan menu locked for',
-    gen: 'Generate week', saveWeek: 'Save week', weekSaved: 'Week saved', weekHint: 'Tap Generate week to plan 7 days.',
+    ram: ['Iftar main', 'Soup', 'Dessert', 'Suhoor'], ramLocked: 'Ramadan menu locked for', weekSaved: 'Week plan saved',
     histNone: 'Nothing locked yet. Accept a suggestion to start your history.', ramPrefix: 'Ramadan:',
     payT: 'Full version', price: '$2.99 one-time (example)',
-    payL: ['6 more cuisines: Levantine, Indian, Moroccan, Turkish, Italian, Asian', 'Ramadan mode', '7-day plan', 'Add your own dish'],
+    payL: ['6 more cuisines: Levantine, Indian, Moroccan, Turkish, Italian, Asian', 'Ramadan mode', '7-day and 30-day plans', 'Add your own dish'],
     payBtn: 'Unlock (demo)', payNote: 'The real purchase will be in the store app.', close: 'Close',
     payOwned: 'Full version is active. Enjoy!', unlockedToast: 'Full version unlocked',
     ownT: 'My dishes', ownName: 'Dish name', ownCu: 'Cuisine', ownType: 'Type', ownPro: 'Protein', ownEm: 'Pick 1 to 3 emoji',
@@ -432,12 +487,21 @@ var T = {
     lockedToast: 'Locked for tomorrow', aSnd: 'Sound', aInfo: 'About', aLang: 'Language', aRr: 'Re-roll', and: ' + ',
     days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     mons: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-    abVer: 'v1.0 — Daily meal ideas', abLabel: 'Design & Development:', abName: 'Eng. Islam Sabry',
+    mDays: '30 days', mHint: 'Tap a day to pick it', mSel: 'Selected:', mLocked: 'Month plan locked',
+    mNewAll: 'No day selected: new plan for the whole month', mNewDay: 'New dish for', mSaved: 'Month plan saved',
+    mTomLocked: 'Tomorrow is locked on the Tomorrow page', mFilt: 'Filters changed', mRegen: 'Regenerate',
+    mFiltT: 'Filters changed. Tap Regenerate to update the month.', mRegenT: 'Month plan updated', mFromTom: 'Locked on Tomorrow',
+    aDismiss: 'Dismiss',
+    wDays: '7 days', wLocked: 'Week plan locked', wNewAll: 'No day selected: new plan for the whole week',
+    wFiltT: 'Filters changed. Tap Regenerate to update the week.', wRegenT: 'Week plan updated',
+    rFor: 'Ramadan menu for', rHint: 'Tap a dish to pick it', rNewAll: 'Nothing selected: new Ramadan menu', rNewOne: 'New pick:',
+    emHint: 'Tap an emoji to see its name', emSel: 'Selected:',
+    abVer: 'v1.1 — Daily meal ideas', abLabel: 'Design & Development:', abName: 'Eng. Islam Sabry',
     abCopy: '© 2026 – All Rights Reserved',
     abNote: "Copying or redistributing this program in any form without the author's explicit permission is prohibited."
   },
   ar: {
-    app: 'ناكل إيه بكرة؟', tabs: ['بكرة', 'رمضان', 'الأسبوع', 'السجل'],
+    app: 'ناكل إيه بكرة؟', tabs: ['بكرة', 'رمضان', 'الأسبوع', 'الشهر', 'السجل'],
     main: 'الطبق الرئيسي', side: 'طبق جانبي', another: 'غيرها', accept: 'اعتمد', filters: 'الفلاتر', addDish: 'أكلاتي',
     today: 'النهارده:', lockedFor: 'معتمدة ليوم', undo: 'تراجع', yt: 'شاهد على يوتيوب',
     t: ['', 'أقل من ٣٠ دقيقة', 'أقل من ساعة', 'أكثر من ساعة'], b: ['', 'اقتصادي', 'متوسط', 'مكلف'],
@@ -445,11 +509,10 @@ var T = {
     fTitle: 'الفلاتر', fCu: 'المطابخ', fPro: 'البروتين (الطبق الرئيسي)', fTime: 'وقت الطبخ', fBud: 'الميزانية', any: 'الكل',
     kids: 'يحبها الأطفال', reset: 'إعادة ضبط الفلاتر', done: 'تم',
     emptyMsg: 'مفيش أكلات مناسبة. جرّب تخفف الفلاتر شوية.',
-    ram: ['فطار رمضان', 'الشوربة', 'الحلو', 'السحور'], lockAll: 'اعتمد الكل', ramLocked: 'منيو رمضان معتمد ليوم',
-    gen: 'اعمل خطة الأسبوع', saveWeek: 'احفظ الأسبوع', weekSaved: 'تم حفظ الأسبوع', weekHint: 'اضغط "اعمل خطة الأسبوع" لتخطيط ٧ أيام.',
+    ram: ['فطار رمضان', 'الشوربة', 'الحلو', 'السحور'], ramLocked: 'منيو رمضان معتمد ليوم', weekSaved: 'تم اعتماد خطة الأسبوع',
     histNone: 'لسه مفيش حاجة معتمدة. اعتمد اقتراح عشان يبدأ السجل.', ramPrefix: 'رمضان:',
     payT: 'النسخة الكاملة', price: '٢٫٩٩ دولار مرة واحدة (مثال)',
-    payL: ['٦ مطابخ إضافية: شامي، هندي، مغربي، تركي، إيطالي، آسيوي', 'وضع رمضان', 'خطة ٧ أيام', 'أضف أكلتك الخاصة'],
+    payL: ['٦ مطابخ إضافية: شامي، هندي، مغربي، تركي، إيطالي، آسيوي', 'وضع رمضان', 'خطة ٧ أيام و٣٠ يوم', 'أضف أكلتك الخاصة'],
     payBtn: 'افتح الكل (تجريبي)', payNote: 'الشراء الحقيقي هيكون من خلال تطبيق المتجر.', close: 'إغلاق',
     payOwned: 'النسخة الكاملة مفعّلة. بالهنا!', unlockedToast: 'تم فتح النسخة الكاملة',
     ownT: 'أكلاتي', ownName: 'اسم الأكلة', ownCu: 'المطبخ', ownType: 'النوع', ownPro: 'البروتين', ownEm: 'اختار من ١ لـ ٣ رموز',
@@ -458,7 +521,16 @@ var T = {
     lockedToast: 'تم الاعتماد لبكرة', aSnd: 'الصوت', aInfo: 'عن التطبيق', aLang: 'اللغة', aRr: 'اقتراح تاني', and: ' + ',
     days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
     mons: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-    abVer: 'v1.0 — اقتراح أكلة كل يوم', abLabel: 'التصميم والتطوير:', abName: 'م. إسلام صبري',
+    mDays: '٣٠ يوم', mHint: 'اضغط على يوم لاختياره', mSel: 'اليوم المختار:', mLocked: 'خطة الشهر معتمدة',
+    mNewAll: 'مفيش يوم متحدد: خطة جديدة للشهر كله', mNewDay: 'أكلة جديدة ليوم', mSaved: 'تم اعتماد خطة الشهر',
+    mTomLocked: 'بكرة معتمدة بالفعل من صفحة بكرة', mFilt: 'الفلاتر اتغيرت', mRegen: 'خطة جديدة',
+    mFiltT: 'الفلاتر اتغيرت. اضغط "خطة جديدة" لتحديث الشهر.', mRegenT: 'تم تحديث خطة الشهر', mFromTom: 'معتمدة من بكرة',
+    aDismiss: 'إخفاء',
+    wDays: '٧ أيام', wLocked: 'خطة الأسبوع معتمدة', wNewAll: 'مفيش يوم متحدد: خطة جديدة للأسبوع كله',
+    wFiltT: 'الفلاتر اتغيرت. اضغط "خطة جديدة" لتحديث الأسبوع.', wRegenT: 'تم تحديث خطة الأسبوع',
+    rFor: 'منيو رمضان ليوم', rHint: 'اضغط على طبق لاختياره', rNewAll: 'مفيش طبق متحدد: منيو رمضان جديد', rNewOne: 'اقتراح جديد:',
+    emHint: 'اضغط على أي رمز عشان تعرف اسمه', emSel: 'المختار:',
+    abVer: 'v1.1 — اقتراح أكلة كل يوم', abLabel: 'التصميم والتطوير:', abName: 'م. إسلام صبري',
     abCopy: '© 2026 – جميع الحقوق محفوظة',
     abNote: 'يُحظر نسخ أو إعادة توزيع هذا البرنامج بأي شكل دون إذن صريح من المؤلف.'
   }
@@ -468,15 +540,24 @@ var T = {
 var lang = lsGet('lang', 'en'); if (lang !== 'ar') lang = 'en';
 var muted = !!lsGet('mute', false);
 var unlocked = !!lsGet('unlocked', 0);
-var DEF_F = { cu: CUS.slice(), pro: '', time: 0, bud: 0, kids: false };
+var PROS = ['chicken', 'meat', 'fish', 'veg', 'eggs'];
+var DEF_F = { cu: CUS.slice(), pro: [], time: 0, bud: 0, kids: false };
 var filters = lsGet('filters', null);
 if (!filters || typeof filters !== 'object' || !(filters.cu instanceof Array)) filters = JSON.parse(JSON.stringify(DEF_F));
+/* migrate old single-value protein filter ('' or 'chicken') to a list */
+(function () {
+  var p = filters.pro, out = [];
+  if (typeof p === 'string') p = p ? [p] : [];
+  if (!(p instanceof Array)) p = [];
+  for (var i = 0; i < p.length; i++) if (PROS.indexOf(p[i]) >= 0 && out.indexOf(p[i]) < 0) out.push(p[i]);
+  filters.pro = out;
+})();
 var plans = lsGet('plans', {}); if (!plans || typeof plans !== 'object') plans = {};
 var history = lsGet('history', []); if (!(history instanceof Array)) history = [];
 var savedWeek = lsGet('week', null);
 var own = lsGet('own', []); if (!(own instanceof Array)) own = [];
-var tab = lsGet('ramadan', 'tom'); if (['tom', 'ram', 'week', 'hist'].indexOf(tab) < 0) tab = 'tom';
-if ((tab === 'ram' || tab === 'week') && PAYWALL && !unlocked) tab = 'tom';
+var tab = lsGet('ramadan', 'tom'); if (['tom', 'ram', 'week', 'month', 'hist'].indexOf(tab) < 0) tab = 'tom';
+if ((tab === 'ram' || tab === 'week' || tab === 'month') && PAYWALL && !unlocked) tab = 'tom';
 
 function S(k) { return T[lang][k]; }
 function full() { return !PAYWALL || unlocked; }
@@ -500,6 +581,12 @@ function fmtDate(s) {
   if (lang === 'ar') return T.ar.days[d.getDay()] + ' ' + digits(d.getDate()) + ' ' + T.ar.mons[d.getMonth()];
   return T.en.days[d.getDay()] + ', ' + T.en.mons[d.getMonth()] + ' ' + d.getDate();
 }
+function fmtShort(s) {
+  var d = parseIso(s);
+  if (lang === 'ar') return digits(d.getDate()) + ' ' + T.ar.mons[d.getMonth()];
+  return T.en.mons[d.getMonth()] + ' ' + d.getDate();
+}
+function daysBetween(a, b) { return Math.round((parseIso(b) - parseIso(a)) / 864e5); }
 
 /* ================= dish helpers ================= */
 function allDishes() { return DISHES.concat(own); }
@@ -568,7 +655,7 @@ function basePool(type, useProFilter) {
     if (filters.time && d.time > filters.time) continue;
     if (filters.bud && d.bud > filters.bud) continue;
     if (filters.kids && !d.kids) continue;
-    if (useProFilter && filters.pro && d.pro !== filters.pro) continue;
+    if (useProFilter && filters.pro.length && filters.pro.indexOf(d.pro) < 0) continue;
     out.push(d);
   }
   return out;
@@ -830,14 +917,14 @@ function checkPulse() {
 }
 
 /* ================= render: header ================= */
-var TABK = ['tom', 'ram', 'week', 'hist'];
-function tabLocked(k) { return (k === 'ram' || k === 'week') && !full(); }
+var TABK = ['tom', 'ram', 'week', 'month', 'hist'];
+function tabLocked(k) { return (k === 'ram' || k === 'week' || k === 'month') && !full(); }
 function renderHeader() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = S('app');
   elTitle.textContent = S('app');
   var h = '';
-  for (var i = 0; i < 4; i++) {
+  for (var i = 0; i < TABK.length; i++) {
     var k = TABK[i];
     h += '<button class="tab' + (tab === k ? ' on' : '') + '" data-act="tab" data-k="' + k + '">' + esc(S('tabs')[i]) +
       (tabLocked(k) ? '<span class="lk">🔒</span>' : '') + '</button>';
@@ -845,8 +932,8 @@ function renderHeader() {
   elTabs.innerHTML = h;
   $('bMute').textContent = muted ? '🔇' : '🔊';
   $('bMute').setAttribute('aria-label', S('aSnd')); $('bInfo').setAttribute('aria-label', S('aInfo')); $('bLang').setAttribute('aria-label', S('aLang'));
-  var ps = ['pTom', 'pRam', 'pWeek', 'pHist'];
-  for (var j = 0; j < 4; j++) $(ps[j]).className = 'panel' + (TABK[j] === tab ? ' on' : '');
+  var ps = ['pTom', 'pRam', 'pWeek', 'pMonth', 'pHist'];
+  for (var j = 0; j < ps.length; j++) $(ps[j]).className = 'panel' + (TABK[j] === tab ? ' on' : '');
 }
 
 /* ================= render: tomorrow ================= */
@@ -876,22 +963,28 @@ function renderTom(anim) {
       (locked ? '' : '<button class="rr" data-act="rrSide" aria-label="' + esc(S('aRr')) + '">↻</button>') + '</div>';
   }
   elDeck.innerHTML = h;
-  var a = '';
+  elActs.innerHTML = actBar('', locked, !!m);
+}
+
+/* shared bottom action bar (Tomorrow, Ramadan, Week, Month): prefix '', 'ram', 'w' or 'm' for another/accept/undo */
+function actBar(px, locked, canAccept) {
   function ab(cls, act, ic, lb, dis) { return '<button class="btn' + cls + '" data-act="' + act + '"' + (dis ? ' disabled' : '') + '><span class="ai">' + ic + '</span><span class="al">' + esc(lb) + '</span></button>'; }
+  var a = '';
   if (!locked) {
-    a += ab('', 'another', '🔀', S('another'));
-    a += ab(' ok', 'accept', '✓', S('accept'), !m);
+    a += ab('', px + (px ? 'Another' : 'another'), '🔀', S('another'));
+    a += ab(' ok', px + (px ? 'Accept' : 'accept'), '✓', S('accept'), !canAccept);
   } else {
-    a += ab('', 'undo', '↩', S('undo'));
+    a += ab('', px + (px ? 'Undo' : 'undo'), '↩', S('undo'));
   }
   a += ab(' sf', 'filters', '⚙️', S('filters'));
   a += ab('', 'own', full() ? '➕' : '🔒', S('addDish'));
-  elActs.innerHTML = a;
+  return a;
 }
 
 /* ================= render: ramadan ================= */
 var RTYPES = ['main', 'soup', 'dessert', 'suhoor'];
 var ram = [null, null, null, null];
+var rSel = -1;
 function ramLocked() { var p = plans[tomIso()]; return !!(p && p.r); }
 function rollRam(i) {
   var d = tomIso(), ex = [];
@@ -899,35 +992,42 @@ function rollRam(i) {
   ram[i] = pick(RTYPES[i], { date: d, cur: ram[i], exclude: ex, avoidPro: i === 0 ? prevProFor(d) : [] });
 }
 function renderRam() {
-  var p = $('pRam');
-  if (!full()) { p.innerHTML = ''; return; }
-  var locked = ramLocked(), tIso = tomIso();
-  if (locked) ram = plans[tIso].r.slice();
+  if (!full()) { $('rList').innerHTML = ''; $('rStrips').innerHTML = ''; $('rActs').innerHTML = ''; return; }
+  var locked = ramLocked(), tIso = tomIso(), any = false;
+  if (locked) { ram = plans[tIso].r.slice(); rSel = -1; }
   else for (var i = 0; i < 4; i++) if (!ram[i] || !dish(ram[i])) rollRam(i);
-  var h = '<div class="ptop">';
-  if (locked) h += '<div class="strip lock" style="flex:1;margin:0">✅ <span>' + esc(S('ramLocked')) + ' ' + esc(fmtDate(tIso)) + '</span><span class="sp"></span><button class="mini" data-act="ramUndo">↩ ' + esc(S('undo')) + '</button></div>';
-  else h += '<button class="btn ok" data-act="ramLock">✓ ' + esc(S('lockAll')) + '</button>';
-  h += '</div><div class="scroll"><div id="ramGrid">';
+  var sh = '';
+  if (locked) sh += '<div class="strip lock">✅ <span>' + esc(S('ramLocked')) + ' ' + esc(fmtDate(tIso)) + '</span><span class="sp"></span><button class="mini" data-act="ramUndo">↩ ' + esc(S('undo')) + '</button></div>';
+  else sh += '<div class="strip">🌙 <b>' + esc(S('rFor') + ' ' + fmtDate(tIso)) + '</b><span class="sp"></span><span class="hint">' +
+    esc(rSel >= 0 ? S('mSel') + ' ' + S('ram')[rSel] : S('rHint')) + '</span></div>';
+  $('rStrips').innerHTML = sh;
+  var h = '<div id="ramGrid">';
   for (var j = 0; j < 4; j++) {
     var d = dish(ram[j]);
     if (!d) {
       h += '<div class="rcard"><div class="info"><div class="slot">' + esc(S('ram')[j]) + '</div><div class="ds">' + esc(S('emptyMsg')) + '</div></div></div>';
       continue;
     }
-    h += '<div class="rcard" id="rc' + j + '"><div class="pic">' + pic(d, true) + '</div>' +
+    any = true;
+    h += '<div class="rcard' + (j === rSel ? ' sel' : '') + '" id="rc' + j + '"' + (locked ? '' : ' data-act="ramSel" data-i="' + j + '"') + '><div class="pic">' + pic(d, true) + '</div>' +
       '<div class="info"><div class="slot">' + esc(S('ram')[j]) + '</div><div class="nm">' + esc(dName(d)) + '</div>' +
       '<div class="cu">' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + '</div><div class="ds">' + esc(dDesc(d)) + '</div>' + ytLink(d) + '</div>' +
       (locked ? '' : '<button class="rr" data-act="ramRoll" data-i="' + j + '" aria-label="' + esc(S('aRr')) + '">↻</button>') + '</div>';
   }
-  p.innerHTML = h + '</div></div>';
-}
-function updateRamCard(i) {
-  renderRam();
+  var L = $('rList'), top = L.scrollTop;
+  L.innerHTML = h + '</div>';
+  L.scrollTop = top;
+  $('rActs').innerHTML = actBar('ram', locked, any);
 }
 
 /* ================= render: week ================= */
-var week = null; // {start, days:[ids]}
-if (savedWeek && savedWeek.start === tomIso() && savedWeek.days && savedWeek.days.length === 7) week = savedWeek;
+var week = null; // {start, days:[ids], locked, f}
+var wSel = -1;
+if (savedWeek && typeof savedWeek === 'object' && savedWeek.start && (savedWeek.days instanceof Array)) {
+  week = savedWeek; week.days = week.days.slice(0, 7);
+  if (!week.f) week.f = null;
+}
+function saveWeekLS() { lsSet('week', week); }
 function weekExclude(i) {
   var ex = [];
   for (var k = 0; k < 7; k++) if (k !== i && week.days[k]) ex.push(week.days[k]);
@@ -939,33 +1039,231 @@ function weekAvoid(i) {
   if (prev) av.push(prev.pro); if (next) av.push(next.pro);
   return av;
 }
-function genWeek() {
-  var st = tomIso();
-  week = { start: st, days: [null, null, null, null, null, null, null] };
-  for (var i = 0; i < 7; i++) {
-    var dd = addDays(st, i);
-    if (i === 0 && tomLocked()) { week.days[0] = plans[st].main; continue; }
-    week.days[i] = pick('main', { date: dd, exclude: weekExclude(i), avoidPro: weekAvoid(i) });
+function topUpWeek() {
+  var st = week.start;
+  for (var i = week.days.length; i < 7; i++) {
+    if (i === 0 && tomLocked()) { week.days.push(plans[st].main); continue; }
+    week.days.push(null);
+    week.days[i] = pick('main', { date: addDays(st, i), exclude: weekExclude(i), avoidPro: weekAvoid(i) });
   }
 }
+function genWeek() {
+  week = { start: tomIso(), days: [], locked: false, f: fKey() };
+  topUpWeek();
+}
+function wDayLocked(i) { return i === 0 && tomLocked(); }
 function rerollWeek(i) {
-  if (!week) return;
+  if (!week || week.locked || wDayLocked(i)) return;
   week.days[i] = pick('main', { date: addDays(week.start, i), cur: week.days[i], exclude: weekExclude(i), avoidPro: weekAvoid(i) });
 }
+/* keep the plan starting tomorrow, 7 days, follow Tomorrow's lock on day 1 */
+function syncWeek() {
+  var tom = tomIso();
+  if (!week) { genWeek(); saveWeekLS(); return; }
+  var ch = false, off = daysBetween(week.start, tom);
+  if (off !== 0) { week.days = off > 0 ? week.days.slice(off) : []; week.start = tom; wSel = -1; ch = true; }
+  if (!week.f) { week.f = fKey(); ch = true; }
+  if (week.days.length < 7) { topUpWeek(); ch = true; }
+  if (tomLocked() && week.days[0] !== plans[tom].main) { week.days[0] = plans[tom].main; ch = true; }
+  if (ch) saveWeekLS();
+}
 function renderWeek() {
-  var p = $('pWeek');
-  if (!full()) { p.innerHTML = ''; return; }
-  if (!week || week.start !== tomIso()) genWeek();
-  var h = '<div class="ptop"><button class="btn sf" data-act="genWeek">🔀 ' + esc(S('gen')) + '</button>' +
-    '<button class="btn ok" data-act="saveWeek">💾 ' + esc(S('saveWeek')) + '</button></div><div class="scroll">';
-  for (var i = 0; i < 7; i++) {
-    var d = dish(week.days[i]);
-    h += '<div class="row"><div class="th">' + (d ? pic(d, false) : '') + '</div><div class="tx"><div class="d">' + esc(fmtDate(addDays(week.start, i))) + '</div>' +
-      '<div class="n">' + esc(d ? dName(d) : S('emptyMsg')) + '</div>' +
-      (d ? '<div class="s">' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + ' · ' + esc(S('pro')[d.pro]) + '</div>' : '') + '</div>' +
-      '<button class="rr2" data-act="weekRoll" data-i="' + i + '" aria-label="' + esc(S('aRr')) + '">↻</button></div>';
+  if (!full()) { $('wList').innerHTML = ''; $('wStrips').innerHTML = ''; $('wActs').innerHTML = ''; return; }
+  syncWeek();
+  var locked = !!week.locked, i, any = false;
+  var range = fmtShort(week.start) + ' – ' + fmtShort(addDays(week.start, 6));
+  var sh = '';
+  if (locked) {
+    sh += '<div class="strip lock">✅ <b>' + esc(S('wLocked')) + '</b><span class="hint">' + esc(range) + '</span><span class="sp"></span>' +
+      '<button class="mini" data-act="wUndo">↩ ' + esc(S('undo')) + '</button></div>';
+  } else {
+    sh += '<div class="strip">📅 <b>' + esc(S('wDays')) + '</b><span class="hint">' + esc(range) + '</span><span class="sp"></span><span class="hint">' +
+      esc(wSel >= 0 ? S('mSel') + ' ' + fmtDate(addDays(week.start, wSel)) : S('mHint')) + '</span></div>';
+    if (week.f !== fKey()) {
+      sh += '<div class="strip off">🔄 <span class="hint" style="color:inherit">' + esc(S('mFilt')) + '</span><span class="sp"></span>' +
+        '<button class="mini" data-act="wRegen">' + esc(S('mRegen')) + '</button><button class="x" data-act="wKeep" aria-label="' + esc(S('aDismiss')) + '">✕</button></div>';
+    }
   }
-  p.innerHTML = h + '</div>';
+  $('wStrips').innerHTML = sh;
+  for (i = 0; i < 7; i++) if (dish(week.days[i])) { any = true; break; }
+  var h = '';
+  if (!any) {
+    h = '<div class="none">🍽️<br>' + esc(S('emptyMsg')) + '<br><br><button class="btn pri" data-act="resetF">' + esc(S('reset')) + '</button></div>';
+  } else {
+    for (i = 0; i < 7; i++) {
+      var iso = addDays(week.start, i), dt = parseIso(iso), d = dish(week.days[i]), sel = i === wSel;
+      h += '<div class="mrow' + (sel ? ' sel open' : '') + '" data-act="wSel" data-i="' + i + '" id="wr' + i + '">' +
+        '<div class="mtop"><div class="mday">' + esc(S('days')[dt.getDay()]) + '<b>' + digits(dt.getDate()) + '</b>' + esc(S('mons')[dt.getMonth()]) + '</div>' +
+        '<div class="th">' + (d ? pic(d, false) : '') + '</div><div class="mtx">' +
+        (wDayLocked(i) ? '<div class="mtag">✅ ' + esc(S('mFromTom')) + '</div>' : '') +
+        '<div class="n">' + esc(d ? dName(d) : S('emptyMsg')) + '</div>' +
+        (d ? '<div class="s">' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + ' · ' + esc(S('pro')[d.pro]) + '</div>' : '') + '</div>' +
+        (!locked && !wDayLocked(i) ? '<button class="rr2" data-act="weekRoll" data-i="' + i + '" aria-label="' + esc(S('aRr')) + '">↻</button>' : '<div class="mchev">▾</div>') + '</div>';
+      if (sel && d) {
+        h += '<div class="mx"><div class="mxi"><div class="t">' + esc(dName(d)) + ' <small>· ' + esc(S('main')) + ' · ' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + '</small></div>' +
+          '<div class="ds">' + esc(dDesc(d)) + '</div>' + ytLink(d) + '</div></div>';
+      }
+      h += '</div>';
+    }
+  }
+  var L = $('wList'), top = L.scrollTop;
+  L.innerHTML = h;
+  L.scrollTop = top;
+  $('wActs').innerHTML = actBar('w', locked, any);
+}
+function revealRow(listId, rowId) {
+  var L = $(listId), r = $(rowId);
+  if (!r) return;
+  var lt = L.getBoundingClientRect(), rt = r.getBoundingClientRect();
+  if (rt.bottom > lt.bottom) L.scrollTop += Math.min(rt.bottom - lt.bottom + 4, rt.top - lt.top);
+  else if (rt.top < lt.top) L.scrollTop -= (lt.top - rt.top) + 2;
+}
+
+/* ================= render: month ================= */
+var MDAYS = 30;
+var month = lsGet('month', null); // {start, days:[{m,s}], locked, f}
+if (!month || typeof month !== 'object' || !month.start || !(month.days instanceof Array)) month = null;
+var mSel = -1;
+function fKey() {
+  var c = filters.cu.slice().sort();
+  return c.join(',') + '|' + filters.pro.slice().sort().join(',') + '|' + (filters.time || 0) + '|' + (filters.bud || 0) + '|' + (filters.kids ? 1 : 0);
+}
+function saveMonth() { lsSet('month', month); }
+/* pick for month day i, no repeat within 14 days (both sides, plus past history), no same protein as neighbors */
+function monthPick(type, i, curId) {
+  var isMain = type === 'main', key = isMain ? 'm' : 's', days = month.days;
+  var base = basePool(type, isMain);
+  if (!base.length) return null;
+  var date = addDays(month.start, i), avoid = [];
+  if (isMain) {
+    var pv = i > 0 ? (days[i - 1] && dish(days[i - 1].m)) : mainOf(rec(addDays(date, -1)));
+    var nx = days[i + 1] && dish(days[i + 1].m);
+    if (pv) avoid.push(pv.pro); if (nx) avoid.push(nx.pro);
+  }
+  var W = [14, 10, 7, 5, 3, 2, 1, 0];
+  for (var pass = 0; pass < 2; pass++) {
+    for (var wi = 0; wi < W.length; wi++) {
+      var w = W[wi], ex = {}, k, j;
+      for (k = 1; k <= w; k++) {
+        j = i - k;
+        if (j >= 0) { if (days[j] && days[j][key]) ex[days[j][key]] = 1; }
+        else { var ids = recIds(rec(addDays(date, -k))); for (var q = 0; q < ids.length; q++) ex[ids[q]] = 1; }
+        j = i + k;
+        if (j < days.length && days[j] && days[j][key]) ex[days[j][key]] = 1;
+      }
+      var c = [];
+      for (k = 0; k < base.length; k++) {
+        var d = base[k];
+        if (ex[d.id] || d.id === curId) continue;
+        if (pass === 0 && isMain && avoid.indexOf(d.pro) >= 0) continue;
+        c.push(d);
+      }
+      if (c.length) return rnd(c).id;
+    }
+  }
+  return base[0].id;
+}
+function tomPlanDay() { var p = plans[tomIso()]; return p && p.main ? { m: p.main, s: p.side || null } : null; }
+function genMonth() {
+  month = { start: tomIso(), days: [], locked: false, f: fKey() };
+  topUpMonth();
+}
+function topUpMonth() {
+  var tp = tomPlanDay();
+  for (var i = month.days.length; i < MDAYS; i++) {
+    month.days.push({ m: null, s: null });
+    if (i === 0 && tp) { month.days[0] = tp; continue; }
+    month.days[i].m = monthPick('main', i, null);
+    month.days[i].s = monthPick('side', i, null);
+  }
+}
+function rollMonthDay(i) {
+  var d = month.days[i];
+  d.m = monthPick('main', i, d.m);
+  d.s = monthPick('side', i, d.s);
+}
+/* keep the plan starting tomorrow, keep 30 days, follow Tomorrow's lock on day 1 */
+function syncMonth() {
+  var tom = tomIso();
+  if (!month) { genMonth(); saveMonth(); return; }
+  var ch = false, off = daysBetween(month.start, tom);
+  if (off !== 0) {
+    month.days = off > 0 ? month.days.slice(off) : [];
+    month.start = tom; ch = true; if (mSel >= 0) mSel = -1;
+  }
+  if (month.days.length > MDAYS) { month.days.length = MDAYS; ch = true; }
+  if (month.days.length < MDAYS) { topUpMonth(); ch = true; }
+  var tp = tomPlanDay(), d0 = month.days[0];
+  if (tp && (d0.m !== tp.m || d0.s !== tp.s)) {
+    month.days[0] = tp; ch = true;
+    if (!month.locked) {
+      for (var i = 1; i <= 14 && i < month.days.length; i++) {
+        var di = dish(month.days[i].m), t0 = dish(tp.m);
+        if (month.days[i].m === tp.m || (i === 1 && di && t0 && di.pro === t0.pro)) rollMonthDay(i);
+      }
+    }
+  }
+  if (ch) saveMonth();
+}
+function mDayLocked(i) { return i === 0 && !!tomPlanDay(); }
+function renderMonth() {
+  var p = $('pMonth');
+  if (!full()) { $('mList').innerHTML = ''; $('mStrips').innerHTML = ''; $('mActs').innerHTML = ''; return; }
+  syncMonth();
+  var locked = !!month.locked, n = month.days.length, i;
+  var range = fmtShort(month.start) + ' – ' + fmtShort(addDays(month.start, n - 1));
+  var sh = '';
+  if (locked) {
+    sh += '<div class="strip lock">✅ <b>' + esc(S('mLocked')) + '</b><span class="hint">' + esc(range) + '</span><span class="sp"></span>' +
+      '<button class="mini" data-act="mUndo">↩ ' + esc(S('undo')) + '</button></div>';
+  } else {
+    sh += '<div class="strip">📅 <b>' + esc(S('mDays')) + '</b><span class="hint">' + esc(range) + '</span><span class="sp"></span><span class="hint">' +
+      esc(mSel >= 0 ? S('mSel') + ' ' + fmtDate(addDays(month.start, mSel)) : S('mHint')) + '</span></div>';
+    if (month.f !== fKey()) {
+      sh += '<div class="strip off">🔄 <span class="hint" style="color:inherit">' + esc(S('mFilt')) + '</span><span class="sp"></span>' +
+        '<button class="mini" data-act="mRegen">' + esc(S('mRegen')) + '</button><button class="x" data-act="mKeep" aria-label="' + esc(S('aDismiss')) + '">✕</button></div>';
+    }
+  }
+  $('mStrips').innerHTML = sh;
+  var any = false;
+  for (i = 0; i < n; i++) if (dish(month.days[i].m)) { any = true; break; }
+  var h = '';
+  if (!any) {
+    h = '<div class="none">🍽️<br>' + esc(S('emptyMsg')) + '<br><br><button class="btn pri" data-act="resetF">' + esc(S('reset')) + '</button></div>';
+  } else {
+    for (i = 0; i < n; i++) {
+      var iso = addDays(month.start, i), dt = parseIso(iso), m = dish(month.days[i].m), s = dish(month.days[i].s);
+      var sel = i === mSel;
+      h += '<div class="mrow' + (sel ? ' sel open' : '') + '" data-act="mSel" data-i="' + i + '" id="mr' + i + '">' +
+        '<div class="mtop"><div class="mday">' + esc(S('days')[dt.getDay()]) + '<b>' + digits(dt.getDate()) + '</b>' + esc(S('mons')[dt.getMonth()]) + '</div>' +
+        '<div class="th">' + (m ? pic(m, false) : '') + '</div><div class="mtx">' +
+        (mDayLocked(i) ? '<div class="mtag">✅ ' + esc(S('mFromTom')) + '</div>' : '') +
+        '<div class="n">' + esc(m ? dName(m) : S('emptyMsg')) + '</div>' +
+        (s ? '<div class="s">+ ' + esc(dName(s)) + '</div>' : '') + '</div><div class="mchev">▾</div></div>';
+      if (sel) {
+        h += '<div class="mx">';
+        var two = [[m, S('main')], [s, S('side')]];
+        for (var k = 0; k < 2; k++) {
+          var d = two[k][0]; if (!d) continue;
+          h += '<div class="mxi"><div class="t">' + esc(dName(d)) + ' <small>· ' + esc(two[k][1]) + ' · ' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + '</small></div>' +
+            '<div class="ds">' + esc(dDesc(d)) + '</div>' + ytLink(d) + '</div>';
+        }
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+  }
+  var L = $('mList'), top = L.scrollTop;
+  L.innerHTML = h;
+  L.scrollTop = top;
+  $('mActs').innerHTML = actBar('m', locked, any);
+}
+function revealSel() {
+  var L = $('mList'), r = $('mr' + mSel);
+  if (!r) return;
+  var lt = L.getBoundingClientRect(), rt = r.getBoundingClientRect();
+  if (rt.bottom > lt.bottom) L.scrollTop += Math.min(rt.bottom - lt.bottom + 4, rt.top - lt.top);
+  else if (rt.top < lt.top) L.scrollTop -= (lt.top - rt.top) + 2;
 }
 
 /* ================= render: history ================= */
@@ -998,7 +1296,7 @@ function renderHist() {
 
 function renderAll() {
   renderHeader(); renderTom(false);
-  if (tab === 'ram') renderRam(); else if (tab === 'week') renderWeek(); else if (tab === 'hist') renderHist();
+  if (tab === 'ram') renderRam(); else if (tab === 'week') renderWeek(); else if (tab === 'month') renderMonth(); else if (tab === 'hist') renderHist();
   if (sheetKind) renderSheet();
   if (payOpen) renderPay();
   if (aboutOpen) fillAbout();
@@ -1006,12 +1304,39 @@ function renderAll() {
 
 /* ================= sheets ================= */
 var sheetKind = null, ownDraft = { name: '', cu: 'eg', type: 'main', pro: 'veg', em: [] };
-var EMO = ['🍗', '🍖', '🥩', '🐟', '🍤', '🍳', '🧀', '🍚', '🍝', '🍜', '🍲', '🥘', '🍛', '🥗', '🥙', '🫓', '🍕', '🥔', '🍆', '🍅', '🥕', '🫘', '🍰', '🍮'];
-function openSheet(k) { sheetKind = k; $('ovSheet').className = 'ov on'; renderSheet(); SND.tick(); }
+/* picker emoji: [emoji, English name, Arabic name] */
+var EMO = [
+  ['🍗', 'Chicken', 'فراخ'], ['🍖', 'Meat on the bone', 'لحمة بالعضم'], ['🥩', 'Meat', 'لحمة'], ['🐟', 'Fish', 'سمك'],
+  ['🍤', 'Shrimp', 'جمبري'], ['🍳', 'Eggs', 'بيض'], ['🧀', 'Cheese', 'جبنة'], ['🥛', 'Milk', 'لبن'],
+  ['🍚', 'Rice', 'رز'], ['🍞', 'Bread', 'خبز'], ['🫓', 'Flatbread', 'عيش'], ['🍝', 'Pasta', 'مكرونة'],
+  ['🍜', 'Noodles', 'نودلز'], ['🍲', 'Soup', 'شوربة'], ['🥘', 'Casserole', 'طاجن'], ['🍛', 'Curry', 'كاري'],
+  ['🥗', 'Salad', 'سلطة'], ['🥙', 'Sandwich', 'ساندوتش'], ['🍕', 'Pizza', 'بيتزا'], ['🥔', 'Potato', 'بطاطس'],
+  ['🍆', 'Eggplant', 'باذنجان'], ['🍅', 'Tomato', 'طماطم'], ['🥕', 'Carrot', 'جزر'], ['🫘', 'Beans', 'فول'],
+  ['🧅', 'Onion', 'بصل'], ['🧄', 'Garlic', 'توم'], ['🌶️', 'Hot pepper', 'شطة'], ['🧂', 'Salt & spices', 'ملح وبهارات'],
+  ['🥬', 'Greens', 'خضرة'], ['🍋', 'Lemon', 'ليمون'], ['🍰', 'Cake', 'كيكة'], ['🍮', 'Pudding', 'مهلبية']
+];
+var emLast = null;
+function emName(e) { for (var i = 0; i < EMO.length; i++) if (EMO[i][0] === e) return lang === 'ar' ? EMO[i][2] : EMO[i][1]; return ''; }
+function emCapHTML() {
+  if (emLast) return '<span class="ce">' + emLast + '</span><span>' + esc(emName(emLast)) + '</span>';
+  if (ownDraft.em.length) {
+    var a = [];
+    for (var i = 0; i < ownDraft.em.length; i++) a.push(ownDraft.em[i] + ' ' + esc(emName(ownDraft.em[i])));
+    return '<span>' + esc(S('emSel')) + ' ' + a.join(lang === 'ar' ? '، ' : ', ') + '</span>';
+  }
+  return '<span>' + esc(S('emHint')) + '</span>';
+}
+function showEmCap(e) {
+  var c = $('emCap'); if (!c) return;
+  emLast = e; c.className = 'emcap'; c.innerHTML = emCapHTML();
+}
+function openSheet(k) { sheetKind = k; emLast = null; $('ovSheet').className = 'ov on'; renderSheet(); SND.tick(); }
 function closeSheet() {
   var was = sheetKind; sheetKind = null; $('ovSheet').className = 'ov';
   if (was === 'filters') { reRollIfInvalid(); }
   renderAll();
+  if (was === 'filters' && tab === 'month' && month && !month.locked && month.f !== fKey()) toast(S('mFiltT'));
+  if (was === 'filters' && tab === 'week' && week && !week.locked && week.f !== fKey()) toast(S('wFiltT'));
 }
 function reRollIfInvalid() {
   if (!tomLocked()) ensureCur();
@@ -1030,8 +1355,8 @@ function renderSheet() {
       h += chip('fCu', c, open && filters.cu.indexOf(c) >= 0, FLAG[c] + ' ' + esc(cuName(c)) + (open ? '' : ' <span class="lkI">🔒</span>'), open ? '' : ' lkd');
     }
     h += '</div><div class="sec">' + esc(S('fPro')) + '</div><div class="chs">';
-    var pros = ['', 'chicken', 'meat', 'fish', 'veg', 'eggs'];
-    for (i = 0; i < pros.length; i++) h += chip('fPro', pros[i], filters.pro === pros[i], esc(S('pro')[pros[i] || 'any']));
+    h += chip('fPro', '', !filters.pro.length, esc(S('pro').any));
+    for (i = 0; i < PROS.length; i++) h += chip('fPro', PROS[i], filters.pro.indexOf(PROS[i]) >= 0, esc(S('pro')[PROS[i]]));
     h += '</div><div class="sec">' + esc(S('fTime')) + '</div><div class="chs">';
     for (i = 0; i < 3; i++) h += chip('fTime', i, (filters.time || 0) === i, esc(i ? S('t')[i] : S('any')));
     h += '</div><div class="sec">' + esc(S('fBud')) + '</div><div class="chs">';
@@ -1050,8 +1375,11 @@ function renderSheet() {
     var pr = ['chicken', 'meat', 'fish', 'veg', 'eggs'];
     for (i = 0; i < pr.length; i++) h += chip('oPro', pr[i], ownDraft.pro === pr[i], esc(S('pro')[pr[i]]));
     h += '</div><div class="sec">' + esc(S('ownEm')) + '</div><div class="eg">';
-    for (i = 0; i < EMO.length; i++) h += '<button class="em' + (ownDraft.em.indexOf(EMO[i]) >= 0 ? ' on' : '') + '" data-act="oEm" data-v="' + EMO[i] + '">' + EMO[i] + '</button>';
-    h += '</div><div class="sh-f" style="margin-top:12px"><button class="btn pri" data-act="ownSave">' + esc(S('save')) + '</button></div>';
+    for (i = 0; i < EMO.length; i++) {
+      var en = lang === 'ar' ? EMO[i][2] : EMO[i][1];
+      h += '<button class="em' + (ownDraft.em.indexOf(EMO[i][0]) >= 0 ? ' on' : '') + '" data-act="oEm" data-v="' + EMO[i][0] + '" title="' + esc(en) + '" aria-label="' + esc(en) + '">' + EMO[i][0] + '</button>';
+    }
+    h += '</div><div class="emcap' + (!emLast && !ownDraft.em.length ? ' hint' : '') + '" id="emCap" aria-live="polite">' + emCapHTML() + '</div><div class="sh-f" style="margin-top:12px"><button class="btn pri" data-act="ownSave">' + esc(S('save')) + '</button></div>';
     h += '<div class="sec">' + esc(S('ownT')) + '</div>';
     if (!own.length) h += '<div class="none" style="padding:10px">' + esc(S('ownNone')) + '</div>';
     for (k = 0; k < own.length; k++) {
@@ -1066,13 +1394,18 @@ function renderSheet() {
   var sc2 = el.querySelector('.sh-b'); if (sc2) sc2.scrollTop = top;
   var inp = $('ownName');
   if (inp) inp.addEventListener('input', function () { ownDraft.name = inp.value; });
+  var eg = el.querySelector('.eg');
+  if (eg) eg.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest ? e.target.closest('.em') : null;
+    if (b) showEmCap(b.getAttribute('data-v'));
+  });
 }
 function saveFilters() { lsSet('filters', filters); }
 
 /* ================= paywall ================= */
-var payOpen = false;
+var payOpen = false, payTab = null;
 function openPay() { payOpen = true; $('ovPay').className = 'ov on'; renderPay(); SND.tick(); }
-function closePay() { payOpen = false; $('ovPay').className = 'ov'; }
+function closePay() { payOpen = false; payTab = null; $('ovPay').className = 'ov'; }
 function renderPay() {
   var h = '<div style="font-size:44px">🍽️</div><h2>' + esc(S('payT')) + '</h2>';
   if (full()) {
@@ -1118,7 +1451,7 @@ function act(a, el) {
   switch (a) {
     case 'tab':
       var k = el.getAttribute('data-k');
-      if (tabLocked(k)) { openPay(); return; }
+      if (tabLocked(k)) { payTab = k; openPay(); return; }
       tab = k; lsSet('ramadan', tab); SND.tick(); renderAll(); break;
     case 'another': doAnother(); break;
     case 'accept': doAccept(); break;
@@ -1136,7 +1469,10 @@ function act(a, el) {
       var ix = filters.cu.indexOf(v);
       if (ix >= 0) filters.cu.splice(ix, 1); else filters.cu.push(v);
       saveFilters(); SND.tick(); renderSheet(); break;
-    case 'fPro': filters.pro = v; saveFilters(); SND.tick(); renderSheet(); break;
+    case 'fPro':
+      if (!v) filters.pro = [];
+      else { var pi = filters.pro.indexOf(v); if (pi >= 0) filters.pro.splice(pi, 1); else filters.pro.push(v); }
+      saveFilters(); SND.tick(); renderSheet(); break;
     case 'fTime': filters.time = +v; saveFilters(); SND.tick(); renderSheet(); break;
     case 'fBud': filters.bud = +v; saveFilters(); SND.tick(); renderSheet(); break;
     case 'fKids': filters.kids = !filters.kids; saveFilters(); SND.tick(); renderSheet(); break;
@@ -1146,34 +1482,94 @@ function act(a, el) {
     case 'oEm':
       var ei = ownDraft.em.indexOf(v);
       if (ei >= 0) ownDraft.em.splice(ei, 1); else { if (ownDraft.em.length >= 3) ownDraft.em.shift(); ownDraft.em.push(v); }
+      emLast = v;
       SND.tick(); renderSheet(); break;
     case 'ownSave':
       var nm = (ownDraft.name || '').replace(/^\s+|\s+$/g, '');
       if (!nm || !ownDraft.em.length) { toast(S('ownNeed')); return; }
       own.push({ id: 'u' + Date.now().toString(36), own: true, en: nm, ar: nm, cu: ownDraft.cu, type: ownDraft.type, pro: ownDraft.pro,
         time: 1, bud: 1, kids: true, em: ownDraft.em.slice(), dEn: '', dAr: '' });
-      lsSet('own', own); ownDraft = { name: '', cu: ownDraft.cu, type: ownDraft.type, pro: ownDraft.pro, em: [] };
+      lsSet('own', own); ownDraft = { name: '', cu: ownDraft.cu, type: ownDraft.type, pro: ownDraft.pro, em: [] }; emLast = null;
       SND.lock(); toast(S('ownSaved')); renderSheet(); break;
     case 'ownDel':
       var o2 = []; for (var q = 0; q < own.length; q++) if (own[q].id !== v) o2.push(own[q]);
       own = o2; lsSet('own', own); SND.tick(); reRollIfInvalid(); renderSheet(); break;
     case 'payUnlock':
-      unlocked = true; lsSet('unlocked', 1); SND.unlock(); toast(S('unlockedToast')); closePay(); renderAll(); break;
+      unlocked = true; lsSet('unlocked', 1); if (payTab) { tab = payTab; lsSet('ramadan', tab); } payTab = null; SND.unlock(); toast(S('unlockedToast')); closePay(); renderAll(); break;
     case 'payClose': closePay(); break;
-    case 'ramRoll': if (!ramLocked()) { rollRam(i); SND.roll(); updateRamCard(i); } break;
-    case 'ramLock':
-      var dd = tomIso(); plans[dd] = plans[dd] || {}; plans[dd].r = ram.slice();
+    case 'ramRoll': if (!ramLocked()) { rollRam(i); SND.roll(); renderRam(); } break;
+    case 'ramSel':
+      if (ramLocked()) return;
+      rSel = rSel === i ? -1 : i; SND.tick(); renderRam(); break;
+    case 'ramAnother':
+      if (ramLocked()) return;
+      if (rSel >= 0) { rollRam(rSel); toast(S('rNewOne') + ' ' + S('ram')[rSel]); }
+      else { for (var ri = 0; ri < 4; ri++) rollRam(ri); toast(S('rNewAll')); }
+      SND.roll(); renderRam(); break;
+    case 'ramAccept':
+      if (ramLocked()) return;
+      var dd = tomIso(), rr = ram.slice(), okR = false;
+      for (var rk = 0; rk < 4; rk++) if (dish(rr[rk])) okR = true;
+      if (!okR) return;
+      plans[dd] = plans[dd] || {}; plans[dd].r = rr; rSel = -1;
       savePlans(); syncHist(dd); SND.lock(); toast(S('lockedToast')); renderRam(); break;
     case 'ramUndo':
       var d2 = tomIso(); if (plans[d2]) { delete plans[d2].r; if (!plans[d2].main) delete plans[d2]; }
       savePlans(); syncHist(d2); SND.tick(); renderRam(); break;
-    case 'genWeek': genWeek(); SND.roll(); renderWeek(); break;
-    case 'weekRoll': rerollWeek(i); SND.roll(); renderWeek(); break;
-    case 'saveWeek': lsSet('week', week); SND.lock(); toast(S('weekSaved')); break;
+    case 'weekRoll':
+      if (!week || week.locked) return;
+      if (wDayLocked(i)) { toast(S('mTomLocked')); return; }
+      rerollWeek(i); saveWeekLS(); SND.roll(); renderWeek(); break;
+    case 'wSel':
+      wSel = wSel === i ? -1 : i; SND.tick(); renderWeek(); if (wSel >= 0) revealRow('wList', 'wr' + wSel); break;
+    case 'wAnother':
+      if (!week || week.locked) return;
+      if (wSel >= 0) {
+        if (wDayLocked(wSel)) { toast(S('mTomLocked')); return; }
+        rerollWeek(wSel); toast(S('mNewDay') + ' ' + fmtDate(addDays(week.start, wSel)));
+      } else { genWeek(); toast(S('wNewAll')); }
+      saveWeekLS(); SND.roll(); renderWeek(); if (wSel >= 0) revealRow('wList', 'wr' + wSel); break;
+    case 'wAccept':
+      if (!week) return;
+      week.locked = true; saveWeekLS(); SND.lock(); toast(S('weekSaved')); renderWeek(); break;
+    case 'wUndo':
+      if (!week) return;
+      week.locked = false; saveWeekLS(); SND.tick(); renderWeek(); break;
+    case 'wRegen':
+      if (!week || week.locked) return;
+      genWeek(); wSel = -1; saveWeekLS(); SND.roll(); toast(S('wRegenT')); $('wList').scrollTop = 0; renderWeek(); break;
+    case 'wKeep':
+      if (!week) return;
+      week.f = fKey(); saveWeekLS(); SND.tick(); renderWeek(); break;
+    case 'mSel':
+      mSel = mSel === i ? -1 : i; SND.tick(); renderMonth(); if (mSel >= 0) revealSel(); break;
+    case 'mAnother':
+      if (!month || month.locked) return;
+      if (mSel >= 0) {
+        if (mDayLocked(mSel)) { toast(S('mTomLocked')); return; }
+        rollMonthDay(mSel); saveMonth(); SND.roll();
+        toast(S('mNewDay') + ' ' + fmtDate(addDays(month.start, mSel)));
+      } else {
+        genMonth(); saveMonth(); SND.roll(); toast(S('mNewAll'));
+      }
+      renderMonth(); if (mSel >= 0) revealSel(); break;
+    case 'mAccept':
+      if (!month) return;
+      month.locked = true; saveMonth(); SND.lock(); toast(S('mSaved')); renderMonth(); break;
+    case 'mUndo':
+      if (!month) return;
+      month.locked = false; saveMonth(); SND.tick(); renderMonth(); break;
+    case 'mRegen':
+      if (!month || month.locked) return;
+      genMonth(); mSel = -1; saveMonth(); SND.roll(); toast(S('mRegenT')); $('mList').scrollTop = 0; renderMonth(); break;
+    case 'mKeep':
+      if (!month) return;
+      month.f = fKey(); saveMonth(); SND.tick(); renderMonth(); break;
   }
 }
 document.addEventListener('click', function (e) {
   if (suppressClick) { suppressClick = false; e.preventDefault(); return; }
+  if (e.target.closest && e.target.closest('a')) return;
   var el = e.target.closest ? e.target.closest('[data-act]') : null;
   if (!el || el.disabled) return;
   act(el.getAttribute('data-act'), el);
@@ -1252,9 +1648,14 @@ document.addEventListener('gesturechange', function (e) { e.preventDefault(); },
 document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 var lastTouch = 0;
 document.addEventListener('touchend', function (e) {
-  var now = Date.now();
-  if (now - lastTouch < 300 && !(e.target.closest && e.target.closest('a,input'))) e.preventDefault();
+  var now = Date.now(), fast = now - lastTouch < 300, t = e.target;
   lastTouch = now;
+  if (!fast || (t.closest && t.closest('a,input,textarea'))) return;
+  if (e.changedTouches && e.changedTouches.length > 1) { e.preventDefault(); return; }
+  /* fast second tap: stop double-tap zoom, but still deliver the tap to controls (emoji, chips, buttons) */
+  var ctl = t.closest ? t.closest('button,[data-act]') : null;
+  e.preventDefault();
+  if (ctl && !ctl.disabled) ctl.click();
 }, { passive: false });
 document.addEventListener('touchmove', function (e) {
   if (e.touches && e.touches.length > 1) { e.preventDefault(); return; }
@@ -1275,7 +1676,7 @@ function frame() {
   var td = todayIso();
   if (td !== lastDay) {
     var first = !lastDay; lastDay = td;
-    if (!first) { cur = { main: null, side: null }; ram = [null, null, null, null]; renderAll(); }
+    if (!first) { cur = { main: null, side: null }; ram = [null, null, null, null]; mSel = -1; rSel = -1; wSel = -1; renderAll(); }
   }
   requestAnimationFrame(frame);
 }
@@ -1285,7 +1686,7 @@ renderAll();
 lastDay = todayIso();
 requestAnimationFrame(frame);
 
-window.__dd = { dishes: DISHES, pick: pick, plans: function () { return plans; }, history: function () { return history; }, full: full, paywall: function () { return PAYWALL; } };
+window.__dd = { dishes: DISHES, pick: pick, month: function () { return month; }, plans: function () { return plans; }, history: function () { return history; }, full: full, paywall: function () { return PAYWALL; } };
 })();
 </script>
 </body>
