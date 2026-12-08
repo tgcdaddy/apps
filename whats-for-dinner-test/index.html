@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tomorrow">
+<meta name="theme-color" content="#FFF4E3">
+<meta name="format-detection" content="telephone=no">
+<title>What's for Tomorrow?</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#FFF4E3}
+body{position:fixed;left:0;top:0;right:0;bottom:0;touch-action:none;overscroll-behavior:none;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#3B2A20;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Geeza Pro","Noto Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+#app{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;
+ padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 14px)}
+body.land #app{padding:max(env(safe-area-inset-top),10px) max(env(safe-area-inset-right),30px) max(env(safe-area-inset-bottom),10px) max(env(safe-area-inset-left),30px)}
+#top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:0 0 auto}
+#title{flex:1 1 0;min-width:0;font-weight:800;font-size:clamp(16px,4.8vw,21px);color:#E8553D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
+#hbtns{display:flex;gap:8px;flex:0 0 auto}
+.ib{width:40px;height:40px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 8px rgba(120,70,30,.16);font-size:19px;line-height:40px;padding:0;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.ib:active{transform:scale(.92)}
+#tabs{order:3;width:100%;display:flex;gap:6px}
+.tab{flex:1 1 0;min-width:0;border:none;border-radius:999px;background:#fff;padding:9px 2px;font-size:13.5px;font-weight:700;box-shadow:0 2px 6px rgba(120,70,30,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab.on{background:#E8553D;color:#fff}
+.tab .lk{font-size:10px;margin-inline-start:2px;filter:grayscale(.2)}
+body.land #title{flex:0 1 auto;font-size:18px;max-width:30%}
+body.land #tabs{order:0;width:auto;flex:1 1 0}
+body.land .tab{padding:8px 4px;font-size:13px}
+#main{flex:1 1 0;min-height:0;position:relative;margin-top:10px}
+.panel{position:absolute;left:0;top:0;right:0;bottom:0;display:none;flex-direction:column}
+.panel.on{display:flex}
+/* tomorrow */
+#strips{flex:0 0 auto}
+.strip{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;margin-bottom:8px;font-size:14px;box-shadow:0 1px 4px rgba(120,70,30,.1);white-space:nowrap;overflow:hidden}
+.strip b{overflow:hidden;text-overflow:ellipsis}
+.strip.lock{background:#EEF5E6;color:#4C6B35}
+.strip .sp{flex:1}
+.mini{border:none;border-radius:999px;background:#fff;padding:6px 12px;font-weight:700;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.12);flex:0 0 auto}
+#tbody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px}
+body.land #tbody{flex-direction:row}
+#deckWrap{flex:1 1 0;min-height:0;min-width:0;position:relative}
+#deck{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;gap:10px;will-change:transform}
+body.land #deck{flex-direction:row}
+.card{flex:1 1 0;min-height:0;min-width:0;background:#fff;border-radius:22px;box-shadow:0 4px 16px rgba(120,70,30,.13);display:flex;align-items:center;gap:12px;padding:10px 12px;position:relative;overflow:hidden}
+.pic{flex:0 0 auto;width:clamp(84px,38vw,170px)}
+.card .ds{-webkit-line-clamp:4}
+body.land .card .ds{-webkit-line-clamp:3}
+body.land .pic{width:clamp(70px,15vw,140px)}
+.pic svg{display:block;width:100%;height:auto;overflow:visible}
+.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.6) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.tilt{animation:tilt 4s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.info{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;max-height:100%;overflow:hidden}
+.slot{font-size:12px;font-weight:700;color:#8A7565;text-transform:uppercase;letter-spacing:.5px}
+.nm{font-size:19px;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cu{font-size:13px;color:#6B8E4E;font-weight:700}
+.ds{font-size:13.5px;line-height:1.3;color:#5B4636;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11.5px;background:#FFF4E3;border-radius:999px;padding:2px 8px;color:#6B4E3A;white-space:nowrap}
+.yt{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:#E62117;color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px;margin-top:2px;white-space:nowrap}
+.yt svg{width:14px;height:14px;flex:0 0 auto}
+.yt{max-width:100%;min-width:0;flex:0 0 auto}
+.yt span{min-width:0}
+body.land .yt{white-space:normal;line-height:1.15;padding:5px 10px;font-size:12px;gap:4px}
+.rr{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;border:none;background:#FFF4E3;font-size:17px;padding:0;line-height:32px}
+.rr:active{transform:rotate(-90deg)}
+#acts{flex:0 0 auto;display:flex;gap:8px}
+body.land #acts{flex-direction:column;width:150px;justify-content:center}
+.btn{border:none;border-radius:16px;padding:12px 8px;font-weight:800;font-size:15px;background:#fff;box-shadow:0 2px 8px rgba(120,70,30,.15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:#E8553D;color:#fff}
+.btn.ok{background:#6B8E4E;color:#fff}
+.btn.sf{background:#F4B73E;color:#3B2A20}
+#acts .btn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;font-size:13px}
+#acts .ai{font-size:19px;line-height:1}
+#acts .al{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+body.land #acts .btn{flex-direction:row;gap:6px;padding:12px 8px;font-size:15px}
+#acts .btn.sq{flex:0 0 52px}
+body.land #acts .btn{flex:0 0 auto}
+body.land #acts .btn.sq{flex:0 0 auto}
+.empty{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 4px 16px rgba(120,70,30,.13)}
+.empty .big{font-size:54px}
+.empty p{margin:0;font-size:16px;font-weight:700;max-width:280px}
+#check{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:#6B8E4E;color:#fff;font-size:64px;line-height:110px;text-align:center;opacity:0;pointer-events:none;transform:scale(.4)}
+#check.go{animation:chk .9s ease-out}
+@keyframes chk{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}55%{transform:scale(.95)}75%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.2)}}
+/* lists */
+.ptop{flex:0 0 auto;display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.ptop .btn{flex:1 1 0;padding:10px 8px}
+.scroll{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;border-radius:18px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:6px 10px;margin-bottom:8px;box-shadow:0 2px 8px rgba(120,70,30,.1)}
+.row .th{width:54px;flex:0 0 auto}
+.row .th svg{width:100%;height:auto;display:block}
+.row .tx{flex:1 1 0;min-width:0}
+.row .d{font-size:12px;color:#8A7565;font-weight:700}
+.row .n{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:12.5px;color:#6B8E4E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rr2{width:36px;height:36px;border-radius:50%;border:none;background:#FFF4E3;font-size:18px;padding:0;flex:0 0 auto}
+.none{text-align:center;color:#8A7565;padding:30px 10px;font-size:15px}
+/* ramadan */
+#ramGrid{display:block}
+body.land #ramGrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:100%}
+.rcard{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 10px;margin-bottom:8px;box-shadow:0 2px 10px rgba(120,70,30,.12);position:relative;min-height:0;overflow:hidden}
+body.land .rcard{margin-bottom:0}
+.rcard .pic{width:96px}
+body.land .rcard .pic{width:clamp(56px,9vw,90px)}
+.rcard .nm{font-size:16px}
+.rcard .ds{-webkit-line-clamp:2;font-size:12.5px}
+body.land .rcard .ds{-webkit-line-clamp:1}
+.rcard .yt{padding:4px 10px;font-size:12px}
+body.land #pRam .scroll{overflow:hidden}
+/* overlays */
+.ov{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(40,25,15,.45);display:none;z-index:50}
+.ov.on{display:flex}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:88%;background:#FFF9F0;border-radius:24px 24px 0 0;display:flex;flex-direction:column;padding:14px 18px calc(env(safe-area-inset-bottom) + 12px);animation:up .28s ease-out;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+body.land .sheet{max-height:94%;padding-left:max(env(safe-area-inset-left),24px);padding-right:max(env(safe-area-inset-right),24px)}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sh-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex:0 0 auto}
+.sh-h h2{flex:1;margin:0;font-size:20px}
+.sh-b{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.sec{font-size:13px;font-weight:800;color:#8A7565;margin:12px 0 6px}
+.chs{display:flex;flex-wrap:wrap;gap:6px}
+.fc{border:2px solid #EAD9C3;background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700}
+.fc.on{border-color:#E8553D;background:#FDE4DE;color:#B83A25}
+.fc.lkd{background:#EFEDEA;color:#9A928A;border-color:#E0DCD7}
+.lkI{color:#C99A1E}
+.tg{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-top:12px}
+.sw{width:50px;height:30px;border-radius:999px;background:#D9CFC4;position:relative;border:none;padding:0;flex:0 0 auto}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:#6B8E4E}
+.sw.on::after{left:23px}
+.sh-f{display:flex;gap:8px;margin-top:12px;flex:0 0 auto}
+.sh-f .btn{flex:1}
+input.tx{width:100%;font-size:16px;padding:10px 12px;border-radius:14px;border:2px solid #EAD9C3;background:#fff;font-family:inherit;color:#3B2A20;-webkit-user-select:text;user-select:text}
+.eg{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.em{font-size:24px;border:2px solid transparent;background:#fff;border-radius:12px;padding:4px 0}
+.em.on{border-color:#E8553D;background:#FDE4DE}
+.modal{margin:auto;position:relative}
+.card2{background:#fff;border-radius:28px;padding:20px;width:min(340px,90vw);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.pw h2{margin:4px 0 2px;font-size:22px;color:#E8553D}
+.pw .price{display:inline-block;background:#FFF1CC;color:#7A5A00;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin:6px 0}
+.pw ul{text-align:start;margin:8px 0;padding:0;list-style:none}
+.pw li{padding:5px 0;font-size:14.5px;font-weight:600}
+.pw .note{font-size:12.5px;color:#8A7565;margin:8px 0}
+.pw .btn{width:100%;margin-top:8px}
+/* about */
+#about .card2{border:1.5px solid #4FB8C9;padding:22px 20px 18px}
+#abIcon{width:84px;height:84px;border-radius:20px;box-shadow:0 0 22px rgba(79,184,201,.55),0 4px 12px rgba(0,0,0,.15);display:block;margin:0 auto 10px}
+#abName{font-size:26px;font-weight:900;line-height:1.2;background:linear-gradient(90deg,#E8553D,#F4B73E 55%,#2F9FB0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#abVer{color:#14A3A0;font-weight:700;font-size:14px;margin:4px 0 12px}
+#abBox{background:#F2F3F5;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.7;text-align:left}
+html[dir=rtl] #abBox{text-align:right}
+#abBox .l{color:#6B7280;font-weight:700}
+#abBox .n{font-weight:800;font-size:16px}
+#abBox a{color:#1F6FD1;text-decoration:none}
+#abNote{font-size:12px;color:#7A7A7A;margin:10px 2px 12px;line-height:1.5}
+#abClose{width:100%;border:none;border-radius:999px;padding:13px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#2F80ED,#3DB6E8)}
+#about .modal{max-height:100%;padding:10px 0;box-sizing:border-box;display:flex}
+#abCard{max-height:calc(100vh - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;box-sizing:border-box}
+@media (max-height:520px){
+ #about .card2{padding:12px 18px 12px;width:min(380px,90vw)}
+ #abIcon{width:52px;height:52px;border-radius:14px;margin-bottom:4px}
+ #abName{font-size:21px}
+ #abVer{font-size:13px;margin:2px 0 6px}
+ #abBox{padding:7px 12px;font-size:13px;line-height:1.45}
+ #abBox .n{font-size:15px}
+ #abNote{font-size:11.5px;margin:6px 2px 8px;line-height:1.35}
+ #abClose{padding:10px;font-size:15px}
+}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:#3B2A20;color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:80;white-space:nowrap}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top">
+  <div id="title"></div>
+  <div id="tabs"></div>
+  <div id="hbtns">
+   <button class="ib" id="bMute" aria-label="Sound"></button>
+   <button class="ib" id="bInfo" aria-label="About">&#9432;</button>
+   <button class="ib" id="bLang" aria-label="Language">&#127760;</button>
+  </div>
+ </div>
+ <div id="main">
+  <div class="panel" id="pTom">
+   <div id="strips"></div>
+   <div id="tbody">
+    <div id="deckWrap"><div id="deck"></div><div id="check">&#10003;</div></div>
+    <div id="acts"></div>
+   </div>
+  </div>
+  <div class="panel" id="pRam"></div>
+  <div class="panel" id="pWeek"></div>
+  <div class="panel" id="pHist"></div>
+ </div>
+</div>
+<div class="ov" id="ovSheet"><div class="sheet" id="sheet"></div></div>
+<div class="ov" id="ovPay"><div class="modal"><div class="card2 pw" id="pay"></div></div></div>
+<div class="ov" id="about"><div class="modal"><div class="card2" id="abCard" role="dialog" aria-modal="true">
+ <img id="abIcon" alt="">
+ <div id="abName"></div>
+ <div id="abVer"></div>
+ <div id="abBox"></div>
+ <div id="abNote"></div>
+ <button id="abClose"></button>
+</div></div></div>
+<div id="toast"></div>
+<script>
+(function () {
+'use strict';
+
+/* ================= storage ================= */
+function lsGet(k, def) {
+  try { var v = localStorage.getItem('dd_' + k); if (v === null || v === undefined) return def; return JSON.parse(v); } catch (e) { return def; }
+}
+function lsSet(k, v) { try { localStorage.setItem('dd_' + k, JSON.stringify(v)); } catch (e) {} }
+
+var PAYWALL = true;
+try { PAYWALL = !/[?&]paywall=0\b/.test(location.search); } catch (e) {}
+
+/* ================= data ================= */
+var CUS = ['eg', 'gulf', 'lev', 'in', 'ma', 'tr', 'it', 'as'];
+var FREE_CU = { eg: 1, gulf: 1 };
+var FLAG = { eg: '🇪🇬', gulf: '🇸🇦', lev: '🇱🇧', 'in': '🇮🇳', ma: '🇲🇦', tr: '🇹🇷', it: '🇮🇹', as: '🥢' };
+var CU_EN = { eg: 'Egyptian', gulf: 'Saudi & Gulf', lev: 'Levantine', 'in': 'Indian', ma: 'Moroccan', tr: 'Turkish', it: 'Italian', as: 'Asian' };
+var CU_AR = { eg: 'مصري', gulf: 'سعودي وخليجي', lev: 'شامي', 'in': 'هندي', ma: 'مغربي', tr: 'تركي', it: 'إيطالي', as: 'آسيوي' };
+
+// [cu, type, protein, time, budget, kids, emoji, en, ar, descEn, descAr, drink]
+var RAW = [
+/* ---------- Egyptian ---------- */
+['eg','main','veg',2,1,1,'🍝 🍚 🧅','Koshari','كشري','Rice, lentils and pasta topped with spicy tomato sauce and crispy onions.','أرز وعدس ومكرونة مع صلصة طماطم حارة وبصل مقرمش.'],
+['eg','main','chicken',2,2,1,'🥬 🍗 🍚','Molokhia with chicken','ملوخية بالفراخ','Garlicky green molokhia served with roast chicken and white rice.','ملوخية خضراء بالتقلية تُقدَّم مع الفراخ المحمرة والأرز الأبيض.'],
+['eg','main','veg',3,2,0,'🫑 🍆 🍅','Mahshi (stuffed vegetables)','محشي','Peppers, zucchini and vine leaves stuffed with herby tomato rice.','فلفل وكوسة وورق عنب محشي بأرز متبل بالطماطم والخضرة.'],
+['eg','main','meat',3,3,0,'🍖 🍚 🧄','Fatta with meat','فتة باللحمة','Crispy bread, rice and tender meat with garlic-vinegar tomato sauce.','عيش مقرمش وأرز ولحمة طرية مع صلصة الطماطم بالخل والثوم.'],
+['eg','main','fish',2,2,0,'🐟 🍚 🧅','Fish sayadeya','صيادية سمك','Fish on brown onion rice cooked in a rich fish broth.','سمك على أرز بني بالبصل مطبوخ في شوربة السمك.'],
+['eg','main','meat',2,2,1,'🍝 🧀 🥩','Macaroni bechamel','مكرونة بالبشاميل','Baked pasta with spiced minced meat under a creamy béchamel top.','مكرونة في الفرن باللحمة المفرومة ووش بشاميل كريمي.'],
+['eg','main','meat',1,1,1,'🥙 🥩 🌶️','Hawawshi','حواوشي','Baladi bread stuffed with spiced minced meat and baked until crisp.','عيش بلدي محشي لحمة مفرومة متبلة ومخبوز لحد ما يقرمش.'],
+['eg','main','meat',2,2,0,'🥘 🍖 🍅','Okra with meat','بامية باللحمة','Tender okra stewed with meat in tomato sauce, served with rice.','بامية مطبوخة باللحمة في صلصة الطماطم وتتقدم مع الأرز.'],
+['eg','main','chicken',1,2,1,'🍗 🍋 🍟','Chicken pané','فراخ بانيه','Thin breaded chicken fillets fried golden and crispy.','صدور فراخ متغلفة بالبقسماط ومقلية لحد ما تحمر.'],
+['eg','main','veg',2,1,0,'🍆 🍅 🧄','Mesaqaa','مسقعة','Fried eggplant simmered in a garlicky tomato sauce.','باذنجان مقلي متسبك في صلصة طماطم بالثوم.'],
+['eg','main','fish',1,1,1,'🐟 🍋 🥗','Fried tilapia','بلطي مقلي','Crispy fried tilapia with lemon, tahini and salad.','بلطي مقلي مقرمش مع الليمون والطحينة والسلطة.'],
+['eg','side','veg',1,1,1,'🥣 🍋','Tahini salad','سلطة طحينة','Creamy sesame tahini with lemon, garlic and cumin.','طحينة كريمية بالليمون والثوم والكمون.'],
+['eg','side','veg',1,1,1,'🥒 🍅 🧅','Baladi salad','سلطة بلدي','Chopped tomato, cucumber and onion with lemon and cumin.','طماطم وخيار وبصل مقطعين صغير بالليمون والكمون.'],
+['eg','side','veg',1,1,0,'🥕 🥒','Home pickles','طرشي بلدي','Tangy pickled carrots, cucumbers and lemons.','طرشي بيتي حامض من الجزر والخيار والليمون.'],
+['eg','soup','veg',2,1,1,'🥣 🍋','Lentil soup','شوربة عدس','Smooth yellow lentil soup with cumin and a squeeze of lemon.','شوربة عدس أصفر ناعمة بالكمون وعصرة ليمون.'],
+['eg','soup','chicken',1,1,1,'🍲 🍗','Orzo soup','شوربة لسان عصفور','Light chicken broth with toasted orzo pasta.','مرقة فراخ خفيفة بلسان العصفور المحمر.'],
+['eg','soup','veg',2,1,1,'🥕 🥔 🍅','Vegetable soup','شوربة خضار','Carrots, potatoes and zucchini in a warm tomato broth.','جزر وبطاطس وكوسة في مرقة طماطم دافية.'],
+['eg','dessert','veg',2,2,1,'🥐 🥛 🥜','Om Ali','أم علي','Baked pastry pudding with hot milk, nuts and raisins.','رقائق عجين في الفرن باللبن السخن والمكسرات والزبيب.'],
+['eg','dessert','veg',2,1,1,'🍰 🥥','Basbousa','بسبوسة','Semolina cake soaked in sweet syrup with coconut.','كيكة سميد مسقية بالشربات وجوز الهند.'],
+['eg','dessert','veg',2,2,1,'🍯 🥜','Konafa','كنافة','Golden shredded pastry filled with cream and drizzled with syrup.','كنافة محمرة محشية قشطة ومسقية بالشربات.'],
+['eg','dessert','veg',2,1,1,'🍚 🥛','Rice pudding','رز بلبن','Creamy rice pudding with vanilla and a dusting of cinnamon.','رز بلبن كريمي بالفانيليا ورشة قرفة.'],
+['eg','dessert','veg',1,1,1,'🥥 🥛','Sobia','سوبيا','Cold, sweet coconut-milk drink loved in Ramadan.','مشروب ساقع بلبن جوز الهند، محبوب في رمضان.',1],
+['eg','dessert','veg',1,1,1,'🌺 🧊','Hibiscus drink','كركديه','Chilled ruby hibiscus tea, sweet and tangy.','كركديه ساقع لونه أحمر، مسكر وحامض.',1],
+['eg','suhoor','veg',1,1,1,'🫘 🫒 🍋','Ful medames','فول مدمس','Slow-cooked fava beans with olive oil, cumin and lemon.','فول مدمس بزيت الزيتون والكمون والليمون.'],
+['eg','suhoor','veg',1,1,1,'🧆 🥙','Taameya','طعمية','Crispy Egyptian falafel made from fava beans and herbs.','طعمية مصرية مقرمشة من الفول والخضرة.'],
+['eg','suhoor','eggs',1,2,0,'🍳 🥩','Eggs with basterma','بيض بالبسطرمة','Fried eggs with spiced cured beef slices.','بيض مقلي مع شرايح البسطرمة.'],
+['eg','suhoor','eggs',1,1,1,'🧀 🍅 🥒','White cheese with tomato','جبنة بيضا بالطماطم','Soft white cheese mashed with tomato and a drizzle of oil.','جبنة بيضا مهروسة بالطماطم وشوية زيت.'],
+/* ---------- Gulf ---------- */
+['gulf','main','chicken',2,2,1,'🍗 🍚 🥕','Chicken kabsa','كبسة دجاج','Fragrant spiced rice cooked with chicken, carrots and raisins.','أرز متبل بالبهارات مطبوخ مع الدجاج والجزر والزبيب.'],
+['gulf','main','meat',3,3,0,'🍖 🍚 🔥','Lamb mandi','مندي لحم','Slow-cooked tender lamb over smoky long-grain rice.','لحم ضأن مطهو ببطء على أرز مدخن طويل الحبة.'],
+['gulf','main','fish',2,2,0,'🐟 🍚 🍋','Fish machboos','مجبوس سمك','Spiced rice cooked with fish, dried lime and tomato.','أرز متبل مطبوخ مع السمك واللومي والطماطم.'],
+['gulf','main','chicken',2,2,1,'🍗 🍚 🥛','Saleeg','سليق','Creamy rice cooked in chicken broth and milk, Taif style.','أرز كريمي مطبوخ بمرق الدجاج والحليب على الطريقة الطائفية.'],
+['gulf','main','meat',1,1,1,'🥟 🥩 🧅','Mutabbaq','مطبق','Thin dough folded around spiced meat, egg and leek, pan-fried crisp.','عجينة رقيقة محشوة باللحم المتبل والبيض والكراث ومحمرة.'],
+['gulf','main','chicken',3,1,0,'🌾 🍗 🧅','Jareesh with chicken','جريش بالدجاج','Cracked wheat slow-cooked with chicken and topped with fried onion.','جريش مطبوخ على نار هادئة مع الدجاج ومزين بالبصل المحمر.'],
+['gulf','main','fish',2,3,0,'🦐 🍚 🌶️','Shrimp machboos','مجبوس روبيان','Gulf spiced rice cooked with juicy shrimp.','أرز بالبهارات الخليجية مطبوخ مع الروبيان.'],
+['gulf','main','veg',2,1,1,'🥘 🥕 🥒','Vegetable margoog','مرقوق خضار','Thin dough pieces simmered in a rich vegetable stew.','رقائق عجين مطبوخة في مرق خضار غني.'],
+['gulf','main','fish',1,3,1,'🐟 🍋 🔥','Grilled hamour','هامور مشوي','Grilled grouper fillet with lemon and Gulf spices.','فيليه هامور مشوي بالليمون والبهارات الخليجية.'],
+['gulf','main','veg',2,1,1,'🥔 🥕 🍅','Vegetable saloona','صالونة خضار','Spiced Gulf vegetable stew served with white rice.','صالونة خضار بالبهارات الخليجية تُقدَّم مع الأرز الأبيض.'],
+['gulf','main','meat',3,3,0,'🍖 🍚 🧅','Mathbi lamb','مضبي لحم','Lamb grilled on hot stones and served over spiced rice.','لحم مشوي على الحجر الساخن ويُقدَّم على أرز متبل.'],
+['gulf','side','veg',1,1,0,'🍅 🌶️','Daqoos','دقوس','Spicy tomato sauce served alongside rice dishes.','صلصة طماطم حارة تُقدَّم بجانب أطباق الأرز.'],
+['gulf','side','veg',1,1,1,'🥗 🥒 🍋','Green salad','سلطة خضراء','Crunchy lettuce, cucumber and tomato with lemon.','خس وخيار وطماطم مقرمشة بالليمون.'],
+['gulf','side','eggs',1,1,1,'🥛','Cold laban','لبن بارد','Cold salted laban, the classic partner of kabsa.','لبن بارد مملّح، رفيق الكبسة الدائم.',1],
+['gulf','soup','chicken',3,1,1,'🌾 🍗','Harees','هريس','Wheat and chicken cooked slowly into a smooth, buttery porridge.','قمح ودجاج مطبوخان ببطء حتى يصبحا هريسًا ناعمًا بالسمن.'],
+['gulf','soup','chicken',1,1,1,'🥣 🍗','Oat soup','شوربة شوفان','Creamy oat soup with chicken and a hint of cardamom.','شوربة شوفان كريمية بالدجاج ولمسة هيل.'],
+['gulf','soup','meat',2,2,0,'🍲 🍖 🥕','Lamb marag','مرق لحم','Light spiced lamb broth with vegetables.','مرق لحم خفيف بالبهارات والخضار.'],
+['gulf','dessert','veg',1,1,1,'🍩 🍯','Luqaimat','لقيمات','Crispy fried dough balls drizzled with date syrup.','كرات عجين مقرمشة مقلية ومغطاة بدبس التمر.'],
+['gulf','dessert','veg',1,1,1,'🍯 🧈','Aseeda','عصيدة','Warm flour pudding with ghee and date syrup.','عصيدة دافئة بالسمن ودبس التمر.'],
+['gulf','dessert','veg',1,1,1,'🥥 🍮','Sago pudding','ساقو','Silky sago pudding with saffron and cardamom.','ساقو ناعم بالزعفران والهيل.'],
+['gulf','dessert','veg',1,1,1,'🍯 🌰','Khabeesa','خبيصة','Toasted flour sweet with ghee, sugar and cardamom.','دقيق محمص بالسمن والسكر والهيل.'],
+['gulf','suhoor','eggs',1,1,1,'🍜 🍳','Balaleet','بلاليط','Sweet saffron vermicelli topped with a thin omelette.','شعيرية حلوة بالزعفران مع طبقة بيض رقيقة.'],
+['gulf','suhoor','eggs',1,1,1,'🍳 🍅','Shakshuka','شكشوكة','Eggs gently cooked in a spiced tomato and pepper sauce.','بيض مطبوخ في صلصة طماطم وفلفل متبلة.'],
+['gulf','suhoor','veg',1,1,1,'🌴 🥛','Dates with laban','تمر ولبن','Soft dates with a glass of cold laban for a light suhoor.','تمر طري مع كوب لبن بارد لسحور خفيف.'],
+['gulf','suhoor','eggs',1,1,1,'🫓 🍳 🧀','Regag with egg and cheese','خبز رقاق بالبيض والجبن','Paper-thin regag bread topped with egg and cheese.','خبز رقاق رقيق جدًا بالبيض والجبن.'],
+/* ---------- Levantine ---------- */
+['lev','main','chicken',2,2,1,'🍢 🍗 🧄','Shish tawook','شيش طاووق','Garlicky marinated chicken skewers grilled until juicy.','أسياخ دجاج متبلة بالثوم ومشوية لتبقى طرية.'],
+['lev','main','chicken',3,2,1,'🍆 🍚 🍗','Maqluba','مقلوبة','Rice, fried eggplant and chicken cooked together and flipped over.','أرز وباذنجان مقلي ودجاج مطبوخين معًا ثم مقلوبين.'],
+['lev','main','meat',3,3,0,'🍖 🍚 🥛','Mansaf','منسف','Lamb cooked in tangy jameed yogurt over rice.','لحم مطبوخ باللبن الجميد ويُقدَّم على الأرز.'],
+['lev','main','meat',3,2,0,'🥩 🌰 🧅','Baked kibbeh','كبة بالصينية','Bulgur and meat layers with a spiced onion and pine nut filling.','طبقات برغل ولحم بحشوة بصل وصنوبر متبلة.'],
+['lev','main','veg',2,1,1,'🍚 🧅 🫘','Mujaddara','مجدرة','Lentils and rice topped with sweet caramelised onions.','عدس وأرز مع بصل محمر حلو المذاق.'],
+['lev','main','chicken',2,2,0,'🫓 🍗 🧅','Musakhan','مسخن','Taboon bread with sumac onions and roast chicken.','خبز طابون مع بصل بالسماق ودجاج محمر.'],
+['lev','main','fish',2,2,0,'🐟 🌶️ 🥜','Samkeh harra','سمكة حرة','Baked fish in spicy tahini sauce with nuts and coriander.','سمك بالفرن بصلصة طحينة حارة مع المكسرات والكزبرة.'],
+['lev','main','meat',1,2,1,'🌯 🥩 🧄','Meat shawarma','شاورما لحم','Thin spiced meat slices wrapped in bread with tahini.','شرائح لحم متبلة رفيعة ملفوفة بالخبز مع الطحينة.'],
+['lev','main','veg',2,1,1,'🥬 🥟','Spinach fatayer','فطاير سبانخ','Little baked pies filled with lemony spinach.','فطاير صغيرة بالفرن محشوة سبانخ بالليمون.'],
+['lev','main','meat',2,2,1,'🥩 🥔 🥣','Kofta with tahini','كفتة بالطحينة','Baked kofta and potatoes in a creamy tahini sauce.','كفتة وبطاطا بالفرن بصلصة طحينة كريمية.'],
+['lev','side','veg',1,1,0,'🌿 🍅 🍋','Tabbouleh','تبولة','Fresh parsley, tomato and bulgur with lemon and olive oil.','بقدونس وطماطم وبرغل بالليمون وزيت الزيتون.'],
+['lev','side','veg',1,1,1,'🥗 🫓','Fattoush','فتوش','Crunchy salad with toasted bread and sumac dressing.','سلطة مقرمشة مع خبز محمص وتتبيلة السماق.'],
+['lev','side','veg',1,1,1,'🫘 🫒','Hummus','حمص بطحينة','Smooth chickpea and tahini dip with olive oil.','حمص ناعم بالطحينة وزيت الزيتون.'],
+['lev','side','veg',1,1,0,'🍆 🧄','Baba ghanoush','بابا غنوج','Smoky roasted eggplant dip with garlic and lemon.','متبل باذنجان مشوي مدخن بالثوم والليمون.'],
+['lev','side','veg',1,1,1,'🥔 🌶️','Batata harra','بطاطا حرة','Crispy potato cubes with garlic, chili and coriander.','مكعبات بطاطا مقرمشة بالثوم والفلفل الحار والكزبرة.'],
+['lev','soup','chicken',2,2,1,'🌾 🍗','Freekeh soup','شوربة فريكة','Smoky green wheat soup with chicken.','شوربة فريكة مدخنة بالدجاج.'],
+['lev','soup','veg',1,1,0,'🥬 🍋','Lentils with lemon','عدس بحامض','Lentil and chard soup with lots of lemon and garlic.','شوربة عدس وسلق بالكثير من الليمون والثوم.'],
+['lev','soup','veg',1,1,0,'🥣 🧄','Kishk soup','شوربة كشك','Tangy fermented yogurt and bulgur soup with garlic.','شوربة كشك حامضة بالبرغل والثوم.'],
+['lev','dessert','veg',2,2,1,'🧀 🍯','Knafeh nabulsieh','كنافة نابلسية','Soft cheese under crispy pastry soaked in syrup.','جبنة طرية تحت عجينة مقرمشة مسقية بالقطر.'],
+['lev','dessert','veg',3,2,1,'🌰 🍪','Maamoul','معمول','Semolina cookies filled with dates or nuts.','كعك سميد محشو بالتمر أو المكسرات.'],
+['lev','dessert','veg',1,1,1,'🍮 🌹','Muhallabieh','مهلبية','Silky milk pudding with rose water and pistachio.','مهلبية حليب ناعمة بماء الورد والفستق.'],
+['lev','dessert','veg',2,2,1,'🥞 🌰','Qatayef','قطايف','Little pancakes stuffed with nuts or cream.','فطائر صغيرة محشوة بالمكسرات أو القشطة.'],
+['lev','dessert','veg',1,1,1,'🍑 🧊','Qamar al-din','قمر الدين','Cold apricot drink, a Ramadan classic.','مشروب مشمش بارد من كلاسيكيات رمضان.',1],
+['lev','dessert','veg',1,1,1,'🍇 🥜','Jallab','جلاب','Grape molasses and rose drink with pine nuts.','مشروب دبس العنب وماء الورد مع الصنوبر.',1],
+['lev','suhoor','veg',1,1,1,'🫓 🌿','Zaatar manakish','مناقيش زعتر','Flatbread baked with zaatar and olive oil.','خبز بالفرن مع الزعتر وزيت الزيتون.'],
+['lev','suhoor','eggs',1,1,1,'🥣 🫒','Labneh with olive oil','لبنة بزيت الزيتون','Thick creamy labneh with olive oil and mint.','لبنة كثيفة بزيت الزيتون والنعناع.'],
+['lev','suhoor','veg',1,1,0,'🫘 🍞','Fatteh hummus','فتة حمص','Chickpeas and toasted bread under garlicky yogurt.','حمص وخبز محمص تحت لبن بالثوم.'],
+['lev','suhoor','eggs',1,2,1,'🧀 🍅','Grilled halloumi','حلوم مشوي','Golden grilled halloumi with tomato and cucumber.','جبنة حلوم مشوية مع الطماطم والخيار.'],
+/* ---------- Indian ---------- */
+['in','main','chicken',2,2,1,'🍗 🍛 🧈','Butter chicken','دجاج بالزبدة','Tender chicken in a mild, creamy tomato-butter sauce.','دجاج طري في صلصة طماطم بالزبدة والكريمة.'],
+['in','main','chicken',3,2,1,'🍚 🍗 🧅','Chicken biryani','برياني دجاج','Layered spiced rice with chicken and fried onions.','طبقات أرز بالبهارات مع الدجاج والبصل المحمر.'],
+['in','main','meat',3,3,0,'🍖 🌶️ 🍛','Rogan josh','روغن جوش باللحم','Slow-cooked lamb curry with Kashmiri chili.','كاري لحم مطبوخ ببطء بالفلفل الكشميري.'],
+['in','main','veg',1,1,0,'🫘 🍅 🍛','Chana masala','حمص بالماسالا','Chickpeas in a tangy, spiced tomato gravy.','حمص في صلصة طماطم متبلة وحامضة.'],
+['in','main','eggs',2,2,0,'🥬 🧀 🍛','Palak paneer','سبانخ بجبنة البانير','Creamy spinach curry with cubes of paneer cheese.','كاري سبانخ كريمي مع مكعبات جبنة البانير.'],
+['in','main','fish',2,2,0,'🐟 🥥 🍛','Fish curry','كاري سمك','Fish simmered in coconut milk and curry spices.','سمك مطبوخ في حليب جوز الهند وبهارات الكاري.'],
+['in','main','veg',1,1,1,'🍛 🫘 🍚','Dal tadka','دال (عدس هندي)','Yellow lentils finished with sizzling garlic and cumin.','عدس أصفر مع تشويحة ثوم وكمون.'],
+['in','main','meat',1,2,1,'🥩 🍛 🫓','Keema matar','كيما باللحم والبازلاء','Spiced minced meat with green peas.','لحم مفروم متبل مع البازلاء.'],
+['in','main','eggs',1,1,0,'🥚 🍛','Egg curry','كاري بيض','Boiled eggs in a spiced onion-tomato sauce.','بيض مسلوق في صلصة بصل وطماطم متبلة.'],
+['in','main','chicken',2,2,1,'🍗 🔥 🍋','Tandoori chicken','دجاج تندوري','Yogurt-marinated chicken roasted red and smoky.','دجاج متبل بالزبادي ومشوي بلون أحمر ونكهة مدخنة.'],
+['in','side','veg',1,1,1,'🫓','Naan bread','خبز نان','Soft, puffy flatbread brushed with butter.','خبز نان طري ومنتفخ مدهون بالزبدة.'],
+['in','side','eggs',1,1,1,'🥒 🥣','Cucumber raita','رايتا بالخيار','Cool yogurt with cucumber and roasted cumin.','زبادي بارد بالخيار والكمون المحمص.'],
+['in','side','eggs',1,1,1,'🥭 🥛','Mango lassi','لاسي بالمانجو','Thick, cold mango and yogurt drink.','مشروب زبادي ومانجو بارد وكثيف.',1],
+['in','dessert','veg',2,2,1,'🍡 🍯','Gulab jamun','جلاب جامون','Soft milk dumplings soaked in rose syrup.','كرات حليب طرية مسقية بقطر الورد.'],
+/* ---------- Moroccan ---------- */
+['ma','main','chicken',3,2,1,'🍗 🍋 🫒','Chicken tagine with lemon','طاجين دجاج بالليمون','Chicken slow-cooked with preserved lemon and olives.','دجاج مطهو ببطء مع الليمون المخلل والزيتون.'],
+['ma','main','veg',2,1,1,'🥕 🥒 🌾','Vegetable couscous','كسكس بالخضار','Fluffy couscous topped with a seven-vegetable stew.','كسكس هش مع مرق سبع خضار.'],
+['ma','main','meat',3,3,0,'🍖 🍑 🌰','Lamb tagine with prunes','طاجين لحم بالبرقوق','Sweet and savoury lamb with prunes and almonds.','لحم بالبرقوق واللوز بطعم حلو ومالح.'],
+['ma','main','chicken',3,3,0,'🥧 🍗 🌰','Chicken pastilla','بسطيلة دجاج','Flaky pie of spiced chicken, almonds and cinnamon.','فطيرة رقائق بالدجاج المتبل واللوز والقرفة.'],
+['ma','main','fish',2,2,0,'🐟 🌿 🍋','Fish with chermoula','سمك بالشرمولة','Fish baked with a herby chermoula marinade.','سمك بالفرن متبل بالشرمولة والأعشاب.'],
+['ma','main','meat',1,1,1,'🥩 🍳 🍅','Kefta tagine with eggs','طاجين كفتة بالبيض','Meatballs in tomato sauce with eggs cracked on top.','كرات كفتة في صلصة طماطم مع بيض فوقها.'],
+['ma','main','chicken',3,2,0,'🍗 🫓 🫘','Rfissa','رفيسة','Shredded msemen with chicken, lentils and fenugreek.','مسمن مقطع مع الدجاج والعدس والحلبة.'],
+['ma','main','veg',2,1,1,'🫘 🍅','Loubia','لوبيا بالطماطم','White beans stewed in a cumin tomato sauce.','فاصوليا بيضاء مطبوخة في صلصة طماطم بالكمون.'],
+['ma','main','meat',3,2,0,'🍖 🍋 🧄','Tanjia','طنجية','Beef slow-cooked in a clay pot with cumin and lemon.','لحم مطهو ببطء في جرة فخار بالكمون والليمون.'],
+['ma','side','veg',1,1,0,'🍆 🍅','Zaalouk','زعلوك','Smoky eggplant and tomato salad with cumin.','سلطة باذنجان وطماطم مدخنة بالكمون.'],
+['ma','side','veg',1,1,1,'🍅 🥒 🧅','Moroccan salad','سلطة مغربية','Diced tomato, cucumber and onion with fresh herbs.','طماطم وخيار وبصل مقطع مع أعشاب طازجة.'],
+['ma','side','veg',1,1,1,'🍵 🌿','Mint tea','أتاي بالنعناع','Sweet green tea poured high with fresh mint.','شاي أخضر حلو مع النعناع الطازج.',1],
+['ma','soup','veg',2,1,1,'🥣 🍋 🫘','Harira','حريرة','Tomato, lentil and chickpea soup with herbs.','شوربة طماطم وعدس وحمص بالأعشاب.'],
+['ma','dessert','veg',3,1,1,'🍯 🌸','Chebakia','شباكية','Flower-shaped sesame cookies dipped in honey.','حلوى بشكل وردة بالسمسم مغموسة في العسل.'],
+/* ---------- Turkish ---------- */
+['tr','main','meat',2,3,0,'🥩 🍅 🥛','Iskender kebab','إسكندر كباب','Doner slices over bread with tomato sauce and yogurt.','شرائح دونر على خبز مع صلصة طماطم وزبادي.'],
+['tr','main','meat',2,2,0,'🍢 🌶️','Adana kebab','كباب أضنة','Spicy minced lamb kebab grilled on skewers.','كباب لحم مفروم حار مشوي على الأسياخ.'],
+['tr','main','meat',2,2,0,'🍆 🥩 🍅','Karniyarik','باذنجان محشي باللحم','Split eggplants stuffed with spiced minced meat.','باذنجان مشقوق ومحشو بلحم مفروم متبل.'],
+['tr','main','eggs',2,1,1,'🫓 🧀','Cheese pide','بيدا بالجبن','Boat-shaped Turkish flatbread filled with melted cheese.','خبز تركي على شكل قارب محشو بالجبن الذائب.'],
+['tr','main','meat',1,1,1,'🫓 🥩 🍋','Lahmacun','لحم بعجين تركي','Thin crispy flatbread topped with spiced minced meat.','خبز رقيق مقرمش مع لحم مفروم متبل.'],
+['tr','main','meat',3,2,1,'🥟 🥣','Manti','مانتي','Tiny meat dumplings with garlicky yogurt and butter.','قطع عجين صغيرة باللحم مع زبادي بالثوم والزبدة.'],
+['tr','main','veg',2,1,0,'🍆 🧅 🍅','Imam bayildi','إمام بايلدي','Eggplant stuffed with onion and tomato in olive oil.','باذنجان محشو بالبصل والطماطم بزيت الزيتون.'],
+['tr','main','chicken',1,2,1,'🍢 🍗 🫑','Chicken shish','شيش دجاج تركي','Marinated chicken skewers with grilled peppers.','أسياخ دجاج متبلة مع فلفل مشوي.'],
+['tr','main','fish',1,3,0,'🐟 🍋 🌿','Grilled sea bass','سمك قاروص مشوي','Whole sea bass grilled with lemon and herbs.','سمكة قاروص كاملة مشوية بالليمون والأعشاب.'],
+['tr','main','eggs',1,1,1,'🍳 🍅 🫑','Menemen','منمن','Soft scrambled eggs with tomato and green pepper.','بيض مخفوق طري بالطماطم والفلفل الأخضر.'],
+['tr','side','veg',1,1,0,'🥒 🍅 🧅','Shepherd salad','سلطة الراعي','Diced cucumber, tomato and onion with parsley.','خيار وطماطم وبصل مقطع مع البقدونس.'],
+['tr','side','veg',1,1,1,'🌾 🍅','Bulgur pilaf','برغل بالطماطم','Fluffy bulgur cooked with tomato and pepper paste.','برغل هش مطبوخ بمعجون الطماطم والفلفل.'],
+['tr','side','eggs',1,1,1,'🥛','Ayran','عيران','Cold, frothy salted yogurt drink.','مشروب زبادي بارد مملح برغوة خفيفة.',1],
+['tr','soup','veg',1,1,1,'🥣 🍋','Mercimek soup','شوربة عدس تركية','Velvety red lentil soup with paprika butter.','شوربة عدس أحمر ناعمة بزبدة البابريكا.'],
+['tr','dessert','veg',3,3,1,'🥮 🥜','Baklava','بقلاوة','Crisp layers of pastry with pistachio and syrup.','طبقات عجين مقرمشة بالفستق والقطر.'],
+/* ---------- Italian ---------- */
+['it','main','meat',2,2,1,'🍝 🍅 🥩','Spaghetti bolognese','سباغيتي بولونيز','Spaghetti with a slow-simmered meat and tomato sauce.','سباغيتي مع صلصة لحم وطماطم مطبوخة ببطء.'],
+['it','main','eggs',2,2,1,'🍕 🧀 🍅','Margherita pizza','بيتزا مارجريتا','Thin pizza with tomato, mozzarella and basil.','بيتزا رقيقة بالطماطم والموزاريلا والريحان.'],
+['it','main','chicken',2,2,1,'🍗 🧀 🍅','Chicken parmigiana','دجاج بارميجانا','Breaded chicken baked with tomato sauce and cheese.','دجاج مقرمش بالفرن مع صلصة طماطم وجبن.'],
+['it','main','veg',2,2,0,'🍚 🍄 🧀','Mushroom risotto','ريزوتو بالمشروم','Creamy rice slowly stirred with mushrooms and parmesan.','أرز كريمي مطبوخ ببطء مع المشروم والبارميزان.'],
+['it','main','meat',3,3,1,'🍝 🧀 🥩','Lasagna','لازانيا','Layers of pasta, meat sauce and béchamel baked golden.','طبقات مكرونة وصلصة لحم وبشاميل بالفرن.'],
+['it','main','veg',1,1,0,'🍝 🌶️ 🍅','Penne arrabbiata','بيني أرابياتا','Penne in a spicy garlic and tomato sauce.','مكرونة بيني بصلصة طماطم حارة بالثوم.'],
+['it','main','fish',1,3,0,'🍤 🍝 🍋','Shrimp linguine','لينغويني بالجمبري','Linguine tossed with shrimp, garlic and lemon.','لينغويني مع الجمبري والثوم والليمون.'],
+['it','main','fish',1,3,1,'🐟 🍋 🌿','Lemon herb salmon','سلمون بالليمون والأعشاب','Oven-baked salmon with lemon and fresh herbs.','سلمون بالفرن مع الليمون والأعشاب الطازجة.'],
+['it','main','chicken',1,2,1,'🍝 🍗 🧀','Chicken fettuccine alfredo','فيتوتشيني ألفريدو بالدجاج','Ribbon pasta with chicken in a creamy parmesan sauce.','مكرونة شرائط مع الدجاج بصلصة بارميزان كريمية.'],
+['it','main','eggs',1,1,1,'🍳 🥔 🧀','Frittata','فريتاتا','Thick oven omelette with potato and cheese.','أومليت سميك بالفرن مع البطاطس والجبن.'],
+['it','side','eggs',1,2,0,'🍅 🧀 🌿','Caprese salad','سلطة كابريزي','Tomato, mozzarella and basil with olive oil.','طماطم وموزاريلا وريحان بزيت الزيتون.'],
+['it','side','veg',1,1,1,'🥖 🧄','Garlic bread','خبز بالثوم','Toasted bread with garlic butter and parsley.','خبز محمص بزبدة الثوم والبقدونس.'],
+['it','dessert','veg',1,2,0,'☕ 🍰','Tiramisu','تيراميسو','Coffee-soaked biscuits layered with mascarpone cream.','بسكويت مغموس بالقهوة مع كريمة الماسكاربوني.'],
+['it','dessert','veg',1,2,1,'🍮 🍓','Panna cotta','بانا كوتا','Silky set cream with a berry sauce.','كريمة ناعمة متماسكة مع صلصة التوت.'],
+/* ---------- Asian ---------- */
+['as','main','chicken',1,2,1,'🍗 🍚 🥢','Chicken teriyaki','دجاج ترياكي','Glazed chicken in sweet soy sauce over rice.','دجاج بصوص الصويا الحلو يُقدَّم على الأرز.'],
+['as','main','fish',1,2,0,'🍜 🍤 🥜','Shrimp pad thai','باد تاي بالجمبري','Thai rice noodles with shrimp, peanuts and lime.','نودلز أرز تايلندية بالجمبري والفول السوداني والليمون.'],
+['as','main','fish',2,3,0,'🍣 🥢','Sushi rolls','سوشي','Rice rolls with fish, cucumber and seaweed.','لفائف أرز بالسمك والخيار وورق البحر.'],
+['as','main','meat',1,2,0,'🥩 🥦 🥢','Beef stir-fry','لحم بالخضار على الطريقة الصينية','Quick-fried beef strips with crunchy vegetables.','شرائح لحم مقلية سريعًا مع خضار مقرمشة.'],
+['as','main','veg',1,1,1,'🍚 🥕 🥚','Vegetable fried rice','أرز مقلي بالخضار','Wok-fried rice with vegetables and soy sauce.','أرز مقلي في الووك مع الخضار وصوص الصويا.'],
+['as','main','chicken',1,2,0,'🍗 🥜 🌶️','Kung pao chicken','دجاج كونغ باو','Spicy chicken with peanuts and dried chilies.','دجاج حار مع الفول السوداني والفلفل المجفف.'],
+['as','main','eggs',2,2,1,'🍜 🥚 🌿','Ramen with egg','رامن بالبيض','Noodle soup bowl with a soft-boiled egg and greens.','نودلز في مرق مع بيضة نصف سلق وخضار.'],
+['as','main','veg',2,2,0,'🥥 🌿 🍛','Thai green curry','كاري أخضر تايلندي','Vegetables in a fragrant coconut green curry.','خضار في كاري أخضر بحليب جوز الهند.'],
+['as','main','chicken',1,2,1,'🍗 🍍 🫑','Sweet and sour chicken','دجاج حلو وحامض','Crispy chicken with pineapple and peppers.','دجاج مقرمش مع الأناناس والفلفل.'],
+['as','main','meat',1,3,1,'🥩 🍚 🥢','Beef bulgogi','بولغوغي لحم','Korean sweet soy marinated beef over rice.','لحم كوري متبل بالصويا الحلوة على الأرز.'],
+['as','side','veg',1,1,1,'🥢 🥬','Spring rolls','سبرينج رولز','Crispy rolls filled with vegetables.','لفائف مقرمشة محشوة بالخضار.'],
+['as','side','veg',1,1,1,'🫛 🧂','Edamame','إدامامي','Steamed green soybeans with sea salt.','فول صويا أخضر على البخار مع ملح البحر.'],
+['as','soup','veg',1,1,0,'🥣 🌿','Miso soup','شوربة ميسو','Light miso broth with tofu and seaweed.','مرق ميسو خفيف بالتوفو وورق البحر.'],
+['as','dessert','veg',1,1,1,'🥭 🍚','Mango sticky rice','أرز لزج بالمانجو','Sweet coconut sticky rice with ripe mango.','أرز لزج حلو بجوز الهند مع المانجو الناضجة.']
+];
+
+function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+var DISHES = [], BYID = {};
+(function () {
+  for (var i = 0; i < RAW.length; i++) {
+    var r = RAW[i];
+    var d = { id: slug(r[0] + '-' + r[7]), cu: r[0], type: r[1], pro: r[2], time: r[3], bud: r[4], kids: !!r[5],
+      em: r[6].split(' '), en: r[7], ar: r[8], dEn: r[9], dAr: r[10], drink: !!r[11] };
+    DISHES.push(d); BYID[d.id] = d;
+  }
+})();
+
+/* ================= strings ================= */
+var T = {
+  en: {
+    app: "What's for Tomorrow?", tabs: ['Tomorrow', 'Ramadan', 'Week', 'History'],
+    main: 'Main dish', side: 'Side', another: 'Another', accept: 'Accept', filters: 'Filters', addDish: 'My dishes',
+    today: 'Today:', lockedFor: 'Locked for', undo: 'Undo', yt: 'Watch on YouTube',
+    t: ['', '< 30 min', '< 1 hour', '1 hour+'], b: ['', 'Budget', 'Mid-range', 'Pricey'],
+    pro: { any: 'Any', chicken: 'Chicken', meat: 'Meat', fish: 'Fish', veg: 'Veggie', eggs: 'Eggs & dairy' },
+    fTitle: 'Filters', fCu: 'Cuisines', fPro: 'Protein (main dish)', fTime: 'Cooking time', fBud: 'Budget', any: 'Any',
+    kids: 'Kids like it', reset: 'Reset filters', done: 'Done',
+    emptyMsg: 'No dishes match. Try loosening the filters.',
+    ram: ['Iftar main', 'Soup', 'Dessert', 'Suhoor'], lockAll: 'Lock all', ramLocked: 'Ramadan menu locked for',
+    gen: 'Generate week', saveWeek: 'Save week', weekSaved: 'Week saved', weekHint: 'Tap Generate week to plan 7 days.',
+    histNone: 'Nothing locked yet. Accept a suggestion to start your history.', ramPrefix: 'Ramadan:',
+    payT: 'Full version', price: '$2.99 one-time (example)',
+    payL: ['6 more cuisines: Levantine, Indian, Moroccan, Turkish, Italian, Asian', 'Ramadan mode', '7-day plan', 'Add your own dish'],
+    payBtn: 'Unlock (demo)', payNote: 'The real purchase will be in the store app.', close: 'Close',
+    payOwned: 'Full version is active. Enjoy!', unlockedToast: 'Full version unlocked',
+    ownT: 'My dishes', ownName: 'Dish name', ownCu: 'Cuisine', ownType: 'Type', ownPro: 'Protein', ownEm: 'Pick 1 to 3 emoji',
+    save: 'Save dish', del: 'Delete', ownNone: 'No dishes of your own yet.', ownDesc: 'One of your own dishes.', ownSaved: 'Dish saved', ownNeed: 'Add a name and at least one emoji',
+    types: { main: 'Main', side: 'Side', soup: 'Soup', dessert: 'Dessert', suhoor: 'Suhoor' },
+    lockedToast: 'Locked for tomorrow', aSnd: 'Sound', aInfo: 'About', aLang: 'Language', aRr: 'Re-roll', and: ' + ',
+    days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    mons: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    abVer: 'v1.0 — Daily meal ideas', abLabel: 'Design & Development:', abName: 'Eng. Islam Sabry',
+    abCopy: '© 2026 – All Rights Reserved',
+    abNote: "Copying or redistributing this program in any form without the author's explicit permission is prohibited."
+  },
+  ar: {
+    app: 'ناكل إيه بكرة؟', tabs: ['بكرة', 'رمضان', 'الأسبوع', 'السجل'],
+    main: 'الطبق الرئيسي', side: 'طبق جانبي', another: 'غيرها', accept: 'اعتمد', filters: 'الفلاتر', addDish: 'أكلاتي',
+    today: 'النهارده:', lockedFor: 'معتمدة ليوم', undo: 'تراجع', yt: 'شاهد على يوتيوب',
+    t: ['', 'أقل من ٣٠ دقيقة', 'أقل من ساعة', 'أكثر من ساعة'], b: ['', 'اقتصادي', 'متوسط', 'مكلف'],
+    pro: { any: 'الكل', chicken: 'فراخ', meat: 'لحمة', fish: 'سمك', veg: 'نباتي', eggs: 'بيض وألبان' },
+    fTitle: 'الفلاتر', fCu: 'المطابخ', fPro: 'البروتين (الطبق الرئيسي)', fTime: 'وقت الطبخ', fBud: 'الميزانية', any: 'الكل',
+    kids: 'يحبها الأطفال', reset: 'إعادة ضبط الفلاتر', done: 'تم',
+    emptyMsg: 'مفيش أكلات مناسبة. جرّب تخفف الفلاتر شوية.',
+    ram: ['فطار رمضان', 'الشوربة', 'الحلو', 'السحور'], lockAll: 'اعتمد الكل', ramLocked: 'منيو رمضان معتمد ليوم',
+    gen: 'اعمل خطة الأسبوع', saveWeek: 'احفظ الأسبوع', weekSaved: 'تم حفظ الأسبوع', weekHint: 'اضغط "اعمل خطة الأسبوع" لتخطيط ٧ أيام.',
+    histNone: 'لسه مفيش حاجة معتمدة. اعتمد اقتراح عشان يبدأ السجل.', ramPrefix: 'رمضان:',
+    payT: 'النسخة الكاملة', price: '٢٫٩٩ دولار مرة واحدة (مثال)',
+    payL: ['٦ مطابخ إضافية: شامي، هندي، مغربي، تركي، إيطالي، آسيوي', 'وضع رمضان', 'خطة ٧ أيام', 'أضف أكلتك الخاصة'],
+    payBtn: 'افتح الكل (تجريبي)', payNote: 'الشراء الحقيقي هيكون من خلال تطبيق المتجر.', close: 'إغلاق',
+    payOwned: 'النسخة الكاملة مفعّلة. بالهنا!', unlockedToast: 'تم فتح النسخة الكاملة',
+    ownT: 'أكلاتي', ownName: 'اسم الأكلة', ownCu: 'المطبخ', ownType: 'النوع', ownPro: 'البروتين', ownEm: 'اختار من ١ لـ ٣ رموز',
+    save: 'احفظ الأكلة', del: 'حذف', ownNone: 'لسه مضفتش أكلات خاصة بيك.', ownDesc: 'أكلة من أكلاتك الخاصة.', ownSaved: 'تم حفظ الأكلة', ownNeed: 'اكتب الاسم واختار رمز واحد على الأقل',
+    types: { main: 'رئيسي', side: 'جانبي', soup: 'شوربة', dessert: 'حلو', suhoor: 'سحور' },
+    lockedToast: 'تم الاعتماد لبكرة', aSnd: 'الصوت', aInfo: 'عن التطبيق', aLang: 'اللغة', aRr: 'اقتراح تاني', and: ' + ',
+    days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    mons: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+    abVer: 'v1.0 — اقتراح أكلة كل يوم', abLabel: 'التصميم والتطوير:', abName: 'م. إسلام صبري',
+    abCopy: '© 2026 – جميع الحقوق محفوظة',
+    abNote: 'يُحظر نسخ أو إعادة توزيع هذا البرنامج بأي شكل دون إذن صريح من المؤلف.'
+  }
+};
+
+/* ================= state ================= */
+var lang = lsGet('lang', 'en'); if (lang !== 'ar') lang = 'en';
+var muted = !!lsGet('mute', false);
+var unlocked = !!lsGet('unlocked', 0);
+var DEF_F = { cu: CUS.slice(), pro: '', time: 0, bud: 0, kids: false };
+var filters = lsGet('filters', null);
+if (!filters || typeof filters !== 'object' || !(filters.cu instanceof Array)) filters = JSON.parse(JSON.stringify(DEF_F));
+var plans = lsGet('plans', {}); if (!plans || typeof plans !== 'object') plans = {};
+var history = lsGet('history', []); if (!(history instanceof Array)) history = [];
+var savedWeek = lsGet('week', null);
+var own = lsGet('own', []); if (!(own instanceof Array)) own = [];
+var tab = lsGet('ramadan', 'tom'); if (['tom', 'ram', 'week', 'hist'].indexOf(tab) < 0) tab = 'tom';
+if ((tab === 'ram' || tab === 'week') && PAYWALL && !unlocked) tab = 'tom';
+
+function S(k) { return T[lang][k]; }
+function full() { return !PAYWALL || unlocked; }
+function cuOpen(c) { return full() || !!FREE_CU[c]; }
+function digits(s) {
+  s = String(s);
+  if (lang !== 'ar') return s;
+  return s.replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+c); });
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+/* ================= dates ================= */
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function isoOf(dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); }
+function parseIso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+function addDays(s, n) { var d = parseIso(s); d.setDate(d.getDate() + n); return isoOf(d); }
+function todayIso() { var d = new Date(); return isoOf(d); }
+function tomIso() { return addDays(todayIso(), 1); }
+function fmtDate(s) {
+  var d = parseIso(s);
+  if (lang === 'ar') return T.ar.days[d.getDay()] + ' ' + digits(d.getDate()) + ' ' + T.ar.mons[d.getMonth()];
+  return T.en.days[d.getDay()] + ', ' + T.en.mons[d.getMonth()] + ' ' + d.getDate();
+}
+
+/* ================= dish helpers ================= */
+function allDishes() { return DISHES.concat(own); }
+function dish(id) {
+  if (BYID[id]) return BYID[id];
+  for (var i = 0; i < own.length; i++) if (own[i].id === id) return own[i];
+  return null;
+}
+function dName(d) { return d ? (lang === 'ar' ? d.ar : d.en) : ''; }
+function dDesc(d) { if (!d) return ''; if (d.own) return S('ownDesc'); return lang === 'ar' ? d.dAr : d.dEn; }
+function cuName(c) { return lang === 'ar' ? CU_AR[c] : CU_EN[c]; }
+function ytHref(d) {
+  var q = lang === 'ar' ? ('طريقة عمل ' + d.ar) : (d.en + ' recipe');
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+}
+
+/* records: merged plans + history */
+function rec(date) {
+  var p = plans[date], r = {};
+  if (p) { if (p.main) r.main = p.main; if (p.side) r.side = p.side; if (p.r) r.r = p.r; }
+  for (var i = 0; i < history.length; i++) {
+    var h = history[i];
+    if (h && h.d === date) {
+      if (!r.main && h.main) r.main = h.main;
+      if (!r.side && h.side) r.side = h.side;
+      if (!r.r && h.r) r.r = h.r;
+      if (h.ids && !r.main) { r.ids = h.ids; }
+    }
+  }
+  return (r.main || r.side || r.r || r.ids) ? r : null;
+}
+function recIds(r) {
+  var a = [];
+  if (!r) return a;
+  if (r.main) a.push(r.main); if (r.side) a.push(r.side);
+  if (r.r) a = a.concat(r.r); if (r.ids) a = a.concat(r.ids);
+  return a;
+}
+function recentSet(date) {
+  var set = {};
+  for (var i = 1; i <= 14; i++) {
+    var ids = recIds(rec(addDays(date, -i)));
+    for (var j = 0; j < ids.length; j++) set[ids[j]] = 1;
+  }
+  return set;
+}
+function mainOf(r) {
+  if (!r) return null;
+  if (r.main) return dish(r.main);
+  if (r.r && r.r[0]) return dish(r.r[0]);
+  if (r.ids && r.ids[0]) return dish(r.ids[0]);
+  return null;
+}
+function proOn(date) { var d = mainOf(rec(date)); return d ? d.pro : null; }
+
+function allowedCu() {
+  var a = {};
+  for (var i = 0; i < filters.cu.length; i++) if (cuOpen(filters.cu[i])) a[filters.cu[i]] = 1;
+  return a;
+}
+function basePool(type, useProFilter) {
+  var a = allowedCu(), out = [], all = allDishes();
+  for (var i = 0; i < all.length; i++) {
+    var d = all[i];
+    if (d.type !== type || !a[d.cu]) continue;
+    if (filters.time && d.time > filters.time) continue;
+    if (filters.bud && d.bud > filters.bud) continue;
+    if (filters.kids && !d.kids) continue;
+    if (useProFilter && filters.pro && d.pro !== filters.pro) continue;
+    out.push(d);
+  }
+  return out;
+}
+function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+/* opts: date, cur, exclude[], avoidPro[] */
+function pick(type, opts) {
+  opts = opts || {};
+  var isMain = type === 'main';
+  var base = basePool(type, isMain);
+  if (!base.length) return null;
+  var rec14 = opts.date ? recentSet(opts.date) : {};
+  var ex = {}, i;
+  if (opts.exclude) for (i = 0; i < opts.exclude.length; i++) if (opts.exclude[i]) ex[opts.exclude[i]] = 1;
+  var avoid = opts.avoidPro || [];
+  function proOk(d) { return !isMain || avoid.indexOf(d.pro) < 0; }
+  function f(list, fn) { var o = []; for (var k = 0; k < list.length; k++) if (fn(list[k])) o.push(list[k]); return o; }
+  var c = f(base, function (d) { return !rec14[d.id] && !ex[d.id] && proOk(d) && d.id !== opts.cur; });
+  if (c.length) return rnd(c).id;
+  // relax the repeat rule, keep filters and protein rule
+  c = f(base, function (d) { return !ex[d.id] && proOk(d) && d.id !== opts.cur; });
+  if (c.length) return rnd(c).id;
+  c = f(base, function (d) { return proOk(d) && d.id !== opts.cur; });
+  if (c.length) return rnd(c).id;
+  c = f(base, function (d) { return d.id !== opts.cur; });
+  if (c.length) return rnd(c).id;
+  return base[0].id;
+}
+function prevProFor(date) { var p = proOn(addDays(date, -1)); return p ? [p] : []; }
+
+/* ================= picture (SVG) ================= */
+var VCOL = { main: ['#E07A3F', '#FFF6EA'], side: ['#8FB06A', '#FBFFF4'], suhoor: ['#D9B98A', '#FFF9EE'], dessert: ['#F2A0B5', '#FFF1F5'] };
+function pic(d, anim) {
+  var h = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="' + (anim ? 'pop' : '') + '" aria-hidden="true">';
+  var kind = d.drink ? 'glass' : (d.type === 'soup' ? 'bowl' : (d.type === 'dessert' ? 'small' : 'plate'));
+  var cx = 60, cy = 62, fs = [0, 44, 32, 28], pts;
+  h += '<g class="tilt" style="transform-origin:60px 62px">';
+  if (kind === 'plate') {
+    var c = VCOL[d.type] || VCOL.main;
+    h += '<ellipse cx="60" cy="108" rx="44" ry="6" fill="rgba(80,40,10,.12)"/>' +
+      '<circle cx="60" cy="62" r="52" fill="' + c[0] + '"/>' +
+      '<circle cx="60" cy="62" r="45" fill="#fff" opacity=".35"/>' +
+      '<circle cx="60" cy="62" r="40" fill="' + c[1] + '"/>' +
+      '<path d="M30 44 A36 36 0 0 1 52 28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>';
+  } else if (kind === 'small') {
+    var c2 = VCOL.dessert;
+    h += '<ellipse cx="60" cy="104" rx="36" ry="5" fill="rgba(80,40,10,.12)"/>' +
+      '<circle cx="60" cy="64" r="42" fill="' + c2[0] + '"/>';
+    for (var k = 0; k < 16; k++) {
+      var a = k / 16 * Math.PI * 2;
+      h += '<circle cx="' + (60 + Math.cos(a) * 38).toFixed(1) + '" cy="' + (64 + Math.sin(a) * 38).toFixed(1) + '" r="3" fill="#fff" opacity=".7"/>';
+    }
+    h += '<circle cx="60" cy="64" r="32" fill="' + c2[1] + '"/>';
+    cy = 64; fs = [0, 38, 28, 24];
+  } else if (kind === 'bowl') {
+    h += '<ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(80,40,10,.12)"/>' +
+      '<path d="M12 58 Q14 106 60 106 Q106 106 108 58 Z" fill="#E9B949"/>' +
+      '<path d="M22 74 Q60 88 98 74" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>' +
+      '<ellipse cx="60" cy="58" rx="48" ry="13" fill="#D9A230"/>' +
+      '<ellipse cx="60" cy="58" rx="43" ry="10" fill="#FFE6A8"/>' +
+      '<path d="M50 40 q-5 -8 0 -14 M62 38 q-5 -8 0 -14 M74 40 q-5 -8 0 -14" stroke="#C9A36A" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>';
+    cy = 54; fs = [0, 36, 28, 24];
+  } else {
+    h += '<ellipse cx="60" cy="110" rx="26" ry="5" fill="rgba(80,40,10,.12)"/>' +
+      '<path d="M36 14 L84 14 L77 106 L43 106 Z" fill="rgba(127,211,208,.35)" stroke="#3BA9A5" stroke-width="2.5"/>' +
+      '<path d="M39 40 L81 40 L77 104 L43 104 Z" fill="rgba(59,169,165,.35)"/>' +
+      '<path d="M44 20 L48 98" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>' +
+      '<path d="M70 4 L64 60" stroke="#E8553D" stroke-width="4" stroke-linecap="round"/>';
+    cy = 70; fs = [0, 34, 26, 22];
+  }
+  var em = d.em || [], n = Math.min(3, Math.max(1, em.length));
+  if (kind === 'glass') {
+    if (n === 1) pts = [[60, cy]]; else if (n === 2) pts = [[60, cy - 15], [60, cy + 17]]; else pts = [[60, cy - 22], [52, cy + 4], [66, cy + 26]];
+  } else if (kind === 'bowl') {
+    if (n === 1) pts = [[60, cy]]; else if (n === 2) pts = [[46, cy], [74, cy]]; else pts = [[60, cy - 8], [40, cy + 2], [80, cy + 2]];
+  } else {
+    var s = kind === 'small' ? 13 : 16;
+    if (n === 1) pts = [[cx, cy]]; else if (n === 2) pts = [[cx - s, cy], [cx + s, cy]]; else pts = [[cx, cy - s + 1], [cx - s, cy + s - 3], [cx + s, cy + s - 3]];
+  }
+  for (var i = 0; i < n; i++) {
+    h += '<text x="' + pts[i][0] + '" y="' + pts[i][1] + '" font-size="' + fs[n] + '" text-anchor="middle" dominant-baseline="central">' + esc(em[i] || '🍽️') + '</text>';
+  }
+  h += '</g>';
+  h += '<circle cx="102" cy="18" r="15" fill="#fff" stroke="#EAD9C3" stroke-width="2"/>' +
+    '<text x="102" y="19" font-size="17" text-anchor="middle" dominant-baseline="central">' + FLAG[d.cu] + '</text>';
+  return h + '</svg>';
+}
+
+var YT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg>';
+function ytLink(d) {
+  return '<a class="yt" target="_blank" rel="noopener" href="' + esc(ytHref(d)) + '">' + YT_SVG + '<span>' + esc(S('yt')) + '</span></a>';
+}
+function infoHTML(d, label) {
+  return '<div class="info">' +
+    '<div class="slot">' + esc(label) + '</div>' +
+    '<div class="nm">' + esc(dName(d)) + '</div>' +
+    '<div class="cu">' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + '</div>' +
+    '<div class="ds">' + esc(dDesc(d)) + '</div>' +
+    '<div class="chips"><span class="chip">⏱ ' + esc(S('t')[d.time] || '') + '</span><span class="chip">💰 ' + esc(S('b')[d.bud] || '') + '</span></div>' +
+    ytLink(d) + '</div>';
+}
+
+/* ================= sound ================= */
+var actx = null;
+function initAudio() {
+  if (actx) { if (actx.state === 'suspended' && !muted && !document.hidden) { try { actx.resume(); } catch (e) {} } return; }
+  try {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    actx = new C();
+    var b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+    s.buffer = b; s.connect(actx.destination); s.start(0);
+  } catch (e) { actx = null; }
+}
+function tone(f, t0, dur, type, vol) {
+  if (!actx || muted) return;
+  try {
+    var t = actx.currentTime + t0, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+var SND = {
+  roll: function () { tone(520, 0, 0.07, 'triangle', 0.12); tone(780, 0.05, 0.08, 'triangle', 0.1); },
+  lock: function () { tone(660, 0, 0.16, 'sine', 0.16); tone(990, 0.12, 0.25, 'sine', 0.16); },
+  unlock: function () { tone(523, 0, 0.12); tone(659, 0.09, 0.12); tone(784, 0.18, 0.12); tone(1047, 0.27, 0.25); },
+  tick: function () { tone(1200, 0, 0.035, 'square', 0.04); }
+};
+document.addEventListener('visibilitychange', function () {
+  if (!actx) return;
+  try { if (document.hidden) actx.suspend(); else if (!muted) actx.resume(); } catch (e) {}
+});
+
+/* ================= icon ================= */
+function rr(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
+  c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+}
+function drawIcon(px, rounded) {
+  var cv = document.createElement('canvas'); cv.width = cv.height = px;
+  var c = cv.getContext('2d'); if (!c) return '';
+  var s = px / 100;
+  c.scale(s, s);
+  var g = c.createLinearGradient(0, 0, 100, 100); g.addColorStop(0, '#F8C552'); g.addColorStop(1, '#E8553D');
+  if (rounded) { rr(c, 0, 0, 100, 100, 22); c.fillStyle = g; c.fill(); } else { c.fillStyle = g; c.fillRect(0, 0, 100, 100); }
+  // plate
+  c.fillStyle = 'rgba(90,30,10,.22)'; c.beginPath(); c.ellipse(50, 56, 31, 30, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#E07A3F'; c.beginPath(); c.arc(50, 52, 30, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#FFF6EA'; c.beginPath(); c.arc(50, 52, 23, 0, Math.PI * 2); c.fill();
+  // food: rice mound, greens, tomato
+  c.fillStyle = '#F3E2BF'; c.beginPath(); c.ellipse(50, 56, 15, 9, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#6B8E4E'; c.beginPath(); c.ellipse(41, 47, 7, 4, -0.6, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(57, 45, 6, 3.5, 0.5, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#E8553D'; c.beginPath(); c.arc(50, 47, 6, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#B83A25'; c.beginPath(); c.arc(57, 56, 4, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#fff'; c.globalAlpha = .7; c.beginPath(); c.arc(48, 45, 1.6, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+  // fork (left)
+  c.fillStyle = '#fff';
+  rr(c, 12.5, 40, 3.2, 44, 1.6); c.fill();
+  for (var i = 0; i < 4; i++) { rr(c, 9.6 + i * 2.6, 22, 1.6, 14, 0.8); c.fill(); }
+  rr(c, 9.6, 33, 9.4, 8, 3); c.fill();
+  // spoon (right)
+  c.beginPath(); c.ellipse(86, 30, 5.2, 8, 0, 0, Math.PI * 2); c.fill();
+  rr(c, 84.4, 36, 3.2, 48, 1.6); c.fill();
+  // steam
+  c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2.2; c.lineCap = 'round';
+  for (var j = 0; j < 3; j++) {
+    c.beginPath(); var x = 42 + j * 8; c.moveTo(x, 18); c.quadraticCurveTo(x - 4, 13, x, 8); c.stroke();
+  }
+  try { return cv.toDataURL('image/png'); } catch (e) { return ''; }
+}
+var ICON180 = drawIcon(180, false), ICON512 = drawIcon(512, false), ICONAB = drawIcon(256, true);
+(function () {
+  var head = document.head;
+  function link(rel, href, sizes) { if (!href) return; var l = document.createElement('link'); l.rel = rel; l.href = href; if (sizes) l.setAttribute('sizes', sizes); head.appendChild(l); }
+  link('apple-touch-icon', ICON180, '180x180');
+  link('icon', ICON512, '512x512');
+  try {
+    var man = { name: "What's for Tomorrow?", short_name: 'Tomorrow', display: 'fullscreen', orientation: 'any',
+      background_color: '#FFF4E3', theme_color: '#FFF4E3', start_url: '.',
+      icons: [{ src: ICON180, sizes: '180x180', type: 'image/png' }, { src: ICON512, sizes: '512x512', type: 'image/png' }] };
+    link('manifest', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(man)));
+  } catch (e) {}
+})();
+
+/* ================= DOM refs ================= */
+function $(id) { return document.getElementById(id); }
+var elTitle = $('title'), elTabs = $('tabs'), elDeck = $('deck'), elActs = $('acts'), elStrips = $('strips');
+var toastT = 0;
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.className = 'on';
+  clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, 1600);
+}
+
+/* ================= tomorrow state ================= */
+var cur = { main: null, side: null };
+function tomLocked() { var p = plans[tomIso()]; return !!(p && p.main); }
+function rollMain() {
+  var d = tomIso();
+  cur.main = pick('main', { date: d, cur: cur.main, avoidPro: prevProFor(d) });
+}
+function rollSide() { cur.side = pick('side', { date: tomIso(), cur: cur.side }); }
+function ensureCur() {
+  if (tomLocked()) return;
+  var d = cur.main && dish(cur.main);
+  if (!d || basePool('main', true).indexOf(d) < 0) { cur.main = null; rollMain(); }
+  var s = cur.side && dish(cur.side);
+  if (!s || basePool('side', false).indexOf(s) < 0) { cur.side = null; rollSide(); }
+}
+
+function upsertHistory(date, obj) {
+  var out = [];
+  for (var i = 0; i < history.length; i++) if (history[i] && history[i].d !== date) out.push(history[i]);
+  if (obj) { obj.d = date; out.push(obj); }
+  out.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+  var cutoff = addDays(todayIso(), -60), o2 = [];
+  for (var j = 0; j < out.length; j++) if (out[j].d >= cutoff) o2.push(out[j]);
+  history = o2;
+  lsSet('history', history);
+}
+function savePlans() {
+  var cutoff = addDays(todayIso(), -60);
+  for (var k in plans) if (plans.hasOwnProperty(k) && k < cutoff) delete plans[k];
+  lsSet('plans', plans);
+}
+function syncHist(date) {
+  var p = plans[date];
+  if (!p || (!p.main && !p.r)) { upsertHistory(date, null); return; }
+  var o = {}; if (p.main) o.main = p.main; if (p.side) o.side = p.side; if (p.r) o.r = p.r.slice();
+  upsertHistory(date, o);
+}
+
+function doAccept() {
+  if (tomLocked() || !cur.main) return;
+  var d = tomIso();
+  plans[d] = plans[d] || {};
+  plans[d].main = cur.main; plans[d].side = cur.side;
+  savePlans(); syncHist(d);
+  SND.lock(); checkPulse(); toast(S('lockedToast'));
+  renderTom();
+}
+function doUndo() {
+  var d = tomIso(), p = plans[d];
+  if (!p) return;
+  cur.main = p.main || cur.main; cur.side = p.side || cur.side;
+  delete p.main; delete p.side;
+  if (!p.r) delete plans[d];
+  savePlans(); syncHist(d);
+  SND.tick(); renderTom();
+}
+function doAnother() {
+  if (tomLocked()) return;
+  rollMain(); rollSide(); SND.roll(); renderTom(true);
+}
+function checkPulse() {
+  var c = $('check'); c.className = ''; void c.offsetWidth; c.className = 'go';
+}
+
+/* ================= render: header ================= */
+var TABK = ['tom', 'ram', 'week', 'hist'];
+function tabLocked(k) { return (k === 'ram' || k === 'week') && !full(); }
+function renderHeader() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = S('app');
+  elTitle.textContent = S('app');
+  var h = '';
+  for (var i = 0; i < 4; i++) {
+    var k = TABK[i];
+    h += '<button class="tab' + (tab === k ? ' on' : '') + '" data-act="tab" data-k="' + k + '">' + esc(S('tabs')[i]) +
+      (tabLocked(k) ? '<span class="lk">🔒</span>' : '') + '</button>';
+  }
+  elTabs.innerHTML = h;
+  $('bMute').textContent = muted ? '🔇' : '🔊';
+  $('bMute').setAttribute('aria-label', S('aSnd')); $('bInfo').setAttribute('aria-label', S('aInfo')); $('bLang').setAttribute('aria-label', S('aLang'));
+  var ps = ['pTom', 'pRam', 'pWeek', 'pHist'];
+  for (var j = 0; j < 4; j++) $(ps[j]).className = 'panel' + (TABK[j] === tab ? ' on' : '');
+}
+
+/* ================= render: tomorrow ================= */
+function renderTom(anim) {
+  var tIso = tomIso(), locked = tomLocked();
+  var sh = '', today = rec(todayIso()), tm = mainOf(today);
+  if (tm) {
+    var sd = today && today.side ? dish(today.side) : null;
+    sh += '<div class="strip">🍽️ <span>' + esc(S('today')) + '</span><b>' + esc(dName(tm) + (sd ? S('and') + dName(sd) : '')) + '</b></div>';
+  }
+  if (locked) {
+    sh += '<div class="strip lock">✅ <span>' + esc(S('lockedFor')) + ' ' + esc(fmtDate(tIso)) + '</span><span class="sp"></span>' +
+      '<button class="mini" data-act="undo">↩ ' + esc(S('undo')) + '</button></div>';
+  }
+  elStrips.innerHTML = sh;
+  var m, s;
+  if (locked) { m = dish(plans[tIso].main); s = dish(plans[tIso].side); }
+  else { ensureCur(); m = dish(cur.main); s = dish(cur.side); }
+  var h = '';
+  if (!m) {
+    h = '<div class="empty"><div class="big">🍽️</div><p>' + esc(S('emptyMsg')) + '</p>' +
+      '<button class="btn pri" data-act="resetF">' + esc(S('reset')) + '</button></div>';
+  } else {
+    h += '<div class="card" id="cMain"><div class="pic">' + pic(m, anim !== false) + '</div>' + infoHTML(m, S('main')) +
+      (locked ? '' : '<button class="rr" data-act="rrMain" aria-label="' + esc(S('aRr')) + '">↻</button>') + '</div>';
+    if (s) h += '<div class="card" id="cSide"><div class="pic">' + pic(s, anim !== false) + '</div>' + infoHTML(s, S('side')) +
+      (locked ? '' : '<button class="rr" data-act="rrSide" aria-label="' + esc(S('aRr')) + '">↻</button>') + '</div>';
+  }
+  elDeck.innerHTML = h;
+  var a = '';
+  function ab(cls, act, ic, lb, dis) { return '<button class="btn' + cls + '" data-act="' + act + '"' + (dis ? ' disabled' : '') + '><span class="ai">' + ic + '</span><span class="al">' + esc(lb) + '</span></button>'; }
+  if (!locked) {
+    a += ab('', 'another', '🔀', S('another'));
+    a += ab(' ok', 'accept', '✓', S('accept'), !m);
+  } else {
+    a += ab('', 'undo', '↩', S('undo'));
+  }
+  a += ab(' sf', 'filters', '⚙️', S('filters'));
+  a += ab('', 'own', full() ? '➕' : '🔒', S('addDish'));
+  elActs.innerHTML = a;
+}
+
+/* ================= render: ramadan ================= */
+var RTYPES = ['main', 'soup', 'dessert', 'suhoor'];
+var ram = [null, null, null, null];
+function ramLocked() { var p = plans[tomIso()]; return !!(p && p.r); }
+function rollRam(i) {
+  var d = tomIso(), ex = [];
+  for (var k = 0; k < 4; k++) if (k !== i && ram[k]) ex.push(ram[k]);
+  ram[i] = pick(RTYPES[i], { date: d, cur: ram[i], exclude: ex, avoidPro: i === 0 ? prevProFor(d) : [] });
+}
+function renderRam() {
+  var p = $('pRam');
+  if (!full()) { p.innerHTML = ''; return; }
+  var locked = ramLocked(), tIso = tomIso();
+  if (locked) ram = plans[tIso].r.slice();
+  else for (var i = 0; i < 4; i++) if (!ram[i] || !dish(ram[i])) rollRam(i);
+  var h = '<div class="ptop">';
+  if (locked) h += '<div class="strip lock" style="flex:1;margin:0">✅ <span>' + esc(S('ramLocked')) + ' ' + esc(fmtDate(tIso)) + '</span><span class="sp"></span><button class="mini" data-act="ramUndo">↩ ' + esc(S('undo')) + '</button></div>';
+  else h += '<button class="btn ok" data-act="ramLock">✓ ' + esc(S('lockAll')) + '</button>';
+  h += '</div><div class="scroll"><div id="ramGrid">';
+  for (var j = 0; j < 4; j++) {
+    var d = dish(ram[j]);
+    if (!d) {
+      h += '<div class="rcard"><div class="info"><div class="slot">' + esc(S('ram')[j]) + '</div><div class="ds">' + esc(S('emptyMsg')) + '</div></div></div>';
+      continue;
+    }
+    h += '<div class="rcard" id="rc' + j + '"><div class="pic">' + pic(d, true) + '</div>' +
+      '<div class="info"><div class="slot">' + esc(S('ram')[j]) + '</div><div class="nm">' + esc(dName(d)) + '</div>' +
+      '<div class="cu">' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + '</div><div class="ds">' + esc(dDesc(d)) + '</div>' + ytLink(d) + '</div>' +
+      (locked ? '' : '<button class="rr" data-act="ramRoll" data-i="' + j + '" aria-label="' + esc(S('aRr')) + '">↻</button>') + '</div>';
+  }
+  p.innerHTML = h + '</div></div>';
+}
+function updateRamCard(i) {
+  renderRam();
+}
+
+/* ================= render: week ================= */
+var week = null; // {start, days:[ids]}
+if (savedWeek && savedWeek.start === tomIso() && savedWeek.days && savedWeek.days.length === 7) week = savedWeek;
+function weekExclude(i) {
+  var ex = [];
+  for (var k = 0; k < 7; k++) if (k !== i && week.days[k]) ex.push(week.days[k]);
+  var tp = plans[tomIso()]; if (tp && tp.main && i !== 0) ex.push(tp.main);
+  return ex;
+}
+function weekAvoid(i) {
+  var av = [], prev = i > 0 ? dish(week.days[i - 1]) : mainOf(rec(todayIso())), next = i < 6 ? dish(week.days[i + 1]) : null;
+  if (prev) av.push(prev.pro); if (next) av.push(next.pro);
+  return av;
+}
+function genWeek() {
+  var st = tomIso();
+  week = { start: st, days: [null, null, null, null, null, null, null] };
+  for (var i = 0; i < 7; i++) {
+    var dd = addDays(st, i);
+    if (i === 0 && tomLocked()) { week.days[0] = plans[st].main; continue; }
+    week.days[i] = pick('main', { date: dd, exclude: weekExclude(i), avoidPro: weekAvoid(i) });
+  }
+}
+function rerollWeek(i) {
+  if (!week) return;
+  week.days[i] = pick('main', { date: addDays(week.start, i), cur: week.days[i], exclude: weekExclude(i), avoidPro: weekAvoid(i) });
+}
+function renderWeek() {
+  var p = $('pWeek');
+  if (!full()) { p.innerHTML = ''; return; }
+  if (!week || week.start !== tomIso()) genWeek();
+  var h = '<div class="ptop"><button class="btn sf" data-act="genWeek">🔀 ' + esc(S('gen')) + '</button>' +
+    '<button class="btn ok" data-act="saveWeek">💾 ' + esc(S('saveWeek')) + '</button></div><div class="scroll">';
+  for (var i = 0; i < 7; i++) {
+    var d = dish(week.days[i]);
+    h += '<div class="row"><div class="th">' + (d ? pic(d, false) : '') + '</div><div class="tx"><div class="d">' + esc(fmtDate(addDays(week.start, i))) + '</div>' +
+      '<div class="n">' + esc(d ? dName(d) : S('emptyMsg')) + '</div>' +
+      (d ? '<div class="s">' + FLAG[d.cu] + ' ' + esc(cuName(d.cu)) + ' · ' + esc(S('pro')[d.pro]) + '</div>' : '') + '</div>' +
+      '<button class="rr2" data-act="weekRoll" data-i="' + i + '" aria-label="' + esc(S('aRr')) + '">↻</button></div>';
+  }
+  p.innerHTML = h + '</div>';
+}
+
+/* ================= render: history ================= */
+function renderHist() {
+  var p = $('pHist'), dates = {}, k, i;
+  var lo = addDays(todayIso(), -13), hi = tomIso();
+  for (k in plans) if (plans.hasOwnProperty(k)) dates[k] = 1;
+  for (i = 0; i < history.length; i++) if (history[i] && history[i].d) dates[history[i].d] = 1;
+  var list = [];
+  for (k in dates) if (dates.hasOwnProperty(k) && k >= lo && k <= hi && rec(k)) list.push(k);
+  list.sort(); list.reverse();
+  var h = '<div class="scroll">';
+  if (!list.length) h += '<div class="none">📖<br>' + esc(S('histNone')) + '</div>';
+  for (i = 0; i < list.length; i++) {
+    var r = rec(list[i]), m = r.main ? dish(r.main) : null, s = r.side ? dish(r.side) : null;
+    var line1 = m ? dName(m) : '', line2 = s ? dName(s) : '';
+    var th = m;
+    if (r.r) {
+      var names = [];
+      for (var j = 0; j < r.r.length; j++) { var dj = dish(r.r[j]); if (dj) names.push(dName(dj)); }
+      if (!m) { line1 = S('ramPrefix') + ' ' + (names[0] || ''); line2 = names.slice(1).join(lang === 'ar' ? '، ' : ', '); th = dish(r.r[0]); }
+      else line2 = (line2 ? line2 + ' · ' : '') + S('ramPrefix') + ' ' + names.join(lang === 'ar' ? '، ' : ', ');
+    }
+    if (!th && r.ids) { th = dish(r.ids[0]); line1 = th ? dName(th) : ''; }
+    h += '<div class="row"><div class="th">' + (th ? pic(th, false) : '') + '</div><div class="tx"><div class="d">' + esc(fmtDate(list[i])) + '</div>' +
+      '<div class="n">' + esc(line1) + '</div>' + (line2 ? '<div class="s">' + esc(line2) + '</div>' : '') + '</div></div>';
+  }
+  p.innerHTML = h + '</div>';
+}
+
+function renderAll() {
+  renderHeader(); renderTom(false);
+  if (tab === 'ram') renderRam(); else if (tab === 'week') renderWeek(); else if (tab === 'hist') renderHist();
+  if (sheetKind) renderSheet();
+  if (payOpen) renderPay();
+  if (aboutOpen) fillAbout();
+}
+
+/* ================= sheets ================= */
+var sheetKind = null, ownDraft = { name: '', cu: 'eg', type: 'main', pro: 'veg', em: [] };
+var EMO = ['🍗', '🍖', '🥩', '🐟', '🍤', '🍳', '🧀', '🍚', '🍝', '🍜', '🍲', '🥘', '🍛', '🥗', '🥙', '🫓', '🍕', '🥔', '🍆', '🍅', '🥕', '🫘', '🍰', '🍮'];
+function openSheet(k) { sheetKind = k; $('ovSheet').className = 'ov on'; renderSheet(); SND.tick(); }
+function closeSheet() {
+  var was = sheetKind; sheetKind = null; $('ovSheet').className = 'ov';
+  if (was === 'filters') { reRollIfInvalid(); }
+  renderAll();
+}
+function reRollIfInvalid() {
+  if (!tomLocked()) ensureCur();
+  if (!ramLocked()) for (var i = 0; i < 4; i++) { var d = dish(ram[i]); if (!d || basePool(RTYPES[i], i === 0).indexOf(d) < 0) { ram[i] = null; } }
+}
+function chip(act, val, on, label, extra) {
+  return '<button class="fc' + (on ? ' on' : '') + (extra || '') + '" data-act="' + act + '" data-v="' + esc(val) + '">' + label + '</button>';
+}
+function renderSheet() {
+  var el = $('sheet'), h = '', i, k;
+  if (sheetKind === 'filters') {
+    h += '<div class="sh-h"><h2>⚙️ ' + esc(S('fTitle')) + '</h2></div><div class="sh-b">';
+    h += '<div class="sec">' + esc(S('fCu')) + '</div><div class="chs">';
+    for (i = 0; i < CUS.length; i++) {
+      var c = CUS[i], open = cuOpen(c);
+      h += chip('fCu', c, open && filters.cu.indexOf(c) >= 0, FLAG[c] + ' ' + esc(cuName(c)) + (open ? '' : ' <span class="lkI">🔒</span>'), open ? '' : ' lkd');
+    }
+    h += '</div><div class="sec">' + esc(S('fPro')) + '</div><div class="chs">';
+    var pros = ['', 'chicken', 'meat', 'fish', 'veg', 'eggs'];
+    for (i = 0; i < pros.length; i++) h += chip('fPro', pros[i], filters.pro === pros[i], esc(S('pro')[pros[i] || 'any']));
+    h += '</div><div class="sec">' + esc(S('fTime')) + '</div><div class="chs">';
+    for (i = 0; i < 3; i++) h += chip('fTime', i, (filters.time || 0) === i, esc(i ? S('t')[i] : S('any')));
+    h += '</div><div class="sec">' + esc(S('fBud')) + '</div><div class="chs">';
+    for (i = 0; i < 3; i++) h += chip('fBud', i, (filters.bud || 0) === i, esc(i ? S('b')[i] : S('any')));
+    h += '</div><div class="tg"><button class="sw' + (filters.kids ? ' on' : '') + '" data-act="fKids" aria-label="' + esc(S('kids')) + '"></button><span>👧 ' + esc(S('kids')) + '</span></div>';
+    h += '</div><div class="sh-f"><button class="btn" data-act="resetF">' + esc(S('reset')) + '</button><button class="btn pri" data-act="closeSheet">' + esc(S('done')) + '</button></div>';
+  } else if (sheetKind === 'own') {
+    h += '<div class="sh-h"><h2>➕ ' + esc(S('ownT')) + '</h2></div><div class="sh-b">';
+    h += '<div class="sec">' + esc(S('ownName')) + '</div><input class="tx" id="ownName" maxlength="40" value="' + esc(ownDraft.name) + '">';
+    h += '<div class="sec">' + esc(S('ownCu')) + '</div><div class="chs">';
+    for (i = 0; i < CUS.length; i++) h += chip('oCu', CUS[i], ownDraft.cu === CUS[i], FLAG[CUS[i]] + ' ' + esc(cuName(CUS[i])));
+    h += '</div><div class="sec">' + esc(S('ownType')) + '</div><div class="chs">';
+    var ty = ['main', 'side', 'soup', 'dessert', 'suhoor'];
+    for (i = 0; i < ty.length; i++) h += chip('oType', ty[i], ownDraft.type === ty[i], esc(S('types')[ty[i]]));
+    h += '</div><div class="sec">' + esc(S('ownPro')) + '</div><div class="chs">';
+    var pr = ['chicken', 'meat', 'fish', 'veg', 'eggs'];
+    for (i = 0; i < pr.length; i++) h += chip('oPro', pr[i], ownDraft.pro === pr[i], esc(S('pro')[pr[i]]));
+    h += '</div><div class="sec">' + esc(S('ownEm')) + '</div><div class="eg">';
+    for (i = 0; i < EMO.length; i++) h += '<button class="em' + (ownDraft.em.indexOf(EMO[i]) >= 0 ? ' on' : '') + '" data-act="oEm" data-v="' + EMO[i] + '">' + EMO[i] + '</button>';
+    h += '</div><div class="sh-f" style="margin-top:12px"><button class="btn pri" data-act="ownSave">' + esc(S('save')) + '</button></div>';
+    h += '<div class="sec">' + esc(S('ownT')) + '</div>';
+    if (!own.length) h += '<div class="none" style="padding:10px">' + esc(S('ownNone')) + '</div>';
+    for (k = 0; k < own.length; k++) {
+      var o = own[k];
+      h += '<div class="row"><div class="th">' + pic(o, false) + '</div><div class="tx"><div class="n">' + esc(o.en) + '</div><div class="s">' + FLAG[o.cu] + ' ' + esc(cuName(o.cu)) + ' · ' + esc(S('types')[o.type]) + '</div></div>' +
+        '<button class="mini" data-act="ownDel" data-v="' + esc(o.id) + '">🗑 ' + esc(S('del')) + '</button></div>';
+    }
+    h += '</div><div class="sh-f"><button class="btn" data-act="closeSheet">' + esc(S('close')) + '</button></div>';
+  }
+  var sc = el.querySelector('.sh-b'), top = sc ? sc.scrollTop : 0;
+  el.innerHTML = h;
+  var sc2 = el.querySelector('.sh-b'); if (sc2) sc2.scrollTop = top;
+  var inp = $('ownName');
+  if (inp) inp.addEventListener('input', function () { ownDraft.name = inp.value; });
+}
+function saveFilters() { lsSet('filters', filters); }
+
+/* ================= paywall ================= */
+var payOpen = false;
+function openPay() { payOpen = true; $('ovPay').className = 'ov on'; renderPay(); SND.tick(); }
+function closePay() { payOpen = false; $('ovPay').className = 'ov'; }
+function renderPay() {
+  var h = '<div style="font-size:44px">🍽️</div><h2>' + esc(S('payT')) + '</h2>';
+  if (full()) {
+    h += '<p style="font-weight:700">' + esc(S('payOwned')) + '</p>';
+  } else {
+    h += '<div class="price">' + esc(S('price')) + '</div><ul>';
+    var L = S('payL'), ic = ['🌍', '🌙', '📅', '➕'];
+    for (var i = 0; i < L.length; i++) h += '<li>' + ic[i] + ' ' + esc(L[i]) + '</li>';
+    h += '</ul><button class="btn pri" data-act="payUnlock">🔓 ' + esc(S('payBtn')) + '</button><div class="note">' + esc(S('payNote')) + '</div>';
+  }
+  h += '<button class="btn" data-act="payClose">' + esc(S('close')) + '</button>';
+  $('pay').innerHTML = h;
+}
+
+/* ================= about ================= */
+var aboutOpen = false;
+function fillAbout() {
+  $('abIcon').src = ICONAB;
+  $('abName').textContent = S('app');
+  $('abVer').textContent = S('abVer');
+  $('abBox').innerHTML = '<div class="l">' + esc(S('abLabel')) + '</div><div class="n">' + esc(S('abName')) + '</div>' +
+    '<div>📧 <a href="mailto:en_islam_sabry@yahoo.com" dir="ltr">en_islam_sabry@yahoo.com</a></div><div>' + esc(S('abCopy')) + '</div>';
+  $('abNote').textContent = S('abNote');
+  $('abClose').textContent = S('close');
+  $('about').setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  fitAbout();
+}
+function fitAbout() {
+  var c = $('abCard');
+  c.style.maxHeight = (window.innerHeight - 20) + 'px';
+}
+function openAbout() { aboutOpen = true; $('about').className = 'ov on'; fillAbout(); SND.tick(); }
+function closeAbout() { aboutOpen = false; $('about').className = 'ov'; }
+$('about').addEventListener('click', function (e) { if (e.target === this || e.target.className === 'modal') closeAbout(); });
+$('abClose').addEventListener('click', function (e) { e.stopPropagation(); closeAbout(); });
+$('ovPay').addEventListener('click', function (e) { if (e.target === this || e.target.className === 'modal') closePay(); });
+$('ovSheet').addEventListener('click', function (e) { if (e.target === this) closeSheet(); });
+
+/* ================= actions ================= */
+var suppressClick = false;
+function act(a, el) {
+  var v = el.getAttribute('data-v'), i = +el.getAttribute('data-i');
+  switch (a) {
+    case 'tab':
+      var k = el.getAttribute('data-k');
+      if (tabLocked(k)) { openPay(); return; }
+      tab = k; lsSet('ramadan', tab); SND.tick(); renderAll(); break;
+    case 'another': doAnother(); break;
+    case 'accept': doAccept(); break;
+    case 'undo': doUndo(); break;
+    case 'rrMain': if (!tomLocked()) { rollMain(); SND.roll(); renderTom(); } break;
+    case 'rrSide': if (!tomLocked()) { rollSide(); SND.roll(); renderTom(); } break;
+    case 'filters': openSheet('filters'); break;
+    case 'own': if (!full()) { openPay(); return; } openSheet('own'); break;
+    case 'closeSheet': closeSheet(); break;
+    case 'resetF':
+      filters = JSON.parse(JSON.stringify(DEF_F)); saveFilters(); reRollIfInvalid(); SND.tick();
+      if (sheetKind) renderSheet(); renderAll(); break;
+    case 'fCu':
+      if (!cuOpen(v)) { openPay(); return; }
+      var ix = filters.cu.indexOf(v);
+      if (ix >= 0) filters.cu.splice(ix, 1); else filters.cu.push(v);
+      saveFilters(); SND.tick(); renderSheet(); break;
+    case 'fPro': filters.pro = v; saveFilters(); SND.tick(); renderSheet(); break;
+    case 'fTime': filters.time = +v; saveFilters(); SND.tick(); renderSheet(); break;
+    case 'fBud': filters.bud = +v; saveFilters(); SND.tick(); renderSheet(); break;
+    case 'fKids': filters.kids = !filters.kids; saveFilters(); SND.tick(); renderSheet(); break;
+    case 'oCu': ownDraft.cu = v; renderSheet(); break;
+    case 'oType': ownDraft.type = v; renderSheet(); break;
+    case 'oPro': ownDraft.pro = v; renderSheet(); break;
+    case 'oEm':
+      var ei = ownDraft.em.indexOf(v);
+      if (ei >= 0) ownDraft.em.splice(ei, 1); else { if (ownDraft.em.length >= 3) ownDraft.em.shift(); ownDraft.em.push(v); }
+      SND.tick(); renderSheet(); break;
+    case 'ownSave':
+      var nm = (ownDraft.name || '').replace(/^\s+|\s+$/g, '');
+      if (!nm || !ownDraft.em.length) { toast(S('ownNeed')); return; }
+      own.push({ id: 'u' + Date.now().toString(36), own: true, en: nm, ar: nm, cu: ownDraft.cu, type: ownDraft.type, pro: ownDraft.pro,
+        time: 1, bud: 1, kids: true, em: ownDraft.em.slice(), dEn: '', dAr: '' });
+      lsSet('own', own); ownDraft = { name: '', cu: ownDraft.cu, type: ownDraft.type, pro: ownDraft.pro, em: [] };
+      SND.lock(); toast(S('ownSaved')); renderSheet(); break;
+    case 'ownDel':
+      var o2 = []; for (var q = 0; q < own.length; q++) if (own[q].id !== v) o2.push(own[q]);
+      own = o2; lsSet('own', own); SND.tick(); reRollIfInvalid(); renderSheet(); break;
+    case 'payUnlock':
+      unlocked = true; lsSet('unlocked', 1); SND.unlock(); toast(S('unlockedToast')); closePay(); renderAll(); break;
+    case 'payClose': closePay(); break;
+    case 'ramRoll': if (!ramLocked()) { rollRam(i); SND.roll(); updateRamCard(i); } break;
+    case 'ramLock':
+      var dd = tomIso(); plans[dd] = plans[dd] || {}; plans[dd].r = ram.slice();
+      savePlans(); syncHist(dd); SND.lock(); toast(S('lockedToast')); renderRam(); break;
+    case 'ramUndo':
+      var d2 = tomIso(); if (plans[d2]) { delete plans[d2].r; if (!plans[d2].main) delete plans[d2]; }
+      savePlans(); syncHist(d2); SND.tick(); renderRam(); break;
+    case 'genWeek': genWeek(); SND.roll(); renderWeek(); break;
+    case 'weekRoll': rerollWeek(i); SND.roll(); renderWeek(); break;
+    case 'saveWeek': lsSet('week', week); SND.lock(); toast(S('weekSaved')); break;
+  }
+}
+document.addEventListener('click', function (e) {
+  if (suppressClick) { suppressClick = false; e.preventDefault(); return; }
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el || el.disabled) return;
+  act(el.getAttribute('data-act'), el);
+});
+$('bMute').addEventListener('click', function () {
+  muted = !muted; lsSet('mute', muted);
+  if (actx) { try { if (muted) actx.suspend(); else actx.resume(); } catch (e) {} }
+  renderHeader(); SND.tick();
+});
+$('bInfo').addEventListener('click', openAbout);
+$('bLang').addEventListener('click', function () {
+  lang = lang === 'ar' ? 'en' : 'ar'; lsSet('lang', lang); SND.tick(); renderAll();
+});
+
+/* ================= swipe ================= */
+var sw = null;
+elDeck.addEventListener('pointerdown', function (e) {
+  initAudio();
+  if (tab !== 'tom' || e.button > 0) return;
+  sw = { x: e.clientX, y: e.clientY, dx: 0, drag: false, id: e.pointerId };
+});
+window.addEventListener('pointermove', function (e) {
+  if (!sw || e.pointerId !== sw.id) return;
+  var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (!sw.drag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) sw.drag = true;
+  if (sw.drag) {
+    sw.dx = dx;
+    elDeck.style.transition = 'none';
+    elDeck.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 25) + 'deg)';
+  }
+});
+function endSwipe(e) {
+  if (!sw || (e && e.pointerId !== sw.id)) return;
+  var s = sw; sw = null;
+  if (!s.drag) return;
+  suppressClick = true; setTimeout(function () { suppressClick = false; }, 350);
+  var locked = tomLocked();
+  if (s.dx < -80 && !locked && cur.main) flyOut(-1, doAnother);
+  else if (s.dx > 80 && !locked && cur.main) flyOut(1, doAccept);
+  else { elDeck.style.transition = 'transform .25s ease-out'; elDeck.style.transform = ''; }
+}
+window.addEventListener('pointerup', endSwipe);
+window.addEventListener('pointercancel', endSwipe);
+function flyOut(dir, fn) {
+  elDeck.style.transition = 'transform .2s ease-in';
+  elDeck.style.transform = 'translateX(' + (dir * 120) + '%) rotate(' + (dir * 14) + 'deg)';
+  setTimeout(function () {
+    fn();
+    elDeck.style.transition = 'none';
+    elDeck.style.transform = 'translateX(' + (-dir * 60) + '%)';
+    void elDeck.offsetWidth;
+    elDeck.style.transition = 'transform .28s cubic-bezier(.2,1.2,.4,1)';
+    elDeck.style.transform = '';
+  }, 200);
+}
+
+/* ================= keyboard ================= */
+document.addEventListener('keydown', function (e) {
+  var k = e.key, tgt = e.target;
+  if (tgt && tgt.tagName === 'INPUT') { if (k === 'Escape') tgt.blur(); return; }
+  if (k === 'Escape') { if (aboutOpen) closeAbout(); else if (payOpen) closePay(); else if (sheetKind) closeSheet(); return; }
+  if (aboutOpen || payOpen || sheetKind) return;
+  if (k === 'm' || k === 'M') { $('bMute').click(); return; }
+  if (k === 'f' || k === 'F') { openSheet('filters'); return; }
+  if (tab !== 'tom') return;
+  if (k === 'ArrowLeft') { if (!tomLocked()) flyOut(-1, doAnother); e.preventDefault(); }
+  else if (k === 'ArrowRight' || k === 'Enter') { if (!tomLocked() && cur.main) flyOut(1, doAccept); e.preventDefault(); }
+});
+
+/* ================= no zoom / menus ================= */
+document.addEventListener('pointerdown', function () { initAudio(); }, true);
+document.addEventListener('touchstart', function () { initAudio(); }, { passive: true, capture: true });
+document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+var lastTouch = 0;
+document.addEventListener('touchend', function (e) {
+  var now = Date.now();
+  if (now - lastTouch < 300 && !(e.target.closest && e.target.closest('a,input'))) e.preventDefault();
+  lastTouch = now;
+}, { passive: false });
+document.addEventListener('touchmove', function (e) {
+  if (e.touches && e.touches.length > 1) { e.preventDefault(); return; }
+  if (!(e.target.closest && e.target.closest('.scroll,.sh-b'))) e.preventDefault();
+}, { passive: false });
+
+/* ================= layout loop ================= */
+var lastW = 0, lastH = 0, lastDay = '';
+function frame() {
+  var w = window.innerWidth, h = window.innerHeight;
+  if (w !== lastW || h !== lastH) {
+    lastW = w; lastH = h;
+    var land = w > h && h < 600;
+    document.body.className = land ? 'land' : '';
+    var app = $('app'); app.style.height = h + 'px';
+    if (aboutOpen) fitAbout();
+  }
+  var td = todayIso();
+  if (td !== lastDay) {
+    var first = !lastDay; lastDay = td;
+    if (!first) { cur = { main: null, side: null }; ram = [null, null, null, null]; renderAll(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= start ================= */
+renderAll();
+lastDay = todayIso();
+requestAnimationFrame(frame);
+
+window.__dd = { dishes: DISHES, pick: pick, plans: function () { return plans; }, history: function () { return history; }, full: full, paywall: function () { return PAYWALL; } };
+})();
+</script>
+</body>
+</html>
