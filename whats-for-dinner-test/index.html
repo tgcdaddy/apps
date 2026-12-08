@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tomorrow">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFF4E3">
 <meta name="format-detection" content="telephone=no">
 <title>What's for Tomorrow?</title>
@@ -746,7 +747,6 @@ var ICON180 = drawIcon(180, false), ICON512 = drawIcon(512, false), ICONAB = dra
 (function () {
   var head = document.head;
   function link(rel, href, sizes) { if (!href) return; var l = document.createElement('link'); l.rel = rel; l.href = href; if (sizes) l.setAttribute('sizes', sizes); head.appendChild(l); }
-  link('apple-touch-icon', ICON180, '180x180');
   link('icon', ICON512, '512x512');
   try {
     var man = { name: "What's for Tomorrow?", short_name: 'Tomorrow', display: 'fullscreen', orientation: 'any',
