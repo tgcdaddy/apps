@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="App Trend Radar">
+<meta name="theme-color" content="#0b6e5f">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" id="touchIcon" href="">
+<link rel="manifest" id="manifestLink" href="">
+<title>App Trend Radar</title>
+<style>
+/* Layout: one vertical workflow. Pick market, find idea, test it, copy the build prompt. Utility app: page scrolls. */
+:root{--bg:#f4f5f2;--card:#fff;--fg:#161a17;--mut:#667068;--line:#e1e4de;--acc:#0b6e5f;--acc-fg:#fff;--soft:#e6f2ee;
+--go:#157a3c;--go-bg:#e2f4e8;--maybe:#9a6700;--maybe-bg:#fbf0d4;--stop:#b42318;--stop-bg:#fde8e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1210;--card:#151c19;--fg:#e9eeea;--mut:#92a099;--line:#26312c;--acc:#35d0b4;--acc-fg:#08130f;--soft:#12302a;
+--go:#5fdc8a;--go-bg:#12301d;--maybe:#f2c14e;--maybe-bg:#33290c;--stop:#ff8a7d;--stop-bg:#3a1713;color-scheme:dark}}
+*{box-sizing:border-box}
+html{touch-action:manipulation;overscroll-behavior-y:none;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0 auto;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;overflow-x:hidden;overscroll-behavior-y:none;touch-action:manipulation;
+padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(70px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.top h1{flex:1;min-width:0}
+.hbtns{display:flex;gap:8px;flex:none}
+.rbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font:700 17px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{font-size:24px;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:17px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;min-width:0}
+.t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:6px}
+[dir=rtl] .t,[dir=rtl] th{letter-spacing:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.steps div{background:var(--soft);border-radius:8px;padding:10px;font-size:13px}
+.steps b{display:block;color:var(--acc);margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-fg);font-weight:600}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],select,textarea{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-family:inherit;font-size:16px;min-width:0;min-height:44px;max-width:100%}
+.row input[type=text]{flex:1 1 180px}
+.row select{flex:1 1 140px}
+textarea{width:100%;min-height:210px;font:16px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+button.go,button.alt,a.alt{min-height:44px;font:inherit;font-weight:600;cursor:pointer;border-radius:8px}
+button.go{padding:10px 16px;border:0;background:var(--acc);color:var(--acc-fg)}
+button.alt,a.alt{padding:9px 14px;background:transparent;color:var(--acc);border:1px solid var(--acc)}
+a.alt{display:inline-flex;align-items:center;text-decoration:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.wrap{white-space:normal;min-width:140px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.note{font-size:12px;color:var(--mut)}
+.status{font-size:13px;color:var(--mut);min-height:20px;margin:6px 0}
+.status .warn{color:var(--stop)}
+.status button{margin-inline-start:8px;margin-top:4px}
+a{color:var(--acc)}
+.banner{position:sticky;top:0;z-index:5;background:var(--maybe-bg);color:var(--maybe);border:1px solid var(--maybe);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;font-weight:600}
+.verdict{border-radius:10px;padding:14px;margin-bottom:12px}
+.verdict.go{background:var(--go-bg);color:var(--go)}.verdict.maybe{background:var(--maybe-bg);color:var(--maybe)}.verdict.stop{background:var(--stop-bg);color:var(--stop)}
+.vhead{display:flex;align-items:flex-start;gap:10px}
+.vhead .big{flex:1;font-size:22px;font-weight:700;line-height:1.2}
+.vhead .sc{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.verdict ul{margin:8px 0 0;padding-inline-start:18px;color:var(--fg);font-size:14px}
+.verdict .why{color:var(--fg);font-size:14px;margin:8px 0 0}
+.verdict .meta{color:var(--mut);font-size:12px;margin-top:8px}
+.bands{position:relative;display:flex;height:12px;border-radius:6px;overflow:visible;margin:12px 0 4px}
+.bands span{display:block;height:100%}
+.bands .b1{width:40%;background:#e0796e;border-start-start-radius:6px;border-end-start-radius:6px}
+.bands .b2{width:20%;background:#e9bd4c}
+.bands .b3{width:40%;background:#4fbf7a;border-start-end-radius:6px;border-end-end-radius:6px}
+.bands .mk{position:absolute;top:-5px;width:4px;height:22px;margin-inline-start:-2px;background:var(--fg);border-radius:2px;box-shadow:0 0 0 2px var(--card)}
+.blab{display:flex;font-size:11px;color:var(--fg);gap:4px}
+.blab span{flex:0 0 40%}.blab span:nth-child(2){flex:0 0 20%;text-align:center}.blab span:last-child{text-align:end}
+.bar{height:6px;border-radius:3px;background:var(--line);min-width:60px}.bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.sl{border-bottom:1px solid var(--line);padding:10px 0}
+.sl:last-child{border-bottom:0}
+.sl .row{justify-content:space-between}
+.sl input[type=text]{width:100%;margin-top:6px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.go{background:var(--go-bg);color:var(--go)}.pill.maybe{background:var(--maybe-bg);color:var(--maybe)}.pill.stop{background:var(--stop-bg);color:var(--stop)}
+/* About modal */
+.ab-back{position:fixed;inset:0;z-index:50;background:rgba(8,20,18,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.ab-back[hidden]{display:none}
+.ab-card{background:#fff;color:#1d2623;border:1.5px solid #4fb6c9;border-radius:28px;padding:24px 20px 20px;width:100%;max-width:360px;max-height:100%;overflow:auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ab-card img{width:88px;height:88px;border-radius:22px;box-shadow:0 0 0 4px rgba(53,208,180,.18),0 8px 26px rgba(11,110,95,.45);display:block;margin:0 auto 12px}
+.ab-name{font-size:26px;font-weight:800;line-height:1.2;margin:0;background:linear-gradient(90deg,#0b6e5f,#1a8fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-ver{color:#0f8f86;font-weight:600;font-size:14px;margin:6px 0 14px}
+.ab-box{background:#f1f3f4;border-radius:16px;padding:12px 14px;text-align:start;font-size:14px;line-height:1.7}
+.ab-box a{color:#1a6fb8;text-decoration:none;word-break:break-all}
+.ab-box .lbl{color:#5b6763;font-size:13px}
+.ab-notice{font-size:12px;color:#6b7572;margin:12px 4px 14px;line-height:1.5}
+.ab-close{width:100%;min-height:48px;border:0;border-radius:16px;background:linear-gradient(90deg,#1a8fd6,#2563eb);color:#fff;font:700 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="banner" id="offline" hidden data-t="offline"></div>
+
+<header class="top">
+  <h1 id="appTitle">App Trend Radar</h1>
+  <div class="hbtns">
+    <button class="rbtn" id="langBtn" type="button"></button>
+    <button class="rbtn" id="aboutBtn" type="button">&#9432;</button>
+  </div>
+</header>
+<p class="sub" data-t="sub"></p>
+
+<div class="steps">
+  <div><b data-t="s1"></b><span data-t="s1d"></span></div>
+  <div><b data-t="s2"></b><span data-t="s2d"></span></div>
+  <div><b data-t="s3"></b><span data-t="s3d"></span></div>
+  <div><b data-t="s4"></b><span data-t="s4d"></span></div>
+</div>
+
+<div class="card">
+  <span class="t" data-t="market"></span>
+  <div class="chips" id="regions"></div>
+  <div class="note" id="countryList" style="margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <span class="t" data-t="find"></span>
+  <div class="row">
+    <input type="text" id="kwInput" data-tp="kwPh" autocomplete="off" enterkeyhint="search">
+    <button class="go" id="runKw" type="button" data-t="test"></button>
+  </div>
+  <div class="status" id="kwStatus" aria-live="polite"></div>
+  <span class="t" data-t="noIdea"></span>
+  <div class="chips" id="ideas"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <span class="t" data-t="hotNow"></span>
+  <div class="row">
+    <button class="chip" type="button" data-chart="top-free" aria-pressed="true" data-t="topFree"></button>
+    <button class="chip" type="button" data-chart="top-paid" aria-pressed="false" data-t="topPaid"></button>
+    <button class="alt" type="button" id="loadTrends" data-t="loadHot"></button>
+  </div>
+  <div class="status" id="trendStatus" aria-live="polite"></div>
+  <div id="hotBox" hidden>
+    <span class="t" data-t="hotCats"></span>
+    <div class="chips" id="genres" style="margin-bottom:12px"></div>
+    <span class="t" data-t="hotWords"></span>
+    <div class="chips" id="hotWords"></div>
+    <details style="margin-top:12px"><summary class="note" data-t="showTop"></summary>
+      <div class="scroll"><table id="appsTable"></table></div>
+    </details>
+  </div>
+</div>
+
+<div id="resultBox" hidden>
+  <div class="verdict" id="verdict"></div>
+  <div class="card">
+    <span class="t" data-t="byCountry"></span>
+    <div class="scroll"><table id="kwRes"></table></div>
+  </div>
+  <div class="card">
+    <span class="t" data-t="rivals"></span>
+    <div class="scroll"><table id="kwAppsT"></table></div>
+    <p class="note" data-t="rivalNote"></p>
+  </div>
+  <div class="row" style="margin-bottom:12px">
+    <button class="go" type="button" id="toPrompt" data-t="toPrompt"></button>
+    <button class="alt" type="button" id="saveIdea" data-t="save"></button>
+    <a class="alt" id="playLink" target="_blank" rel="noopener noreferrer" data-t="play"></a>
+  </div>
+</div>
+
+<div class="card" id="promptBox" hidden>
+  <span class="t" data-t="promptT"></span>
+  <div class="row" style="margin-bottom:8px">
+    <input type="text" id="appName" data-tp="appNamePh" style="min-width:140px" autocomplete="off">
+    <select id="lang" aria-label="UI"><option value="en" data-t="uiEn"></option><option value="ar" data-t="uiAr"></option><option value="both" data-t="uiBoth"></option></select>
+    <select id="money" aria-label="$"><option value="ads" data-t="mAds"></option><option value="paid" data-t="mPaid"></option><option value="sub" data-t="mSub"></option></select>
+    <select id="plang" aria-label="Prompt"><option value="en" data-t="plEn"></option><option value="ar" data-t="plAr"></option></select>
+  </div>
+  <textarea id="promptText" readonly dir="auto"></textarea>
+  <div class="row" style="margin-top:8px">
+    <button class="go" type="button" id="copyPrompt" data-t="copy"></button>
+    <a class="alt" id="openClaude" target="_blank" rel="noopener noreferrer" data-t="openClaude"></a>
+  </div>
+  <div class="status" id="copyStatus" aria-live="polite"></div>
+</div>
+
+<div class="card">
+  <span class="t" data-t="shortlist"></span>
+  <div id="shortlist"></div>
+  <div class="row" style="margin-top:8px"><button class="alt" type="button" id="csvBtn" data-t="csv"></button></div>
+</div>
+
+<div class="card">
+  <span class="t" data-t="android"></span>
+  <p class="note" style="margin:0" data-t="androidNote"></p>
+</div>
+
+<div class="ab-back" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="abName">
+  <div class="ab-card" id="abCard">
+    <img id="abIcon" alt="">
+    <p class="ab-name" id="abName"></p>
+    <p class="ab-ver" id="abVer"></p>
+    <div class="ab-box" id="abBox">
+      <div class="lbl" id="abLbl"></div>
+      <div><b id="abDev"></b></div>
+      <div><a id="abMail" href="mailto:en_islam_sabry@yahoo.com">&#128231; en_islam_sabry@yahoo.com</a></div>
+      <div id="abCopy"></div>
+    </div>
+    <p class="ab-notice" id="abNotice"></p>
+    <button class="ab-close" id="abClose" type="button"></button>
+  </div>
+</div>
+
+<script>
+/* App names live here: rename in one edit. Arabic name not given yet by Tarek (apps-status: missing), so the brand stays Latin. */
+var APP_NAME = { en: 'App Trend Radar', ar: 'App Trend Radar' };
+var APP_VERSION = '2.0';
+
+var REGIONS = [
+  { id: 'me', en: 'Middle East', ar: 'الشرق الأوسط', cc: ['AE', 'SA', 'EG', 'KW', 'QA', 'BH', 'OM', 'JO'] },
+  { id: 'am', en: 'America', ar: 'أمريكا', cc: ['US', 'CA', 'MX', 'BR'] },
+  { id: 'eu', en: 'Europe', ar: 'أوروبا', cc: ['GB', 'DE', 'FR', 'ES', 'IT', 'NL'] }
+];
+var CNAMES = {
+  AE: ['UAE', 'الإمارات'], SA: ['Saudi Arabia', 'السعودية'], EG: ['Egypt', 'مصر'], KW: ['Kuwait', 'الكويت'],
+  QA: ['Qatar', 'قطر'], BH: ['Bahrain', 'البحرين'], OM: ['Oman', 'عُمان'], JO: ['Jordan', 'الأردن'],
+  US: ['United States', 'الولايات المتحدة'], CA: ['Canada', 'كندا'], MX: ['Mexico', 'المكسيك'], BR: ['Brazil', 'البرازيل'],
+  GB: ['United Kingdom', 'المملكة المتحدة'], DE: ['Germany', 'ألمانيا'], FR: ['France', 'فرنسا'], ES: ['Spain', 'إسبانيا'],
+  IT: ['Italy', 'إيطاليا'], NL: ['Netherlands', 'هولندا']
+};
+var IDEAS = [
+  ['prayer times', 'مواقيت الصلاة'], ['quran memorize', 'حفظ القرآن'], ['kids learning', 'تعليم الأطفال'],
+  ['learn arabic', 'تعلم العربية'], ['budget tracker', 'تتبع الميزانية'], ['habit tracker', 'تتبع العادات'],
+  ['fasting timer', 'مؤقت الصيام'], ['meal planner', 'تخطيط الوجبات'], ['pdf scanner', 'ماسح المستندات'],
+  ['qr code', 'قارئ الباركود'], ['study planner', 'مخطط الدراسة'], ['expense split', 'تقسيم المصاريف'],
+  ['workout log', 'سجل التمارين'], ['invoice maker', 'صانع الفواتير'], ['kids coloring', 'تلوين للأطفال'],
+  ['math games', 'ألعاب الرياضيات'], ['sleep sounds', 'أصوات النوم'], ['voice notes', 'ملاحظات صوتية']
+];
+
+var TX = {
+  sub: ['Find an app idea people already want, check how hard the competition is, then hand Claude a ready prompt to build it.', 'اعثر على فكرة تطبيق يريدها الناس فعلاً، وافحص قوة المنافسة، ثم أعطِ Claude أمراً جاهزاً لبنائها.'],
+  s1: ['1. Pick your market', '1. اختر سوقك'], s1d: ['Where will your users be?', 'أين سيكون مستخدموك؟'],
+  s2: ['2. Find an idea', '2. ابحث عن فكرة'], s2d: ['See what is hot, or test your own.', 'شاهد الرائج أو اختبر فكرتك.'],
+  s3: ['3. Read the verdict', '3. اقرأ النتيجة'], s3d: ['Build, maybe, or too crowded.', 'ابنِ، أو ربما، أو مزدحمة جداً.'],
+  s4: ['4. Build with Claude', '4. ابنِ مع Claude'], s4d: ['Copy the prompt and start.', 'انسخ الأمر وابدأ.'],
+  market: ['1. Market (pick any combination)', '1. السوق (اختر أي مجموعة)'],
+  find: ['2. Find an idea', '2. ابحث عن فكرة'],
+  kwPh: ['Type an app idea, e.g. prayer times', 'اكتب فكرة تطبيق، مثل مواقيت الصلاة'],
+  test: ['Test idea', 'اختبر الفكرة'],
+  noIdea: ['No idea yet? Tap one', 'لا فكرة لديك؟ اختر واحدة'],
+  hotNow: ['Or see what is hot right now', 'أو شاهد الرائج الآن'],
+  topFree: ['Top free', 'الأعلى المجانية'], topPaid: ['Top paid', 'الأعلى المدفوعة'],
+  loadHot: ['Load hot apps', 'حمّل التطبيقات الرائجة'],
+  hotCats: ['Hot categories', 'الفئات الرائجة'],
+  hotWords: ['Hot keywords in app names (tap to test)', 'كلمات رائجة في أسماء التطبيقات (اضغط للاختبار)'],
+  showTop: ['Show the top apps behind this', 'اعرض التطبيقات الأعلى وراء ذلك'],
+  thApp: ['App', 'التطبيق'], thGenre: ['Genre', 'الفئة'], thCountries: ['Countries', 'الدول'],
+  byCountry: ['By country', 'حسب الدولة'],
+  thCountry: ['Country', 'الدولة'], thMedian: ['Median ratings', 'وسيط التقييمات'], thWeak: ['Weak rivals', 'منافسون ضعفاء'], thScore: ['Score', 'المؤشر'],
+  rivals: ['Apps you would compete with', 'التطبيقات التي ستنافسها'],
+  thRatings: ['Ratings', 'التقييمات'], thStars: ['Stars', 'النجوم'], thUpdate: ['Last update', 'آخر تحديث'],
+  rivalNote: ['Low stars or old updates mean users are not well served. That is your opening.', 'النجوم القليلة أو التحديثات القديمة تعني أن المستخدمين لا يجدون ما يكفيهم. هذه فرصتك.'],
+  toPrompt: ['4. Make the build prompt', '4. أنشئ أمر البناء'],
+  save: ['Save to shortlist', 'احفظ في القائمة المختصرة'], saved: ['Saved', 'تم الحفظ'],
+  play: ['Check Google Play', 'افحص Google Play'],
+  promptT: ['4. Build prompt for Claude', '4. أمر البناء لـ Claude'],
+  appNamePh: ['App name', 'اسم التطبيق'],
+  uiEn: ['English UI', 'واجهة إنجليزية'], uiAr: ['Arabic UI (RTL)', 'واجهة عربية (من اليمين)'], uiBoth: ['Arabic + English', 'عربية + إنجليزية'],
+  mAds: ['Free with ads', 'مجاني مع إعلانات'], mPaid: ['One-time paid', 'شراء لمرة واحدة'], mSub: ['Subscription', 'اشتراك'],
+  plEn: ['Prompt in English', 'الأمر بالإنجليزية'], plAr: ['Prompt in Arabic', 'الأمر بالعربية'],
+  copy: ['Copy prompt', 'انسخ الأمر'], openClaude: ['Open in Claude', 'افتح في Claude'],
+  copied: ['Copied. Paste it into a new Claude chat.', 'تم النسخ. الصقه في محادثة جديدة مع Claude.'],
+  holdCopy: ['Press and hold the text to copy it.', 'اضغط مطولاً على النص لنسخه.'],
+  shortlist: ['Shortlist', 'القائمة المختصرة'],
+  csv: ['Export shortlist CSV', 'صدّر القائمة كملف CSV'],
+  empty: ['Nothing saved yet. Test an idea, then tap Save to shortlist.', 'لا شيء محفوظ بعد. اختبر فكرة ثم اضغط «احفظ في القائمة المختصرة».'],
+  buildP: ['Build prompt', 'أمر البناء'], remove: ['Remove', 'احذف'], notePh: ['Add a short note', 'أضف ملاحظة قصيرة'],
+  android: ['About Android', 'عن أندرويد'],
+  androidNote: ['Google Play has no public data feed, so live Android numbers cannot be pulled here. Use the Check Google Play button after a test to see the same keyword on Play. An idea that is weak on iPhone is usually weak on Android too.',
+    'لا يوفّر Google Play بيانات عامة، لذلك لا يمكن جلب أرقام أندرويد الحية هنا. بعد الاختبار استخدم زر «افحص Google Play» لترى الكلمة نفسها هناك. الفكرة الضعيفة على آيفون تكون غالباً ضعيفة على أندرويد أيضاً.'],
+  checking: ['Checking {n} countries...', 'جارٍ فحص {n} دولة...'],
+  loading: ['Loading {n} countries...', 'جارٍ تحميل {n} دولة...'],
+  loaded: ['Loaded {ok} of {n} countries.', 'تم تحميل {ok} من {n} دولة.'],
+  failSome: ['Could not reach the App Store for: {list}. Results are from the other countries.', 'تعذّر الوصول إلى App Store في: {list}. النتائج من الدول الأخرى.'],
+  failAll: ['Could not reach the App Store right now. Check your connection and try again.', 'تعذّر الوصول إلى App Store الآن. تحقّق من اتصالك وحاول مرة أخرى.'],
+  noData: ['No apps found for these words. Try different words.', 'لم نجد تطبيقات لهذه الكلمات. جرّب كلمات أخرى.'],
+  offline: ['You are offline. Your shortlist and last results still open; new searches need the internet.', 'أنت غير متصل. القائمة المختصرة وآخر النتائج متاحة، والبحث الجديد يحتاج إلى الإنترنت.'],
+  retry: ['Retry', 'أعد المحاولة'],
+  vgo: ['Worth building', 'تستحق البناء'], vmaybe: ['Possible, needs a sharper angle', 'ممكنة، تحتاج زاوية أوضح'], vstop: ['Crowded, pick another angle', 'مزدحمة، اختر زاوية أخرى'],
+  band1: ['0–39 crowded', '0–39 مزدحمة'], band2: ['40–59 possible', '40–59 ممكنة'], band3: ['60–100 worth building', '60–100 تستحق البناء'],
+  scoreLbl: ['Opportunity score', 'مؤشر الفرصة'],
+  inC: ['"{kw}" in {list}', '«{kw}» في {list}'],
+  dataFrom: ['App Store data from {d}, {n} countries.', 'بيانات App Store بتاريخ {d}، من {n} دولة.'],
+  guide: ['The score is a guide, not a promise.', 'المؤشر دليل إرشادي وليس وعداً.'],
+  why: ['Why: the strongest signal is {s} ({sv}/100) and the weakest is {w} ({wv}/100).', 'السبب: أقوى إشارة هي {s} ({sv}/100)، وأضعفها {w} ({wv}/100).'],
+  sigOpp: ['small rivals (few ratings)', 'صِغَر المنافسين (تقييمات قليلة)'],
+  sigWeak: ['the share of weak rivals', 'نسبة المنافسين الضعفاء'],
+  sigLow: ['unhappy users (low stars)', 'عدم رضا المستخدمين (نجوم قليلة)'],
+  sigStale: ['outdated rivals', 'المنافسون غير المحدَّثين'],
+  l1: ['Typical top-10 app has about {m} ratings (lower means easier to break in).', 'التطبيق المعتاد في أول 10 نتائج لديه نحو {m} تقييم (الأقل يعني دخولاً أسهل).'],
+  l2: ['{x} of 10 rivals have under 500 ratings.', '{x} من 10 منافسين لديهم أقل من 500 تقييم.'],
+  l3: ['{x} of 10 rivals are rated below 4.0 stars, so users are not fully happy.', '{x} من 10 منافسين تقييمهم أقل من 4.0 نجوم، أي أن المستخدمين غير راضين تماماً.'],
+  l4: ['{x} of 10 rivals have not been updated in a year.', '{x} من 10 منافسين لم يُحدَّثوا منذ عام.'],
+  langBtn: ['ع', 'EN'], langAria: ['العربية', 'English'],
+  aboutAria: ['About', 'حول التطبيق'],
+  abSub: ['Test an app idea before you build it', 'اختبر فكرة التطبيق قبل بنائها'],
+  abLbl: ['Design & Development:', 'التصميم والتطوير:'],
+  abDev: ['Eng. Islam Sabry', 'م. إسلام صبري'],
+  abCopy: ['© 2026 – All Rights Reserved', '© 2026 – جميع الحقوق محفوظة'],
+  abNotice: ["Copying or redistributing this program in any form without the author's explicit permission is prohibited.", 'يُحظر نسخ أو إعادة توزيع هذا البرنامج بأي شكل دون إذن صريح من المؤلف.'],
+  abClose: ['Close', 'إغلاق']
+};
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var store = {
+  get: function (k, d) { try { var v = JSON.parse(localStorage.getItem('atr:' + k)); return v == null ? d : v; } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem('atr:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+var sess = {
+  get: function (k) { try { var v = sessionStorage.getItem('atr:' + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set: function (k, v) { try { sessionStorage.setItem('atr:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+function fmt(s, a) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return a && a[k] != null ? a[k] : m; }); }
+function safeUrl(u) { return (typeof u === 'string' && /^https:\/\/(apps|itunes)\.apple\.com\//.test(u)) ? u : ''; }
+function num(n) { return Math.round(n).toLocaleString('en-US'); }
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function med(a) { if (!a.length) return 0; var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+
+/* ---------- state ---------- */
+var S = {
+  lang: store.get('lang', (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en'),
+  regions: store.get('regions2', ['me']),
+  chart: store.get('chart', 'top-free'),
+  cur: null, pit: null, trends: null,
+  shortlist: [], status: {}
+};
+if (S.lang !== 'ar' && S.lang !== 'en') S.lang = 'en';
+if (!(S.regions instanceof Array) || !S.regions.length) S.regions = ['me'];
+if (S.chart !== 'top-paid') S.chart = 'top-free';
+function L() { return S.lang === 'ar' ? 1 : 0; }
+function t(k, a, lang) { var r = TX[k]; if (!r) return k; var s = r[lang ? (lang === 'ar' ? 1 : 0) : L()]; return a ? fmt(s, a) : s; }
+function sep(lang) { return (lang || S.lang) === 'ar' ? '، ' : ', '; }
+function cname(c, lang) { var n = CNAMES[c]; return n ? n[(lang || S.lang) === 'ar' ? 1 : 0] : c; }
+function countries() {
+  var o = [];
+  REGIONS.forEach(function (r) { if (S.regions.indexOf(r.id) >= 0) o = o.concat(r.cc); });
+  return o;
+}
+/* countries of a stored item (old saved items have only English names) */
+function itemCountries(it, lang) {
+  if (it.ccs) return it.ccs.map(function (c) { return cname(c, lang); });
+  return it.countries || [];
+}
+
+/* ---------- network: Apple hosts only, 10 s timeout, max 4 in parallel ---------- */
+function fetchJSON(url) {
+  var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm;
+  var req = fetch(url, ctl ? { signal: ctl.signal, credentials: 'omit' } : { credentials: 'omit' }).then(function (r) {
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  });
+  var to = new Promise(function (res, rej) { tm = setTimeout(function () { if (ctl) ctl.abort(); rej(new Error('timeout')); }, 10000); });
+  return Promise.race([req, to]).then(function (v) { clearTimeout(tm); return v; }, function (e) { clearTimeout(tm); throw e; });
+}
+function pool(items, n, fn) {
+  return new Promise(function (resolve) {
+    var out = [], i = 0, active = 0, done = 0;
+    if (!items.length) { resolve(out); return; }
+    function next() {
+      while (active < n && i < items.length) {
+        (function (idx) {
+          active++;
+          var p;
+          try { p = Promise.resolve(fn(items[idx])); } catch (e) { p = Promise.reject(e); }
+          p.then(function (v) { out[idx] = { ok: true, v: v }; }, function (e) { out[idx] = { ok: false, e: e }; }).then(function () {
+            active--; done++;
+            if (done === items.length) resolve(out); else next();
+          });
+        })(i++);
+      }
+    }
+    next();
+  });
+}
+function searchCC(q, cc) {
+  var key = 's:' + cc + ':' + q.toLowerCase(), c = sess.get(key);
+  if (c) return Promise.resolve(c);
+  return fetchJSON('https://itunes.apple.com/search?term=' + encodeURIComponent(q) + '&country=' + cc.toLowerCase() + '&entity=software&limit=25').then(function (d) {
+    var r = ((d && d.results) || []).slice(0, 10).map(function (x) {
+      return { id: x.trackId, n: String(x.trackName || ''), a: String(x.artistName || ''), u: safeUrl(x.trackViewUrl), rc: +x.userRatingCount || 0, rt: +x.averageUserRating || 0, up: String(x.currentVersionReleaseDate || '') };
+    });
+    sess.set(key, r);
+    return r;
+  });
+}
+function fromLegacy(d) {
+  return ((d && d.feed && d.feed.entry) || []).map(function (e) {
+    return { id: e.id.attributes['im:id'], name: e['im:name'].label, artistName: e['im:artist'].label, genres: [{ name: e.category && e.category.attributes ? e.category.attributes.label : '' }], url: e.id.label || '' };
+  });
+}
+function getChart(cc, chart) {
+  var key = 'c:' + chart + ':' + cc, c = sess.get(key);
+  if (c) return Promise.resolve(c);
+  var l = cc.toLowerCase(), kind = chart === 'top-paid' ? 'toppaidapplications' : 'topfreeapplications';
+  var modern = 'https://rss.applemarketingtools.com/api/v2/' + l + '/apps/' + chart + '/50/apps.json';
+  var legacy = 'https://itunes.apple.com/' + l + '/rss/' + kind + '/limit=50/json';
+  function slim(list) {
+    var r = (list || []).map(function (a) {
+      return { id: String(a.id), name: String(a.name || ''), artist: String(a.artistName || ''), genre: (a.genres && a.genres[0] && a.genres[0].name) || '', url: safeUrl(a.url) };
+    });
+    if (!r.length) throw new Error('empty');
+    sess.set(key, r);
+    return r;
+  }
+  return fetchJSON(modern).then(function (d) { return slim(d && d.feed && d.feed.results); })
+    .catch(function () { return fetchJSON(legacy).then(function (d) { return slim(fromLegacy(d)); }); });
+}
+
+/* ---------- status lines (re-rendered on language switch) ---------- */
+var retryFns = {};
+function setStatus(id, st) { S.status[id] = st; renderStatus(id); }
+function renderStatus(id) {
+  var el = $(id), st = S.status[id];
+  if (!el) return;
+  if (!st) { el.textContent = ''; return; }
+  var a = {};
+  for (var k in st.a) a[k] = st.a[k];
+  if (st.a && st.a.ccs) a.list = st.a.ccs.map(function (c) { return cname(c); }).join(sep());
+  var html = '<span' + (st.warn ? ' class="warn"' : '') + '>' + esc(t(st.k, a)) + '</span>';
+  if (st.retry) html += '<button class="alt" type="button" data-retry="' + esc(id) + '">' + esc(t('retry')) + '</button>';
+  el.innerHTML = html;
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-retry]');
+  if (b && retryFns[b.getAttribute('data-retry')]) retryFns[b.getAttribute('data-retry')]();
+});
+
+/* ---------- regions / chips ---------- */
+function drawRegions() {
+  var box = $('regions'); box.innerHTML = '';
+  REGIONS.forEach(function (r) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = r[S.lang];
+    b.setAttribute('aria-pressed', S.regions.indexOf(r.id) >= 0 ? 'true' : 'false');
+    b.onclick = function () {
+      var i = S.regions.indexOf(r.id);
+      if (i >= 0) { if (S.regions.length > 1) S.regions.splice(i, 1); } else S.regions.push(r.id);
+      store.set('regions2', S.regions); drawRegions();
+    };
+    box.appendChild(b);
+  });
+  $('countryList').textContent = countries().map(function (c) { return cname(c); }).join(sep());
+}
+function drawIdeas() {
+  var box = $('ideas'); box.innerHTML = '';
+  IDEAS.forEach(function (w) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = w[L()];
+    b.onclick = function () { $('kwInput').value = w[L()]; runTest(); };
+    box.appendChild(b);
+  });
+}
+function drawChartChips() {
+  var bs = document.querySelectorAll('[data-chart]');
+  for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-chart') === S.chart ? 'true' : 'false');
+}
+(function () {
+  var bs = document.querySelectorAll('[data-chart]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { S.chart = this.getAttribute('data-chart'); store.set('chart', S.chart); drawChartChips(); };
+})();
+
+/* ---------- hot apps ---------- */
+var STOP = {};
+('the and for app apps with your you pro lite free plus new best all one my to of in on by a an is it at from this that go get now online mobile ' +
+ 'في من على مع الى إلى عن او أو').split(' ').forEach(function (w) { STOP[w] = 1; });
+var WORD_RE;
+try { WORD_RE = new RegExp('[\\p{L}\\p{N}]{3,}', 'gu'); } catch (e) { WORD_RE = /[A-Za-z0-9؀-ۿÀ-ɏ]{3,}/g; }
+
+function loadTrends() {
+  var cs = countries(), chart = S.chart;
+  setStatus('trendStatus', { k: 'loading', a: { n: cs.length } });
+  retryFns.trendStatus = loadTrends;
+  pool(cs, 4, function (cc) { return getChart(cc, chart); }).then(function (out) {
+    var apps = {}, words = {}, genres = {}, ok = 0, failed = [];
+    out.forEach(function (o, ci) {
+      var cc = cs[ci];
+      if (!o.ok) { failed.push(cc); return; }
+      ok++;
+      o.v.forEach(function (a, i) {
+        var pts = 51 - (i + 1);
+        var e = apps[a.id] || (apps[a.id] = { id: a.id, name: a.name, artist: a.artist, genre: a.genre, url: a.url, pts: 0, n: 0 });
+        e.pts += pts; e.n++;
+        if (e.genre) genres[e.genre] = (genres[e.genre] || 0) + pts;
+        var seen = {};
+        (a.name.toLowerCase().match(WORD_RE) || []).forEach(function (w) {
+          if (STOP[w] || seen[w]) return; seen[w] = 1;
+          var k = words[w] || (words[w] = { w: w, pts: 0, n: 0 }); k.pts += pts; k.n++;
+        });
+      });
+    });
+    if (!ok) { setStatus('trendStatus', { k: 'failAll', warn: 1, retry: 1 }); return; }
+    if (failed.length) setStatus('trendStatus', { k: 'failSome', a: { ccs: failed }, warn: 1, retry: 1 });
+    else setStatus('trendStatus', { k: 'loaded', a: { ok: ok, n: cs.length } });
+    var vals = function (o) { var r = []; for (var k in o) r.push(o[k]); return r; };
+    S.trends = {
+      genres: Object.keys(genres).sort(function (a, b) { return genres[b] - genres[a]; }).slice(0, 8),
+      words: vals(words).filter(function (x) { return x.n > 1; }).sort(function (a, b) { return b.pts - a.pts; }).slice(0, 24).map(function (x) { return x.w; }),
+      apps: vals(apps).sort(function (a, b) { return b.pts - a.pts; }).slice(0, 40)
+    };
+    renderTrends();
+  });
+}
+function renderTrends() {
+  var tr = S.trends; if (!tr) return;
+  var g = $('genres'); g.innerHTML = '';
+  tr.genres.forEach(function (x) { var s = document.createElement('span'); s.className = 'tag'; s.textContent = x; g.appendChild(s); });
+  var hw = $('hotWords'); hw.innerHTML = '';
+  tr.words.forEach(function (w) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = w;
+    b.onclick = function () { $('kwInput').value = w; runTest(); };
+    hw.appendChild(b);
+  });
+  $('appsTable').innerHTML = '<tr><th>#</th><th>' + esc(t('thApp')) + '</th><th>' + esc(t('thGenre')) + '</th><th>' + esc(t('thCountries')) + '</th></tr>' +
+    tr.apps.map(function (a, i) {
+      var nm = a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.name) + '</a>' : esc(a.name);
+      return '<tr><td>' + (i + 1) + '</td><td class="wrap" dir="auto">' + nm + '<div class="note">' + esc(a.artist) + '</div></td><td>' + esc(a.genre) + '</td><td>' + a.n + '</td></tr>';
+    }).join('');
+  $('hotBox').hidden = false;
+}
+
+/* ---------- test an idea (scoring formula unchanged) ---------- */
+function runTest() {
+  var q = $('kwInput').value.trim(); if (!q) return;
+  store.set('kw', q);
+  var cs = countries(), now = Date.now();
+  setStatus('kwStatus', { k: 'checking', a: { n: cs.length } });
+  retryFns.kwStatus = runTest;
+  pool(cs, 4, function (cc) { return searchCC(q, cc); }).then(function (out) {
+    var rows = [], all = {}, failed = [];
+    out.forEach(function (o, ci) {
+      var cc = cs[ci];
+      if (!o.ok) { failed.push(cc); return; }
+      var r = o.v; if (!r.length) return;
+      var counts = r.map(function (x) { return x.rc; }), m = med(counts);
+      var weak = counts.filter(function (c) { return c < 500; }).length;
+      var lowStar = r.filter(function (x) { return x.rc >= 50 && x.rt < 4; }).length;
+      var stale = r.filter(function (x) { return x.up && (now - new Date(x.up)) > 365 * 864e5; }).length;
+      var opp = 100 - clamp(Math.log10(m + 1) / 5.5 * 100, 0, 100);
+      var sw = weak / r.length * 100, sl = lowStar / r.length * 100, ss = stale / r.length * 100;
+      var score = Math.round(clamp(0.5 * opp + 0.2 * sw + 0.15 * sl + 0.15 * ss, 0, 100));
+      rows.push({ cc: cc, n: r.length, median: m, weak: weak, lowStar: lowStar, stale: stale, score: score, opp: opp, sw: sw, sl: sl, ss: ss });
+      r.forEach(function (x) {
+        var e = all[x.id] || (all[x.id] = { n: x.n, a: x.a, u: x.u, rc: x.rc, rt: x.rt, up: x.up, k: 0 });
+        e.k++;
+      });
+    });
+    if (!rows.length) {
+      if (failed.length === cs.length) setStatus('kwStatus', { k: 'failAll', warn: 1, retry: 1 });
+      else if (failed.length) setStatus('kwStatus', { k: 'failSome', a: { ccs: failed }, warn: 1, retry: 1 });
+      else setStatus('kwStatus', { k: 'noData' });
+      return;
+    }
+    if (failed.length) setStatus('kwStatus', { k: 'failSome', a: { ccs: failed }, warn: 1, retry: 1 });
+    else setStatus('kwStatus', null);
+    rows.sort(function (a, b) { return b.score - a.score; });
+    function avg(k) { return rows.reduce(function (s, r) { return s + r[k]; }, 0) / rows.length; }
+    var score = Math.round(avg('score'));
+    var rv = []; for (var id in all) rv.push(all[id]);
+    rv.sort(function (a, b) { return b.k - a.k || b.rc - a.rc; });
+    var res = {
+      kw: q, score: score, verdict: score >= 60 ? 'go' : score >= 40 ? 'maybe' : 'stop',
+      ccs: rows.map(function (r) { return r.cc; }),
+      rows: rows.map(function (r) { return { cc: r.cc, n: r.n, median: r.median, weak: r.weak, score: r.score }; }),
+      m: { median: avg('median'), weak: avg('weak'), low: avg('lowStar'), stale: avg('stale') },
+      sig: { opp: Math.round(avg('opp')), weak: Math.round(avg('sw')), low: Math.round(avg('sl')), stale: Math.round(avg('ss')) },
+      rivals: rv.slice(0, 12), asked: cs.length, ts: Date.now(), note: ''
+    };
+    S.cur = res; store.set('last', res);
+    renderResult(true);
+  });
+}
+function linesFor(it, lang) {
+  if (!it.m) return it.lines || [];
+  return [
+    t('l1', { m: num(it.m.median) }, lang),
+    t('l2', { x: it.m.weak.toFixed(1) }, lang),
+    t('l3', { x: it.m.low.toFixed(1) }, lang),
+    t('l4', { x: it.m.stale.toFixed(1) }, lang)
+  ];
+}
+function whyFor(it) {
+  if (!it.sig) return '';
+  var names = { opp: 'sigOpp', weak: 'sigWeak', low: 'sigLow', stale: 'sigStale' }, hi = 'opp', lo = 'opp';
+  for (var k in it.sig) { if (it.sig[k] > it.sig[hi]) hi = k; if (it.sig[k] < it.sig[lo]) lo = k; }
+  return t('why', { s: t(names[hi]), sv: it.sig[hi], w: t(names[lo]), wv: it.sig[lo] });
+}
+function fmtDate(ts) {
+  try { return new Date(ts).toLocaleDateString(S.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  catch (e) { return new Date(ts).toISOString().slice(0, 10); }
+}
+function rivalRow(x) {
+  var nm = x.u ? '<a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">' + esc(x.n) + '</a>' : esc(x.n);
+  return '<tr><td class="wrap" dir="auto">' + nm + '<div class="note">' + esc(x.a) + '</div></td><td>' + num(x.rc) + '</td><td>' + (x.rt ? (+x.rt).toFixed(1) : '-') + '</td><td>' + (x.up ? esc(String(x.up).slice(0, 7)) : '-') + '</td></tr>';
+}
+function renderResult(scroll) {
+  var it = S.cur; if (!it) return;
+  var v = $('verdict');
+  v.className = 'verdict ' + it.verdict;
+  var meta = it.ts ? t('dataFrom', { d: fmtDate(it.ts), n: (it.ccs || itemCountries(it)).length }) + ' ' : '';
+  v.innerHTML =
+    '<div class="vhead"><div class="big">' + esc(t('v' + it.verdict)) + '</div><span class="sc" aria-label="' + esc(t('scoreLbl')) + '">' + it.score + '</span></div>' +
+    '<div style="font-size:13px">' + esc(t('inC', { kw: it.kw, list: itemCountries(it).join(sep()) })) + '</div>' +
+    '<div class="bands" role="img" aria-label="' + esc(t('scoreLbl') + ' ' + it.score + '/100') + '"><span class="b1"></span><span class="b2"></span><span class="b3"></span><i class="mk" style="inset-inline-start:' + clamp(it.score, 0, 100) + '%"></i></div>' +
+    '<div class="blab"><span>' + esc(t('band1')) + '</span><span>' + esc(t('band2')) + '</span><span>' + esc(t('band3')) + '</span></div>' +
+    (it.sig ? '<p class="why">' + esc(whyFor(it)) + '</p>' : '') +
+    '<ul>' + linesFor(it).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+    '<div class="meta">' + esc(meta + t('guide')) + '</div>';
+  /* marker fallback for browsers without inset-inline-start */
+  var mk = v.querySelector('.mk');
+  if (mk && !mk.style.insetInlineStart) { if (S.lang === 'ar') mk.style.right = it.score + '%'; else mk.style.left = it.score + '%'; mk.style.marginLeft = '-2px'; mk.style.marginRight = '-2px'; }
+  $('kwRes').innerHTML = '<tr><th>' + esc(t('thCountry')) + '</th><th>' + esc(t('thMedian')) + '</th><th>' + esc(t('thWeak')) + '</th><th>' + esc(t('thScore')) + '</th></tr>' +
+    (it.rows || []).map(function (r) {
+      return '<tr><td>' + esc(cname(r.cc)) + '</td><td>' + num(r.median) + '</td><td>' + r.weak + ' / ' + r.n + '</td><td><div class="row" style="flex-wrap:nowrap;gap:6px"><div class="bar" style="flex:1"><i style="width:' + clamp(+r.score || 0, 0, 100) + '%"></i></div><span>' + r.score + '</span></div></td></tr>';
+    }).join('');
+  $('kwAppsT').innerHTML = '<tr><th>' + esc(t('thApp')) + '</th><th>' + esc(t('thRatings')) + '</th><th>' + esc(t('thStars')) + '</th><th>' + esc(t('thUpdate')) + '</th></tr>' +
+    (it.rivals || []).map(rivalRow).join('');
+  var first = (it.ccs && it.ccs[0]) || countries()[0];
+  $('playLink').href = 'https://play.google.com/store/search?q=' + encodeURIComponent(it.kw) + '&c=apps&gl=' + first.toLowerCase() + '&hl=' + S.lang;
+  $('resultBox').hidden = false;
+  if (scroll) { $('promptBox').hidden = true; $('resultBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+$('runKw').onclick = runTest;
+$('kwInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); runTest(); } });
+$('loadTrends').onclick = loadTrends;
+
+/* ---------- build prompt ---------- */
+function titleCase(s) { return s.replace(/(^|\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+function buildPrompt(it) {
+  var pl = $('plang').value === 'ar' ? 'ar' : 'en', ar = pl === 'ar';
+  var name = $('appName').value.trim() || titleCase(it.kw);
+  var ui = $('lang').value, money = $('money').value;
+  var cs = itemCountries(it, pl), sp = sep(pl);
+  var langTxt = ar ? (ui === 'ar' ? 'العربية فقط، بتخطيط كامل من اليمين إلى اليسار' : ui === 'both' ? 'العربية والإنجليزية مع زر لتبديل اللغة ودعم الاتجاه من اليمين إلى اليسار' : 'الإنجليزية')
+    : (ui === 'ar' ? 'Arabic only, full right-to-left layout' : ui === 'both' ? 'Arabic and English with a language switch, RTL support' : 'English');
+  var moneyTxt = ar ? { ads: 'مجاني مع مساحة إعلان صغيرة وغير مزعجة', paid: 'شراء لمرة واحدة بعد تجربة مجانية مفيدة', sub: 'نسخة مجانية مع اشتراك شهري للميزات المميزة' }[money]
+    : { ads: 'free with a small, non-intrusive ad slot', paid: 'a one-time purchase after a useful free trial', sub: 'a free tier plus a monthly subscription for premium features' }[money];
+  var riv = (it.rivals || []).slice(0, 5).map(function (r) {
+    var stars = r.rt ? (+r.rt).toFixed(1) : (ar ? 'غير متوفر' : 'n/a'), up = r.up ? String(r.up).slice(0, 7) : (ar ? 'غير معروف' : 'unknown');
+    return ar ? '- ' + r.n + ' (' + num(r.rc) + ' تقييم، ' + stars + ' نجوم، آخر تحديث ' + up + ')'
+      : '- ' + r.n + ' (' + num(r.rc) + ' ratings, ' + stars + ' stars, last updated ' + up + ')';
+  }).join('\n');
+  var lines = linesFor(it, pl).map(function (l) { return '- ' + l; }).join('\n');
+  if (ar) {
+    return 'أريد بناء تطبيق جوال وبيعه بالبرمجة بمساعدة الذكاء الاصطناعي. ساعدني من الفكرة حتى المنتج النهائي.\n\n' +
+      'الفكرة: «' + name + '» (كلمة البحث: «' + it.kw + '»)\n' +
+      'السوق المستهدف: ' + cs.join(sp) + '\n' +
+      'لغة التطبيق: ' + langTxt + '\n' +
+      'طريقة الربح: ' + moneyTxt + '\n\n' +
+      'بحث السوق (من بيانات App Store):\n' +
+      '- مؤشر الفرصة ' + it.score + '/100.\n' + lines + '\n' +
+      'أبرز المنافسين:\n' + riv + '\n\n' +
+      'المطلوب منك:\n' +
+      '1. اقترح أولاً 3 طرق تجعل تطبيقي أفضل بوضوح من هؤلاء المنافسين، بناءً على نقاط ضعفهم (نجوم قليلة، تحديثات قديمة، ميزات ناقصة). انتظر حتى أختار واحدة.\n' +
+      '2. ثم ابنِه كتطبيق HTML في ملف واحد، مصمم للجوال أولاً، يمكن تثبيته على الشاشة الرئيسية، ويعمل دون اتصال، ويحفظ البيانات في المتصفح، مع وضع فاتح وداكن وشاشة ترحيب أنيقة.\n' +
+      '3. بعد أن يعمل التطبيق، اكتب صفحة App Store: العنوان (30 حرفاً)، والعنوان الفرعي، وحقل الكلمات المفتاحية (100 حرف) باستخدام «' + it.kw + '» وكلمات بحث مرتبطة ' + (ui === 'en' ? 'بالإنجليزية' : 'بالعربية والإنجليزية') + '، ووصفاً قصيراً.\n' +
+      '4. أعطني خطة بسيطة للنشر وللحصول على أول 100 مستخدم في ' + cs.slice(0, 3).join(sp) + '.';
+  }
+  return 'I want to build and sell a mobile app using vibe coding. Please help me from idea to finished product.\n\n' +
+    'IDEA: "' + name + '" (search keyword: "' + it.kw + '")\n' +
+    'TARGET MARKET: ' + cs.join(sp) + '\n' +
+    'LANGUAGE: ' + langTxt + '\n' +
+    'MONETIZATION: ' + moneyTxt + '\n\n' +
+    'MARKET RESEARCH (from App Store data):\n' +
+    '- Opportunity score ' + it.score + '/100.\n' + lines + '\n' +
+    'Top competitors:\n' + riv + '\n\n' +
+    'WHAT I WANT YOU TO DO:\n' +
+    '1. First, suggest 3 ways to make my app clearly better than these competitors, based on their weak points (low stars, old updates, missing features). Wait for me to choose one.\n' +
+    '2. Then build it as a single-file HTML app, mobile-first, installable on a phone home screen, working offline, saving data in the browser, with light and dark mode and a polished first-run screen.\n' +
+    '3. After the app works, write the App Store listing: title (30 characters), subtitle, keyword field (100 characters) using "' + it.kw + '" and related search terms in ' + (ui === 'en' ? 'English' : 'Arabic and English') + ', and a short description.\n' +
+    '4. Give me a simple plan to publish it and to get the first 100 users in ' + cs.slice(0, 3).join(sp) + '.';
+}
+function showPrompt(it) {
+  if (!it) return;
+  S.pit = it;
+  var an = $('appName');
+  if (an.getAttribute('data-kw') !== it.kw) an.value = '';
+  an.setAttribute('data-kw', it.kw);
+  refreshPrompt(); $('promptBox').hidden = false; $('promptBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function refreshPrompt() {
+  if (!S.pit) return;
+  var p = buildPrompt(S.pit); $('promptText').value = p;
+  $('promptText').setAttribute('dir', $('plang').value === 'ar' ? 'rtl' : 'ltr');
+  $('openClaude').href = 'https://claude.ai/new?q=' + encodeURIComponent(p);
+  setStatus('copyStatus', null);
+}
+(function () {
+  var po = store.get('popts', {});
+  if (po.ui) $('lang').value = po.ui;
+  if (po.money) $('money').value = po.money;
+  $('plang').value = po.pl || S.lang;
+  ['appName', 'lang', 'money', 'plang'].forEach(function (i) {
+    $(i).addEventListener(i === 'appName' ? 'input' : 'change', function () {
+      store.set('popts', { ui: $('lang').value, money: $('money').value, pl: $('plang').value });
+      refreshPrompt();
+    });
+  });
+})();
+$('toPrompt').onclick = function () { showPrompt(S.cur); };
+$('copyPrompt').onclick = function () {
+  var ta = $('promptText');
+  function fallback() {
+    ta.removeAttribute('readonly'); ta.select(); ta.setSelectionRange(0, 999999);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.setAttribute('readonly', ''); ta.blur();
+    setStatus('copyStatus', { k: ok ? 'copied' : 'holdCopy' });
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(function () { setStatus('copyStatus', { k: 'copied' }); }, fallback);
+  } else fallback();
+};
+
+/* ---------- shortlist ---------- */
+function sortList() { S.shortlist.sort(function (a, b) { return (b.score || 0) - (a.score || 0); }); }
+S.shortlist = store.get('shortlist', null);
+if (S.shortlist == null) { try { S.shortlist = JSON.parse(localStorage.getItem('shortlist')) || []; } catch (e) { S.shortlist = []; } } /* v1 key */
+if (!(S.shortlist instanceof Array)) S.shortlist = [];
+sortList();
+function saveList() { store.set('shortlist', S.shortlist); }
+function drawList() {
+  var box = $('shortlist');
+  if (!S.shortlist.length) { box.innerHTML = '<p class="note" style="margin:0">' + esc(t('empty')) + '</p>'; return; }
+  box.innerHTML = S.shortlist.map(function (it, i) {
+    var cs = itemCountries(it), v = ['go', 'maybe', 'stop'].indexOf(it.verdict) >= 0 ? it.verdict : 'stop';
+    return '<div class="sl"><div class="row"><div style="min-width:0"><b dir="auto">' + esc(it.kw) + '</b> <span class="pill ' + v + '">' + (+it.score || 0) + '</span>' +
+      '<div class="note">' + esc(cs.slice(0, 3).join(sep()) + (cs.length > 3 ? ' +' + (cs.length - 3) : '')) + '</div></div>' +
+      '<div class="row"><button class="alt" type="button" data-b="' + i + '">' + esc(t('buildP')) + '</button><button class="alt" type="button" data-r="' + i + '">' + esc(t('remove')) + '</button></div></div>' +
+      '<input type="text" dir="auto" maxlength="140" data-n="' + i + '" placeholder="' + esc(t('notePh')) + '" aria-label="' + esc(t('notePh')) + '" value="' + esc(it.note || '') + '"></div>';
+  }).join('');
+}
+$('shortlist').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-b]'), r = e.target.closest('[data-r]');
+  if (b) showPrompt(S.shortlist[+b.getAttribute('data-b')]);
+  if (r) { S.shortlist.splice(+r.getAttribute('data-r'), 1); saveList(); drawList(); }
+});
+$('shortlist').addEventListener('input', function (e) {
+  var n = e.target.getAttribute && e.target.getAttribute('data-n');
+  if (n != null && S.shortlist[+n]) { S.shortlist[+n].note = e.target.value; saveList(); }
+});
+var savedTimer;
+$('saveIdea').onclick = function () {
+  var c = S.cur; if (!c) return;
+  var old = null;
+  S.shortlist = S.shortlist.filter(function (x) { if (x.kw === c.kw) { old = x; return false; } return true; });
+  var copy = JSON.parse(JSON.stringify(c)); copy.note = old && old.note ? old.note : (c.note || '');
+  S.shortlist.unshift(copy); S.shortlist = S.shortlist.slice(0, 30); sortList();
+  saveList(); drawList();
+  $('saveIdea').textContent = t('saved');
+  clearTimeout(savedTimer); savedTimer = setTimeout(function () { $('saveIdea').textContent = t('save'); }, 1500);
+};
+$('csvBtn').onclick = function () {
+  if (!S.shortlist.length) return;
+  function q(s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; }
+  var csv = ['keyword,score,verdict,countries,top_rivals,note,date'].concat(S.shortlist.map(function (it) {
+    return [q(it.kw), +it.score || 0, q(it.verdict), q(itemCountries(it).join(' / ')), q((it.rivals || []).slice(0, 5).map(function (r) { return r.n; }).join(' / ')), q(it.note || ''), q(it.ts ? new Date(it.ts).toISOString().slice(0, 10) : '')].join(',');
+  })).join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'app-ideas.csv'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+};
+
+/* ---------- icon (radar with a rising dot), manifest ---------- */
+function drawIcon(size) {
+  var c = document.createElement('canvas'); c.width = c.height = size;
+  var x = c.getContext('2d'), s = size / 512, cx = 256 * s, cy = 270 * s;
+  var g = x.createLinearGradient(0, 0, size, size); g.addColorStop(0, '#0b6e5f'); g.addColorStop(1, '#1a8fd6');
+  x.fillStyle = g; x.fillRect(0, 0, size, size);
+  x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 10 * s;
+  [70, 135, 200].forEach(function (r) { x.beginPath(); x.arc(cx, cy, r * s, 0, Math.PI * 2); x.stroke(); });
+  x.beginPath(); x.moveTo(cx - 210 * s, cy); x.lineTo(cx + 210 * s, cy); x.moveTo(cx, cy - 210 * s); x.lineTo(cx, cy + 210 * s); x.stroke();
+  var sw = x.createRadialGradient(cx, cy, 0, cx, cy, 200 * s); sw.addColorStop(0, 'rgba(160,255,230,.05)'); sw.addColorStop(1, 'rgba(160,255,230,.55)');
+  x.fillStyle = sw; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, 200 * s, -Math.PI / 2, -Math.PI / 2 + 1.0); x.closePath(); x.fill();
+  x.strokeStyle = '#fff'; x.lineWidth = 18 * s; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(110 * s, 380 * s); x.lineTo(200 * s, 310 * s); x.lineTo(265 * s, 340 * s); x.lineTo(370 * s, 170 * s); x.stroke();
+  x.fillStyle = '#ffd23f'; x.shadowColor = 'rgba(255,210,63,.9)'; x.shadowBlur = 30 * s;
+  x.beginPath(); x.arc(370 * s, 170 * s, 30 * s, 0, Math.PI * 2); x.fill();
+  x.shadowBlur = 0; x.fillStyle = '#fff'; x.beginPath(); x.arc(370 * s, 170 * s, 11 * s, 0, Math.PI * 2); x.fill();
+  return c.toDataURL('image/png');
+}
+var ICON512 = '';
+(function () {
+  try {
+    var i180 = drawIcon(180); ICON512 = drawIcon(512);
+    $('touchIcon').href = i180; $('abIcon').src = ICON512;
+    var man = { name: APP_NAME.en, short_name: APP_NAME.en, start_url: location.href.split('#')[0], scope: location.href.split('#')[0].replace(/[^\/]*$/, ''), display: 'fullscreen', orientation: 'any',
+      background_color: '#f4f5f2', theme_color: '#0b6e5f',
+      icons: [{ src: i180, sizes: '180x180', type: 'image/png' }, { src: ICON512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] };
+    $('manifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/manifest+json' }));
+  } catch (e) {}
+})();
+
+/* ---------- About modal ---------- */
+function renderAbout() {
+  var card = $('abCard');
+  card.setAttribute('dir', S.lang === 'ar' ? 'rtl' : 'ltr'); card.setAttribute('lang', S.lang);
+  $('abName').textContent = APP_NAME[S.lang];
+  $('abVer').textContent = 'v' + APP_VERSION + ' — ' + t('abSub');
+  $('abLbl').textContent = t('abLbl'); $('abDev').textContent = t('abDev');
+  $('abCopy').textContent = t('abCopy'); $('abNotice').textContent = t('abNotice');
+  $('abClose').textContent = t('abClose');
+  $('abIcon').alt = APP_NAME[S.lang];
+}
+var lastFocus = null;
+function openAbout() { lastFocus = document.activeElement; renderAbout(); $('about').hidden = false; $('abClose').focus(); }
+function closeAbout() { $('about').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$('aboutBtn').onclick = openAbout;
+$('abClose').onclick = closeAbout;
+$('about').addEventListener('click', function (e) { if (e.target === this) closeAbout(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('about').hidden) closeAbout(); });
+
+/* ---------- language ---------- */
+function applyLang() {
+  var h = document.documentElement;
+  h.lang = S.lang; h.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = APP_NAME[S.lang];
+  $('appTitle').textContent = APP_NAME[S.lang];
+  var els = document.querySelectorAll('[data-t]'), i;
+  for (i = 0; i < els.length; i++) els[i].textContent = t(els[i].getAttribute('data-t'));
+  els = document.querySelectorAll('[data-tp]');
+  for (i = 0; i < els.length; i++) els[i].placeholder = t(els[i].getAttribute('data-tp'));
+  $('langBtn').textContent = t('langBtn'); $('langBtn').setAttribute('aria-label', t('langAria')); $('langBtn').setAttribute('lang', S.lang === 'ar' ? 'en' : 'ar');
+  $('aboutBtn').setAttribute('aria-label', t('aboutAria'));
+  $('kwInput').setAttribute('aria-label', t('kwPh')); $('appName').setAttribute('aria-label', t('appNamePh'));
+  drawRegions(); drawIdeas(); drawChartChips(); renderTrends(); drawList(); renderAbout();
+  if (S.cur && !$('resultBox').hidden) renderResult(false);
+  for (var id in S.status) renderStatus(id);
+}
+$('langBtn').onclick = function () { S.lang = S.lang === 'ar' ? 'en' : 'ar'; store.set('lang', S.lang); applyLang(); };
+
+/* ---------- offline banner ---------- */
+function netState() { $('offline').hidden = navigator.onLine !== false; }
+window.addEventListener('online', netState); window.addEventListener('offline', netState);
+
+/* ---------- no zoom ---------- */
+document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+
+/* ---------- start ---------- */
+$('kwInput').value = store.get('kw', '');
+S.cur = store.get('last', null);
+if (S.cur && !S.cur.kw) S.cur = null;
+applyLang();
+netState();
+if (S.cur) renderResult(false);
+</script>
+</body>
+</html>
