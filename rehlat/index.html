@@ -72,7 +72,7 @@ body.nonandroid .top .play small.pn{display:none}
 <p class="hook"><span class="ar">عقلك يستاهل رحلة جديدة كل يوم!</span><span class="en">Your mind deserves a new journey every day!</span></p>
 
 <div class="top">
-<a class="btn play" href="https://play.google.com/store/apps/details?id=com.islamsabry.knowledgejourney&amp;referrer=utm_source%3Dmeta%26utm_campaign%3Drehlat_gulf1" data-play="1" rel="noopener">
+<a class="btn play" href="https://play.google.com/store/apps/details?id=com.islamsabry.knowledgejourney&amp;referrer=utm_source%3Dmeta%26utm_campaign%3Drehlat_gulf1" rel="noopener">
 <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d2ff" d="M6 4l22 20L6 44z"/><path fill="#00f076" d="M6 4l30 17-8 3z"/><path fill="#ff3a44" d="M6 44l30-17-8-3z"/><path fill="#ffd400" d="M36 21l7 3-7 3-8-3z"/></svg>
 <div><small class="ar">حمّلها مجانًا من</small><small class="en">Get it free on</small><span>Google Play</span><small class="ar">لأجهزة أندرويد</small><small class="en">For Android</small></div>
 </a>
@@ -99,7 +99,7 @@ body.nonandroid .top .play small.pn{display:none}
 <div class="cta">
 <h2><span class="ar">ابدأ رحلتك الآن</span><span class="en">Start your journey now</span></h2>
 <p><span class="ar">حمّلها مجانًا وابدأ أول تحدي في ثواني.</span><span class="en">Download free and start your first challenge in seconds.</span></p>
-<a class="btn play" href="https://play.google.com/store/apps/details?id=com.islamsabry.knowledgejourney&amp;referrer=utm_source%3Dmeta%26utm_campaign%3Drehlat_gulf1" data-play="1" rel="noopener">
+<a class="btn play" href="https://play.google.com/store/apps/details?id=com.islamsabry.knowledgejourney&amp;referrer=utm_source%3Dmeta%26utm_campaign%3Drehlat_gulf1" rel="noopener">
 <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00d2ff" d="M6 4l22 20L6 44z"/><path fill="#00f076" d="M6 4l30 17-8 3z"/><path fill="#ff3a44" d="M6 44l30-17-8-3z"/><path fill="#ffd400" d="M36 21l7 3-7 3-8-3z"/></svg>
 <div><small class="ar">حمّلها من</small><small class="en">Get it on</small><span>Google Play</span></div></a>
 <p class="or"><a style="color:#DAA443;font-weight:700" href="https://tgcdaddy.github.io/knowledge-journey/" rel="noopener"><span class="ar">أو العب من المتصفح (آيفون وكمبيوتر)</span><span class="en">or play in the browser (iPhone &amp; computer)</span></a></p>
@@ -116,8 +116,6 @@ body.nonandroid .top .play small.pn{display:none}
 function set(l){h.lang=l;h.dir=l=='ar'?'rtl':'ltr';b.textContent=l=='ar'?'English':'العربية';document.title=l=='ar'?'رحلة المعرفة اليومية':'Daily Knowledge Journey'}
 set('ar');if(/android/i.test(navigator.userAgent)){document.body.className='android'}
 b.onclick=function(){set(h.lang=='ar'?'en':'ar')}})();
-(function(){var sent=0;function ping(){if(sent)return;sent=1;try{fetch('https://api.counterapi.dev/v1/rehlat-landing/play-click/up',{mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'})['catch'](function(){})}catch(e){}}
-var a=document.querySelectorAll('a[data-play]');for(var i=0;i<a.length;i++){a[i].addEventListener('click',function(){ping();setTimeout(function(){sent=0},1500)})}})();
 </script>
 </body>
 </html>
